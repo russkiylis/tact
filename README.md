@@ -7,6 +7,7 @@
 ## What you can do
 
 - **Practice a weak transition in context.** If you hesitate between S and K, Tact can bring back the movement in words such as `ask` and `flask`. At most one group in four is deliberately selected. The other groups let you check how the movement holds up in ordinary typing.
+- **Check for mirror errors.** Compare L in place of K after S with the same substitution after other left-hand keys. Track direct K/D mix-ups separately. Mark a hand shift, inspect the exact keystroke and see which patterns influenced practice.
 - **See what happened before a typo.** Replay key presses, releases, overlaps and corrections. Compare first misses with retries on the same character. Jump from an error burst to the exact attempt.
 - **Track a sequence across days.** Search for one to five characters. Inspect the median, P10, P90, typical variation and the timing of each step. Switch between all, ordinary and selected material.
 - **Keep long-term progress locally.** The trainer rebuilds its preferences from comparable sessions, adjusts for the day's pace and revisits previously difficult movements. A repeatable one-minute sample lets you check progress with adaptation off.
@@ -37,6 +38,7 @@ Choose **Практика → Домашний ряд → Микс → Дзен*
 **«Такт» — автономный тренажёр слепой печати с долговременной памятью.** Он замечает, на каких клавишах ты замедляешься и что нажимаешь вместо нужного знака. Английская раскладка — US QWERTY, русская — ЙЦУКЕН.
 
 - **Подстройка в словах.** Если тормозит S → K, в потоке чаще встречаются `ask` и `flask`. Специально подбирается до одной группы из четырёх. Обычные группы помогают проверить, сохраняется ли навык в другом окружении.
+- **[Зеркальные ошибки](docs/guide.ru.md#зеркальные-ошибки).** «Такт» проверяет, чаще ли ты нажимаешь L вместо K именно после S. Отдельно показывает путаницу D и K, сравнивает обе руки и учитывает твои отметки при подборе следующих слов.
 - **Разбор промахов.** Открой любую ошибку, посмотри соседние нажатия и время до исправления. Первые промахи, повторные попытки на той же позиции и серии ошибок считаются отдельно.
 - **Ритм до миллисекунд.** Для цепочек из одного–пяти знаков доступны интервалы, удержания, перекрытия, распределение времени и изменения по дням. Точность времени зависит от клавиатуры и браузера.
 - **Память между занятиями.** При запуске тренажёр читает историю похожих подходов. Он учитывает темп каждого дня и возвращает прежние трудности на проверку. В минутном срезе материал повторяется, подстройка выключена.
@@ -85,6 +87,7 @@ python3 -B tools/takt.py --series --details
 | --- | --- |
 | `src/course.js`, `src/engine.js` | Exercises, generator, clock and aggregate measurements |
 | `src/chronicle.js` | Event log, validation, correction episodes and sequence statistics |
+| `src/mirror.js`, `src/mirror-view.js`, `tools/takt_mirror.py` | Mirror comparisons, observations and adaptive signals |
 | `src/adaptive.js`, `src/memory.js` | Current-session feedback, historical evidence and review intervals |
 | `src/insights.js`, `src/stats.js`, `src/reports.js` | Replay, charts, comparisons and exports |
 | `launcher.py`, `src/store.js` | Local persistence, checkpoints and recovery |

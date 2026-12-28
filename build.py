@@ -27,10 +27,10 @@ def font_css():
 
 
 def build():
-    css = "\n".join(read(n) for n in ("style.css", "panels.css", "responsive.css", "stats.css", "lab.css"))
+    css = "\n".join(read(n) for n in ("style.css", "panels.css", "responsive.css", "stats.css", "lab.css", "mirror.css"))
     js = "\n\n".join(read(n + ".js") for n in
-                     ("course", "engine", "chronicle", "adaptive", "metrics", "memory", "scene", "icons", "store",
-                      "practice", "reports", "insights", "stats", "route", "app"))
+                     ("course", "engine", "chronicle", "mirror", "adaptive", "metrics", "memory", "scene", "icons", "store",
+                      "practice", "reports", "mirror-view", "insights", "stats", "route", "app"))
     assert "</script" not in js.lower() and "</style" not in css.lower()
     html = read("index.src.html").replace("/*FONT*/", font_css()).replace("/*STYLE*/", css).replace("/*SOURCE*/", js)
     write(PAGE, html)

@@ -42,8 +42,8 @@ function recallDialog(){
   if(!p)return;
   const proposed=generate.priorities();
   const body=proposed.slice(0,4).map(x=>'<div class="recallItem">'+mono(pretty(x.label))+
-    '<span>'+(x.manual?'Выбрано вручную':x.review?'Проверка после перерыва':x.wrong?fmt(x.bad)+' промахов из '+fmt(x.first):'Медиана '+showMs(x.ms))+
-    (x.confusedWith?' · встречается '+safeKey(x.confusedWith):'')+'</span></div>').join('');
+    '<span>'+(x.manual?'Выбрано вручную':x.mirror?'Зеркало · '+safeKey(x.mirror.mirror)+' вместо '+safeKey(x.label.at(-1))+' · '+fmt(x.mirror.hits)+' из '+fmt(x.mirror.first):x.review?'Проверка после перерыва':x.wrong?fmt(x.bad)+' промахов из '+fmt(x.first):'Медиана '+showMs(x.ms))+
+    (!x.mirror&&x.confusedWith?' · встречается '+safeKey(x.confusedWith):'')+'</span></div>').join('');
   showModal('Память подстройки','<div class="notice"><b>'+configTitle(run.data.config)+' · '+prefs.lang.toUpperCase()+'</b>'+
     '<p>Подходов в памяти · '+p.rows.length+'<br>Дней с замерами · '+p.days.size+'<br>Постановка в истории · '+topics[p.technique]+'</p></div>'+
     '<h3>В ближайших строках</h3>'+(body||'<p>'+(prefs.adaptive?'Повторяющихся трудностей с достаточным числом наблюдений пока нет.':'Подстройка выключена.')+'</p>')+

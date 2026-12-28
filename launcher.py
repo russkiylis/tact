@@ -25,8 +25,32 @@ FIELDS = {"format", "version", "sessionId", "config", "limitSec", "hintsUsed", "
           "endedAt", "activeMs", "wallMs", "pausedMs", "stop", "technique", "swaps", "looked", "stats"}
 
 
+def valid_notes(row):
+    """Здесь проверяем формат и позиции. Раскладку проверяют страница и анализатор."""
+    if "mirrorNotes" not in row:
+        return True
+    notes = row["mirrorNotes"]
+    if (not isinstance(notes, dict) or "trace" not in row
+            or not isinstance(row["config"], dict) or row["config"].get("style") == "free"):
+        return False
+    if any(not isinstance(k, str) or not re.fullmatch("0|[1-9][0-9]{0,8}", k)
+           or v not in ("paired", "drift", "other") for k, v in notes.items()):
+        return False
+    required = set(notes)
+    seen = set()
+    for e in row["trace"]["keys"]:
+        if not isinstance(e, dict):
+            return False
+        key = str(e.get("pos"))
+        if key in required and key not in seen:
+            if e.get("key") == e.get("want"):
+                return False
+            seen.add(key)
+    return required == seen
+
+
 def valid(row):
-    return (isinstance(row, dict) and FIELDS <= row.keys() <= FIELDS | {"updatedAt", "trace"}
+    return (isinstance(row, dict) and FIELDS <= row.keys() <= FIELDS | {"updatedAt", "trace", "mirrorNotes"}
             and row["format"] == "takt-v1" and row["version"] == 1
             and isinstance(row["sessionId"], str) and ID.fullmatch(row["sessionId"])
             and row["stop"] in ("timer", "recovered", "manual")
@@ -35,7 +59,8 @@ def valid(row):
             and ("trace" not in row or isinstance(row["trace"], dict)
                  and row["trace"].get("version") == 1
                  and all(isinstance(row["trace"].get(k), list) for k in ("keys", "groups", "actions", "pauses"))
-                 and len(row["trace"]["keys"]) == row["stats"]["presses"]))
+                 and len(row["trace"]["keys"]) == row["stats"]["presses"])
+            and valid_notes(row))
 
 
 def directory():

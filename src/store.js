@@ -64,7 +64,7 @@ function checkRecord(r){
       }else if(!arr(v))return false;
     }
   }
-  return Adapt.valid(c,s)&&Chronicle.valid(r)&&Object.keys(counts).every(k=>s[k]===counts[k])&&Array.isArray(s.rhythm)&&
+  return Adapt.valid(c,s)&&Chronicle.valid(r)&&Mirror.validNotes(r)&&Object.keys(counts).every(k=>s[k]===counts[k])&&Array.isArray(s.rhythm)&&
     s.rhythm.every(r=>r==null||(Array.isArray(r)&&r.length===2&&r.every(nat)))&&
     s.rhythm.reduce((a,r)=>a+(r?r[0]+r[1]:0),0)===s.presses;
 }

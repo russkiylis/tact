@@ -1,6 +1,6 @@
 /* Долговременная память воспроизводится из первичных JSON. Дни считаются по Москве.
    Специально подобранные фразы не подтверждают перенос навыка на обычный материал. */
-const Recall=((T,A,H,M)=>{
+const Recall=((T,A,H,M,X)=>{
   const DAY=86400000,steps=[1,3,7,14,30];
   const dayNumber=stamp=>Math.round(Date.parse(M.dayKey(stamp)+'T00:00:00Z')/DAY);
   const dayLabel=n=>new Date(n*DAY).toISOString().slice(0,10);
@@ -89,7 +89,7 @@ const Recall=((T,A,H,M)=>{
   }
   function profile(rows,c,hints,limit,technique='unknown',now=Date.now()){
     const today=dayNumber(now),priorities=new Map(),records=new Map(),days=new Map();
-    const data={today,technique,limit,records,priorities,days,rows:[],list:[]};
+    const data={today,technique,limit,records,priorities,days,rows:[],list:[],mirrorSeed:X.pool(),mirrors:new Map()};
     if(!A.eligible(c))return data;
     const filtered=rows.filter(r=>compatible(r,c,hints,limit,technique)&&dayNumber(r.startedAt)<=today)
       .sort((a,b)=>a.startedAt.localeCompare(b.startedAt));
@@ -152,6 +152,13 @@ const Recall=((T,A,H,M)=>{
       data.list.push(entry);
     }
     data.list.sort((a,b)=>b.score-a.score||b.weakDays-a.weakDays||b.total-a.total);
+    // Считаем по исходным позициям. У старых агрегатов нет нужной связи между
+    // предыдущим знаком и первой заменой, они остаются в обычных измерениях.
+    data.mirrorSeed=X.collect(filtered.filter(r=>today-dayNumber(r.startedAt)<X.limits.days));
+    data.mirrors=X.signals(data.mirrorSeed);
+    for(const [label] of data.mirrors)if(!eligible(c,label))data.mirrors.delete(label);
+    data.basePriorities=priorities;
+    data.priorities=X.prioritize(priorities,data.mirrors);
     return data;
   }
   function intervals(rows){
@@ -184,11 +191,13 @@ const Recall=((T,A,H,M)=>{
       if(!k.trim()||Math.max(v.first,v.ms.length)<(k.length===1?8:5)||!eligible(c,k))continue;
       items.set(k,v);
     }
-    return {items,baseline,observe};
+    const mirrors=X.add(X.pool(),{trace,config:c},list);
+    return {items,baseline,observe,mirrors,trimmed:list[0]?.e.pos>0};
   }
   return {profile,ordinary,baselines,observe,intervals,compatible,dayNumber,dayLabel,steps,recent};
 })(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
    typeof module!=='undefined'&&module.exports?require('./adaptive.js'):Adapt,
    typeof module!=='undefined'&&module.exports?require('./chronicle.js'):Chronicle,
-   typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics);
+   typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics,
+   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror);
 if(typeof module!=='undefined'&&module.exports)module.exports=Recall;

@@ -57,6 +57,8 @@ function resetPractice(pin=''){
   const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||'unknown';
   profile=getRecall(config,prefs.hints,prefs.limit,technique);
   if(run.data.trace)run.data.trace.basis={technique,sessions:profile.rows.length,days:profile.days.size,
+    mirrorPairs:Adapt.activeIn(config)?[...profile.mirrors.keys()].filter(k=>k.length===2):[],
+    mirrorKeys:Adapt.activeIn(config)?[...profile.mirrors.keys()].filter(k=>k.length===1):[],
     priorities:Adapt.activeIn(config)?Adapt.prioritized(Adapt.sortCandidates(profile.priorities.values())).map(v=>v.label):[]};
   generate=Adapt.trainer(config,[],Math.random,pin,profile);
   recentMistakes=[];lastBurst=-1;

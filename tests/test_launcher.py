@@ -66,6 +66,23 @@ class SaveTests(unittest.TestCase):
                 launcher.store(invalid)
         self.assertEqual(launcher.history(), [more])
 
+    def test_mirror_notes_do_not_replace_or_duplicate_trace(self):
+        row = event()
+        row["stats"]["presses"] = 3
+        row["trace"]["keys"] = [dict(pos=0, want="s", key="s"), dict(pos=1, want="k", key="l"),
+                                dict(pos=1, want="k", key="k")]
+        launcher.store(row)
+        marked = dict(row, mirrorNotes={"1": "paired"}, updatedAt="2026-12-28T12:01:00.000Z")
+        launcher.store(marked)
+        self.assertEqual(launcher.history(), [marked])
+        for invalid in ({"1": "invalid"}, {"0": "other"}, {"2": "drift"}, [], {"01": "paired"}):
+            with self.assertRaises(ValueError):
+                launcher.store(dict(marked, mirrorNotes=invalid))
+        clear = dict(row, updatedAt="2026-12-28T12:02:00.000Z")
+        launcher.store(clear)
+        self.assertEqual(launcher.history(), [clear])
+        self.assertFalse(launcher.valid(dict(clear, config={"style": "free"}, mirrorNotes={"1": "drift"})))
+
     def test_settings_batches_and_old_rows(self):
         pref = {"trace": False, "lang":"ru", "subset":"low2", "groups":[], "hints":False}
         launcher.settings(pref)

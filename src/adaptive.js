@@ -1,6 +1,6 @@
 /* Подмешивание сложных движений в обычную ленту.
    Время сравнивается внутри одного вида задания. Интервалы на пробеле обрабатываются отдельно. */
-const Adapt = ((T)=>{
+const Adapt = ((T,X)=>{
   const eligible=c=>['mix','words','groups'].includes(c.style)&&c.subset!=='custom';
   const activeIn=c=>c.adapt?.version===1;
   const blank=()=>({version:1,groups:0,focused:0,picks:{},added:{}});
@@ -194,7 +194,7 @@ const Adapt = ((T)=>{
   }
   function trainer(config,rows,rand=Math.random,pin='',profile=null){
     const basic=T.generator(config,rand);
-    const memory=activeIn(config)?(profile?new Map(profile.priorities):mostRecent(rows)):new Map();
+    const memory=activeIn(config)?(profile?new Map(profile.basePriorities||profile.priorities):mostRecent(rows)):new Map();
     let priorities=[],count=0,due=4,last='',lastUpdate=-1,rotation=0;
     const recent=[],used=new Map(),marks=[];
     let deferred='',lastPicked=false,easeUntil=0,lastBurst=-1;
@@ -223,7 +223,11 @@ const Adapt = ((T)=>{
         }
       }
       if(stats.first<easeUntil){priorities=[];return}
-      const sorted=sortCandidates(memory.values()).filter(x=>feasible(config,x.label)&&
+      // Не записываем надбавку в память повторно при каждой перерисовке.
+      // После выхода начала сеанса за пределы окна опираемся на свежие движения.
+      const mirrors=pattern?.mirrors?X.signals(pattern.trimmed?null:profile?.mirrorSeed,pattern.mirrors):profile?.mirrors;
+      const ranked=mirrors?.size?X.prioritize(memory,mirrors):memory;
+      const sorted=sortCandidates(ranked.values()).filter(x=>feasible(config,x.label)&&
         (config.style!=='words'||possibleWords(config,x.label).length));
       if(pin&&feasible(config,pin)&&rotation<6){
         sorted.unshift({label:pin,manual:true,score:Math.max(1,sorted[0]?.score||0)*1.4});
@@ -242,7 +246,7 @@ const Adapt = ((T)=>{
           word=context(config,choice.label,recent,rand,choice.confusedWith);
           if(word){
             focus=last=choice.label;used.set(focus,(used.get(focus)||0)+1);
-            why=choice.manual?'вручную':choice.review?'проверка':choice.wrong?(choice.confusedWith?'замена':'ошибки'):choice.slow?'задержка':'повтор';
+            why=choice.manual?'вручную':choice.mirror?'зеркало':choice.review?'проверка':choice.wrong?(choice.confusedWith?'замена':'ошибки'):choice.slow?'задержка':'повтор';
             due=count+4+Math.floor(rand()*3);if(choice.manual)rotation++;break;
           }
         }
@@ -286,5 +290,6 @@ const Adapt = ((T)=>{
   }
   return {eligible,activeIn,blank,valid,comparable,history,evidence,sortCandidates,prioritized,mostRecent,
     feasible,fits,possibleWords,context,trainer,logStart,logPair,splitPairs,withOrdinary};
-})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt);
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror);
 if(typeof module!=='undefined'&&module.exports)module.exports=Adapt;

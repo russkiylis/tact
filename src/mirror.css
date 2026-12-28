@@ -1,0 +1,57 @@
+/* Сравнение одной замены с другими входами на ту же клавишу */
+.mirrorSummary,.mirrorLegend,.mirrorChoose,.mirrorReason,.mirrorBar>div:first-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mirrorTypes{margin-top:16px;display:flex}
+.mirrorTypes .labControls{flex-wrap:wrap}
+.mirrorTypes .link,.mirrorCard .labControls .link{flex:auto}
+.mirrorSummary{font-size:14px;color:var(--dim);margin-top:14px}
+.mirrorSummary b{font:600 15px var(--mono);color:var(--white)}
+.mirrorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vw,42px);margin:22px 0;align-items:start}
+.mirrorGrid>div{min-width:0}
+.mirrorGrid>div+div{padding-left:clamp(18px,3vw,34px);border-left:1px solid var(--edge)}
+.mirrorGrid .labLine h3{margin:0;line-height:1.6}
+.mirrorGrid p:last-child{margin-bottom:0}
+.mirrorChoose{font-size:14px;font-weight:650}
+.mirrorChoose select{flex:auto;min-width:0;max-width:100%;text-overflow:ellipsis}
+.mirrorBoard{margin:20px 0 15px}
+.mirrorKeys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(2px,.38vw,6px);margin-top:6px}
+.mirrorKeys span{display:grid;place-items:center;aspect-ratio:1/1.13;background:var(--soft);color:var(--dim);border:1px solid var(--edge);border-bottom-width:3px;border-radius:7px;font:550 clamp(12px,1.6vw,17px) var(--mono)}
+.mirrorKeys .from{color:var(--gold);background:#3d352b;border-color:#997246}
+.mirrorKeys .want{color:var(--mint);background:#17403d;border-color:#3ba68b}
+.mirrorKeys .mirror{color:var(--coral);background:#492e34;border-color:#be6d67}
+.mirrorLegend{gap:8px 18px;font-size:13px;margin:14px 0 0}
+.mirrorLegend>.from{color:var(--gold)}
+.mirrorLegend .mono{font-weight:700}
+.mirrorBar{margin-top:16px}
+.mirrorBar>div:first-child{justify-content:space-between;color:var(--white);font-size:14px;gap:4px}
+.mirrorBar b{font:600 15px var(--mono);color:var(--coral)}
+.mirrorBar.control b{color:var(--dim)}
+.mirrorTrack{border-radius:8px;height:9px;background:var(--edge);margin:8px 0 4px}
+.mirrorTrack i{background:var(--coral);border-radius:inherit;display:block;height:100%}
+.mirrorBar.control i{background:#90accb}
+.mirrorBar small,.mirrorEvent small{font-size:12px;line-height:1.55;display:block;color:var(--dim)}
+.mirrorReason{background:var(--soft);border-radius:12px;justify-content:space-between;padding:13px 17px}
+.mirrorCard .mirrorReason p{flex:1 1 290px;margin:0;line-height:1.6}
+.mirrorRules{padding-top:12px;border-top:1px solid var(--edge)}
+.mirrorEvent{display:grid;grid-template-columns:1.08fr 1.1fr 1.35fr minmax(205px,1.55fr);gap:10px 14px;font-size:14px;padding:14px 0;border-top:1px solid var(--edge);align-items:center}
+.mirrorEvent.single{grid-template-columns:1.3fr 1fr minmax(205px,1fr);margin-top:12px;padding-bottom:0}
+.mirrorEvent .link{padding:0;font-family:var(--mono)}
+.mirrorEvent small{margin-top:5px}
+.mirrorEvent select{max-width:100%;min-width:0;font-size:13px}
+.mirrorEvent code{font:500 15px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.mirrorEvent mark{background:#23534d;color:var(--mint);padding:0 2px;border-radius:4px}
+.mirrorCard button[data-save]{margin-left:auto}
+@media(max-width:810px){
+  .mirrorGrid{grid-template-columns:1fr}
+  .mirrorGrid>div+div{border-left:none;padding-left:0;border-top:1px solid var(--edge);padding-top:20px}
+  .mirrorBoard{max-width:460px}
+  .mirrorEvent,.mirrorEvent.single{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mirrorEvent.single select{grid-column:1/-1}
+}
+@media(max-width:525px){
+  .mirrorChoose select,.mirrorEvent select{width:100%}
+  .mirrorEvent,.mirrorEvent.single{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mirrorEvent>div:nth-child(3),.mirrorEvent select{grid-column:1/-1}
+  .mirrorEvent>div:nth-child(3) small{display:inline-block;margin:0 0 0 10px}
+  .mirrorLegend{font-size:12px;gap:6px 11px}
+  .mirrorKeys span{border-radius:5px}
+}

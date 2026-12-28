@@ -4,7 +4,7 @@ const Chronicle=((T)=>{
   const printable=k=>typeof k==='string'&&/^[\x20-\x7eА-Яа-яЁё№\n]$/u.test(k);
   const tag=k=>typeof k==='string'&&k.length>0&&k.length<=40;
   const actionKinds=['shift','caps','erase','repeat','layout','hintOn','hintOff','outside','tab'];
-  const sources=['обычная','выбор','повтор','замена','ошибки','задержка','вручную','проверка'];
+  const sources=['обычная','выбор','повтор','замена','ошибки','задержка','вручную','проверка','зеркало'];
   const diff=(x,y)=>x==null||y==null?null:T.round(x-y);
   class Session extends T.Run{
     constructor(config,limit,hints,id,enabled=true){

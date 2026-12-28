@@ -206,7 +206,7 @@ def collect(root):
                         conflicts.add(key)
                         continue
                     earlier, later = (stamp(x.get("updatedAt", x["endedAt"])) for x in (old, r))
-                    if earlier == later and any(old[k] != r[k] for k in ("technique", "swaps", "looked")):
+                    if earlier == later and any(old.get(k) != r.get(k) for k in ("technique", "swaps", "looked", "mirrorNotes")):
                         conflicts.add(key)
                     if earlier >= later:
                         continue
@@ -354,8 +354,9 @@ def series_summary(rows, detail=False):
                                          ms=list((Counter(v["ms"]) - Counter(a["ms"])).elements())))
                 pooled.update(ordinary=combine(ordinary), selected=combine(selected))
             result["pairs"][p] = pooled
-        traced = [takt_trace.summary(r, quantile) for r in part if "trace" in r]
+        traced = [takt_trace.summary(r, quantile, include_mirrors=False) for r in part if "trace" in r]
         result["traced"] = len(traced)
+        result["mirrors"] = takt_trace.mirror_series(part, detail) if traced and not free else None
         if traced and not free:
             result["bursts"] = sum(len(x["bursts"]) for x in traced)
             result["retryErrors"] = sum(x["retryErrors"] for x in traced)
@@ -370,7 +371,7 @@ def series_summary(rows, detail=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", nargs="?", type=Path, default=ROOT / "Такт", help="папка с измерениями")
-    parser.add_argument("--details", action="store_true", help="пары, тройки, хронология ошибок и сочетания до пяти знаков")
+    parser.add_argument("--details", action="store_true", help="пары, тройки, хронология ошибок, зеркальные замены и сочетания до пяти знаков")
     parser.add_argument("--series", action="store_true", help="сгруппировать измерения в сопоставимых условиях")
     args = parser.parse_args()
     root = args.folder

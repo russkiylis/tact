@@ -3,6 +3,8 @@ from collections import Counter, defaultdict
 from statistics import median
 import string
 
+import takt_mirror
+
 CHARS = set(string.ascii_letters + string.digits + string.punctuation + " \n" +
             "йцукенгшщзхъфывапролджэячсмитьбюёЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮЁ№")
 ROWS = {"en": "asdfghjkl;", "ru": "фывапролдж"}
@@ -20,7 +22,7 @@ ROW_IDS = list(TITLE)[:10]
 READING = set(TITLE) - set(ROW_IDS)
 CODE = {"terminal", "sql", "cpp", "qml", "extreme"}
 ACTIONS = {"shift", "caps", "erase", "repeat", "layout", "hintOn", "hintOff", "outside", "tab"}
-REASONS = {"обычная", "выбор", "повтор", "замена", "ошибки", "задержка", "вручную", "проверка"}
+REASONS = {"обычная", "выбор", "повтор", "замена", "ошибки", "задержка", "вручную", "проверка", "зеркало"}
 
 
 def title(config):
@@ -46,6 +48,8 @@ def alphabet(c):
 
 def validate(row, number, count):
     if "trace" not in row:
+        if "mirrorNotes" in row:
+            raise ValueError("Нет хронологии для проверки отметки")
         return
     x, s = row["trace"], row["stats"]
     if (not isinstance(x, dict) or count(x["version"]) != 1
@@ -154,6 +158,9 @@ def validate(row, number, count):
         if (any(counts[key][f] != v[f] for f in ("first", "bad", "presses", "correct"))
                 or mistakes[key] != v["wrong"]):
             raise ValueError("Не сошлись замены")
+    if "mirrorNotes" in row:
+        takt_mirror.validate_notes(row, positions(x))
+
 
 def positions(trace):
     rows, group_index, current = [], 0, None
@@ -163,7 +170,7 @@ def positions(trace):
                 current = trace["groups"][group_index]
                 group_index += 1
             rows.append(dict(index=i, first=e, last=e, errors=0, fix=None,
-                             focus=current["focus"] if current else ""))
+                             focus=current["focus"] if current else "", group=current["pos"] if current else None))
         row = rows[-1]
         row["last"] = e
         if e["key"] != e["want"]:
@@ -192,7 +199,12 @@ def bursts(rows):
                  lastIndex=bad[b]["index"]) for a, b in ranges]
 
 
-def summary(row, quantile, detail=False):
+def mirror_series(rows, detail=False):
+    by_time = sorted(rows, key=lambda r: r["startedAt"])
+    return takt_mirror.analyze(((r, positions(r["trace"])) for r in by_time if "trace" in r), detail)
+
+
+def summary(row, quantile, detail=False, include_mirrors=True):
     x = row.get("trace")
     if x is None:
         return None
@@ -235,6 +247,19 @@ def summary(row, quantile, detail=False):
                 v["ms"].append(e["dt"] if size == 2 else round(e["t"] - span[0]["first"]["t"], 1))
                 for i, step in enumerate(span[1:]):
                     v["steps"][i].append(step["first"]["dt"])
+    if not free and include_mirrors:
+        out["mirrors"] = takt_mirror.analyze([(row, rows)], detail)
+        if detail:
+            coincident = {}
+            for kind in ("ordinary", "selected"):
+                scope = out["mirrors"][kind]
+                for tag, part in (("previous", scope), ("target", scope["direct"])):
+                    for pair in part["pairs"].values():
+                        for event in pair.get("events", []):
+                            coincident[event["index"]] = (tag, pair["mirror"], event["note"])
+            for error in misses:
+                if error["index"] in coincident:
+                    error["mirrorType"], error["mirrorKey"], error["mirrorNote"] = coincident[error["index"]]
     if not free:
         out.update(retryErrors=sum(max(p["errors"] - 1, 0) for p in rows),
                    repeatedPositions=sum(p["errors"] > 1 for p in rows), bursts=bursts(rows),
