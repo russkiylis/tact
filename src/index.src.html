@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0b111b">
+<title>Такт · Тренировка печати</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23132230'/%3E%3Cpath d='M6 16v5m7-12v14m7-17v14m7-9v6' fill='none' stroke='%2370e0bb' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*FONT*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <button class="brand" data-act="practice" aria-label="Такт, перейти к практике"><svg viewBox="0 0 38 38" class="mark" aria-hidden="true"><path d="M4 17v8M14 9v21M24 5v22M34 12v8"/></svg>Такт</button>
+    <nav aria-label="Навигация">
+      <button data-act="practice" aria-current="page"><i data-icon="keyboard"></i>Практика</button>
+      <button data-act="stats"><i data-icon="chart"></i>Статистика</button>
+      <button data-act="map"><i data-icon="map"></i>Карта</button>
+      <button data-act="history"><i data-icon="history"></i>История</button>
+    </nav>
+    <div class="tools">
+      <button class="icon" id="sound" data-act="sound" title="Включить звук" aria-label="Включить звук"><i data-icon="silent"></i></button>
+      <button class="icon" data-act="settings" title="Настройки" aria-label="Настройки"><i data-icon="settings"></i></button>
+    </div>
+  </div>
+</header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+<section id="practice">
+  <div class="hero">
+    <div class="titleLine">
+      <button class="titleButton" data-act="sets" id="setPicker" aria-haspopup="dialog"><span id="setName">Домашний ряд</span><i data-icon="down"></i></button>
+      <button data-act="language" id="language" title="Сменить раскладку">EN</button>
+    </div>
+    <div class="choices">
+      <div class="segments" id="times" role="group" aria-label="Длительность">
+        <button data-time="0"><i data-icon="infinity"></i>Дзен</button>
+        <button data-time="30">30 с</button>
+        <button data-time="60">1 мин</button>
+        <button data-time="180">3 мин</button>
+        <button data-time="300">5 мин</button>
+      </div>
+      <button class="dropdown" data-act="formats" id="formatPicker"><i data-icon="shuffle"></i><span id="formatName">Микс</span><i data-icon="down"></i></button>
+      <button class="dropdown" data-act="adapt" id="adaptToggle" aria-pressed="true" title="Чаще встречать трудные переходы внутри обычных слов и групп"><i data-icon="tune"></i>Подстройка<span class="tinySwitch" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="trainingStrip">
+    <button data-act="route" id="routeButton"><i data-icon="map"></i>Маршрут<span id="stageNumber"></span></button>
+    <button data-act="recall" id="recallButton" title="Как тренажёр выбрал материал"><i data-icon="trend"></i><span id="recallLabel">Память</span></button>
+    <button data-act="settings" id="traceBadge" title="Какие нажатия останутся в истории"></button>
+  </div>
+  <div id="recovery" hidden></div>
+  <div class="session">
+    <div class="bar">
+      <div class="readings">
+        <div class="clock" title="Время набора без пауз"><i data-icon="clock"></i><b id="clock">00:00</b></div>
+        <div title="Слов в минуту, по 5 знаков. После 5 секунд"><i data-icon="speed"></i><b id="speed">—</b><span>WPM</span></div>
+        <div title="Доля верных нажатий, включая повторы"><i data-icon="aim"></i><b id="accuracy">—</b><span>%</span></div>
+        <div title="Последний интервал между нажатиями"><i data-icon="pulse"></i><b id="interval">—</b><span>мс</span></div>
+      </div>
+      <div class="controls">
+        <button title="Пауза (Esc)" class="icon" data-act="pause" id="pause" aria-label="Пауза" disabled><i data-icon="pause"></i></button>
+        <button title="Завершить (Ctrl + Enter)" class="btn ghost" data-act="finish" id="finish" disabled><i data-icon="stop"></i><span>Завершить</span></button>
+      </div>
+      <div id="progress"></div>
+    </div>
+    <div id="surface" aria-label="Поле тренировки">
+      <div id="lines" dir="ltr" aria-hidden="true"></div>
+      <textarea id="capture" aria-label="Введи выделенные символы" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="1" inputmode="text"></textarea>
+      <div class="pausePane" id="pausePane" hidden>
+        <strong>Пауза</strong><p id="pauseText"></p>
+        <div class="actions"><button class="btn primary" data-act="resume"><i data-icon="play"></i>Продолжить</button><button class="btn ghost" data-act="finish">Завершить</button></div>
+      </div>
+    </div>
+    <div class="statusline">
+      <div id="guidance" role="status"></div>
+      <div class="rightside"><span class="count" id="typed"></span><button data-act="hints" id="hintToggle" title="Показать или скрыть подсказку пальцев"></button></div>
+    </div>
+  </div>
+  <div id="keyboard" aria-label="Расположение клавиш">
+    <div id="caps"></div>
+    <div class="spaceholder"><div id="space" class="cap"><i data-icon="space"></i></div></div>
+    <div id="finger"></div>
+  </div>
+  <div class="shortcuts">
+    <span><kbd>Esc</kbd> Пауза</span>
+    <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> Завершить</span>
+    <button data-act="help"><i data-icon="info"></i>Как это работает</button>
+  </div>
+</section>
+<section id="stats" hidden aria-label="Статистика"></section>
+<section id="map" hidden></section>
+<section id="history" hidden></section>
+</main>
+<footer><button id="saveInfo" data-act="storage"><i data-icon="drive"></i>Сохранение</button><span>Такт · 2.0</span></footer>
+<dialog id="modal" aria-labelledby="dialogHeading">
+  <div class="dialogHead"><h2 id="dialogHeading"></h2><button data-act="close" class="icon" aria-label="Закрыть"><i data-icon="x"></i></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<input type="file" id="files" accept=".json,application/json" multiple hidden>
+<div id="toast" role="status" hidden></div>
+<noscript>Чтобы открыть тренажёр, включи JavaScript для этого файла.</noscript>
+<script>
+/*SOURCE*/
+</script>
+</body>
+</html>
