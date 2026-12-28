@@ -1,0 +1,25 @@
+# Practice data is private, including typing traces, exports and incomplete attempts.
+/Такт/
+/sessions/
+/history/
+*.json
+*.jsonl
+*.ndjson
+*.csv
+*.part
+.takt-*
+.dq-sync-*
+
+# Developer machines
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.coverage
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
