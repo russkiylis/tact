@@ -27,7 +27,7 @@ python3 launcher.py
 
 Keep the terminal open while typing. The launcher serves the app on the loopback interface and saves sessions in `Такт/` next to the launcher. You can also run `python3 launcher.py --no-open` and open the printed address yourself.
 
-Choose **Практика → Домашний ряд → Микс → Дзен** for an untimed session. Press **Esc** to pause or resume and **Ctrl + Enter** to finish. **Маршрут** opens the course. **Статистика** opens the reports.
+Choose **Практика → Домашний ряд → Микс → Дзен** for an untimed session. Press **Esc** to pause or resume and **Ctrl + Enter** to finish. **Маршрут** opens the course. **Статистика** opens the reports. New sessions assume touch typing with no finger substitutions or glances at the keyboard. You can change any exception after the session. The **авто** labels distinguish defaults from your own observations.
 
 **Privacy.** Detailed recording is on by default inside the exercise. Traces can reconstruct what you typed, including mistakes and free typing. Keep private work and passwords out of exercises. Turn off **Настройки → Хронология нажатий** before a session to store aggregate measurements only. JSON and CSV exports are private files. The screenshots below use synthetic sessions.
 
@@ -46,7 +46,7 @@ Choose **Практика → Домашний ряд → Микс → Дзен*
 
 [Скачай архив](https://github.com/russkiylis/tact/archive/refs/heads/main.zip) и распакуй. Можно сразу открыть `index.html`. Для автосохранения в папку и восстановления после сбоя запусти `python3 launcher.py` в каталоге проекта. Понадобится Python 3.9 или новее. Оставь терминал открытым на время тренировки. Результаты появятся в подпапке `Такт/` рядом с программой.
 
-Начни с **Практика → Домашний ряд → Микс → Дзен**. В «Дзене» нет таймера на завершение. **Esc** ставит на паузу, **Ctrl + Enter** заканчивает подход. В конце можно отметить постановку рук, подмены пальцев и взгляды на клавиатуру. Браузер определяет нажатые клавиши. Какие пальцы работали, знаешь только ты.
+Начни с **Практика → Домашний ряд → Микс → Дзен**. В «Дзене» нет таймера на завершение. **Esc** ставит на паузу, **Ctrl + Enter** заканчивает подход. По умолчанию сохраняется новая постановка без подмен пальцев и взглядов на клавиатуру. Поля с пометкой **авто** можно оставить как есть, поправить по отдельности или подтвердить кнопкой «Всё верно». Браузер определяет нажатые клавиши. Какие пальцы работали, знаешь только ты.
 
 **Приватность.** Подробная запись включена по умолчанию в поле упражнения. Из неё можно восстановить введённые символы, в том числе ошибки и свободный набор. Для хранения только сводки до начала отключи **Настройки → Хронология нажатий**. Не печатай секреты и не публикуй файлы своей истории. Перед очисткой хранилища браузера выгрузи историю в JSON.
 

@@ -374,6 +374,11 @@ select,#customInput{background:#0e1825;border:1px solid #3a4b61;border-radius:10
 .download{text-align:center;display:flex;align-items:center;flex-direction:column;gap:5px}
 .download .link{font-size:12px;color:var(--dim)}
 .observationTitle small{display:block;margin-top:5px}
+.observationTitle .link{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin:5px 0 0;padding:2px 0}
+.observationTitle .link .glyph{width:14px;height:14px}
+.observation .autoFlag{display:inline-block;margin-left:5px;color:var(--mint);font-size:11px;font-weight:550}
+.observation label{min-width:0}
+@media(max-width:620px){.observationTitle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.observationTitle .link,.observationTitle small{margin:0}.observation label span{min-height:2.9em}}
 .insight{display:flex;gap:18px;align-items:center;background:#12282d;border-color:#294947;padding:19px 24px;margin:14px 0 20px}
 .insight>div:nth-child(2){flex:1}
 .insight h3{color:#b5f8df}
@@ -1226,7 +1231,7 @@ body[data-view=stats] #scene{opacity:.43}
 <section id="map" hidden></section>
 <section id="history" hidden></section>
 </main>
-<footer><button id="saveInfo" data-act="storage"><i data-icon="drive"></i>Сохранение</button><span>Такт · 2.1</span></footer>
+<footer><button id="saveInfo" data-act="storage"><i data-icon="drive"></i>Сохранение</button><span>Такт · 2.2</span></footer>
 <dialog id="modal" aria-labelledby="dialogHeading">
   <div class="dialogHead"><h2 id="dialogHeading"></h2><button data-act="close" class="icon" aria-label="Закрыть"><i data-icon="x"></i></button></div>
   <div id="dialogBody"></div>
@@ -1564,12 +1569,27 @@ const Takt = ((C) => {
     if(globalThis.crypto?.randomUUID)return crypto.randomUUID();
     return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
   }
+  // Значения для новых записей. У старых записей без assumed сохраняем их собственные ответы.
+  const observationDefaults=Object.freeze({technique:'new',swaps:'no',looked:'no'});
+  function validAssumptions(row){
+    const fields=row.assumed;
+    return fields===undefined||Array.isArray(fields)&&fields.length<=3&&new Set(fields).size===fields.length&&
+      fields.every(k=>typeof k==='string'&&Object.hasOwn(observationDefaults,k)&&row[k]===observationDefaults[k]);
+  }
+  function setObservation(row,field,value){
+    if(!Object.hasOwn(observationDefaults,field))return;
+    row[field]=value;
+    if(row.assumed){
+      row.assumed=row.assumed.filter(k=>k!==field);
+      if(!row.assumed.length)delete row.assumed;
+    }
+  }
   // Базовые распределения. Chronicle.Session при включённой записи добавляет события.
   class Run{
     constructor(config,limit,show,id=identifier()){
       this.data={format:'takt-v1',version:VERSION,sessionId:id,config,limitSec:limit,
         hintsUsed:!!show,startedAt:null,endedAt:null,activeMs:0,wallMs:0,pausedMs:0,
-        stop:null,technique:'unknown',swaps:'unknown',looked:'unknown',stats:empty()};
+        stop:null,...observationDefaults,assumed:Object.keys(observationDefaults),stats:empty()};
       this.state='ready';this.segment=null;this.total=0;this.holds=new Map();
       this.last=null;this.errorAt=null;this.prevEdge=null;this.origin=null;this.lastPress=null;
     }
@@ -1715,7 +1735,7 @@ const Takt = ((C) => {
     }).filter(r=>r.slow||r.misses).sort((a,b)=>b.score-a.score||b.total-a.total);
   }
   return {course:C,layouts,subsets,formats,fingers,STALL,MIN_N,chars,words,parseGroups,recipe,generator,Run,
-    empty,keyStat,edgeStat,round,quantile,sum,keyRows,summary,rank};
+    empty,keyStat,edgeStat,round,quantile,sum,keyRows,summary,rank,observationDefaults,validAssumptions,setObservation};
 })(typeof module!=='undefined'&&module.exports?require('./course.js'):Course);
 if(typeof module!=='undefined' && module.exports)module.exports=Takt;
 
@@ -3025,7 +3045,7 @@ function checkRecord(r){
     ||![0,30,60,180,300].includes(r.limitSec)||(r.limitSec&&r.activeMs>r.limitSec*1000+.1)
     ||!['manual','timer','recovered'].includes(r.stop)||typeof r.hintsUsed!=='boolean'
     ||![r.swaps,r.looked].every(k=>typeof k==='string'&&Object.hasOwn(boolLabels,k))
-    ||typeof r.technique!=='string'||!Object.hasOwn(topics,r.technique))return false;
+    ||typeof r.technique!=='string'||!Object.hasOwn(topics,r.technique)||!Takt.validAssumptions(r))return false;
   const c=r.config,s=r.stats;
   if(!c||!['en','ru'].includes(c.lang)||typeof c.subset!=='string'||!(Object.hasOwn(Takt.subsets,c.subset)||Course.deck(c.subset))
      ||typeof c.style!=='string'||!Object.hasOwn(Takt.formats,c.style)||!Array.isArray(c.groups)||c.groups.length>60
@@ -3247,7 +3267,7 @@ async function importData(files){
 }
 
 
-const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'latest'};
+const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'new'};
 function checkedPrefs(source){
   const p={...defaults};
   if(!source||typeof source!=='object')return p;
@@ -3303,7 +3323,7 @@ function resetPractice(pin=''){
   $('adaptToggle').setAttribute('aria-pressed',String(Adapt.activeIn(config)));
   run=new Chronicle.Session(config,prefs.limit,prefs.hints,undefined,prefs.trace);
   const rows=allSessions(),seed=rows.find(r=>Recall.compatible(r,config,prefs.hints,prefs.limit,r.technique)&&Recall.dayNumber(r.startedAt)<=Recall.dayNumber(Date.now()));
-  const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||'unknown';
+  const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||run.data.technique;
   profile=getRecall(config,prefs.hints,prefs.limit,technique);
   if(run.data.trace)run.data.trace.basis={technique,sessions:profile.rows.length,days:profile.days.size,
     mirrorPairs:Adapt.activeIn(config)?[...profile.mirrors.keys()].filter(k=>k.length===2):[],
@@ -3667,12 +3687,22 @@ function diskStatus(row){
 function updateDiskStatus(row){
   if($('diskStatus')&&row.sessionId===selectedId)$('diskStatus').textContent=diskStatus(row);
 }
+function observationTitle(r){
+  const n=r.assumed?.length||0;
+  return '<h3>Как печатал?</h3>'+(n?'<small>'+(n===3?'По умолчанию':'Есть отметки «авто»')+'</small>'+
+    '<button class="link" data-act="confirmTechnique" title="Подтвердить все три отметки">Всё верно '+icon('check')+'</button>':
+    '<small>Для следующего разбора</small>');
+}
+function observationField(r,key,label,options,description){
+  const auto=r.assumed?.includes(key)?'<small class="autoFlag" title="Значение по умолчанию">авто</small>':'';
+  return '<label><span>'+label+auto+'</span>'+selectMenu(key,options,r[key],description)+'</label>';
+}
 function techniquePanel(r){
   return '<div class="paper observation">'+
-    '<div class="observationTitle"><h3>Как печатал?</h3><small>Для следующего разбора</small></div>'+
-    '<label>Постановка'+selectMenu('technique',topics,r.technique,'Постановка')+'</label>'+
-    '<label>Подменял пальцы?'+selectMenu('swaps',boolLabels,r.swaps,'Подменял пальцы')+'</label>'+
-    '<label>Смотрел вниз?'+selectMenu('looked',boolLabels,r.looked,'Смотрел на клавиатуру')+'</label>'+
+    '<div class="observationTitle" id="observationTitle">'+observationTitle(r)+'</div>'+
+    observationField(r,'technique','Постановка',topics,'Постановка')+
+    observationField(r,'swaps','Подменял пальцы?',boolLabels,'Подменял пальцы')+
+    observationField(r,'looked','Смотрел вниз?',boolLabels,'Смотрел на клавиатуру')+
     '<div class="download">'+action('download','Скачать JSON','save','primary')+'<button class="link" data-act="storage" id="diskStatus">'+diskStatus(r)+'</button></div></div>';
 }
 function rhythm(row){
@@ -3906,7 +3936,7 @@ function renderHistory(){
       const m=aggregate(r);
       return '<div class="historyEntry"><button class="historyRow" data-record="'+r.sessionId+'">'+
         '<span><b>'+configTitle(r.config)+' · '+r.config.lang.toUpperCase()+'</b><small>'+dateText(r.startedAt)+' МСК · '+Takt.formats[r.config.style]+(r.limitSec?' · '+r.limitSec+' с':' · Дзен')+(Adapt.activeIn(r.config)?' · авто':'')+'</small></span>'+
-        '<span class="tag">'+topics[r.technique]+'</span>'+capPill(clocks(r.activeMs/1000),'Время')+capPill(fmt(m.wpm,1),'WPM')+capPill(showPct(m.accuracy),'Точность')+capPill(showMs(m.p50),'Медиана')+icon('arrow')+'</button>'+
+        '<span class="tag">'+topics[r.technique]+(r.assumed?.includes('technique')?' · авто':'')+'</span>'+capPill(clocks(r.activeMs/1000),'Время')+capPill(fmt(m.wpm,1),'WPM')+capPill(showPct(m.accuracy),'Точность')+capPill(showMs(m.p50),'Медиана')+icon('arrow')+'</button>'+
         '<button class="icon" data-save="'+r.sessionId+'" aria-label="Скачать JSON" title="Скачать JSON">'+icon('save')+'</button></div>';
     }).join(''):'<p class="blank">По этой раскладке пока нет тренировок.</p>')+
     (filtered.length>historyLimit?'<button class="link more" data-act="historyMore">Показать ещё</button>':'')+'</div>'+
@@ -3923,6 +3953,18 @@ function methodology(){
     '<p>Для отметки медленной пары нужны хотя бы пять чистых повторов и задержка свыше 20% от своей медианы. Для повторяющихся промахов — от двух ошибок на пяти или более целях. Это ориентиры для тренировки.</p>'+
     '<p>Время берётся из событий браузера в миллисекундах. Доступная точность зависит от браузера и клавиатуры. Автоповтор, вставка и смена раскладки не считаются набором. Промежутки после потери фокуса не склеиваются.</p>');
 }
+function saveObservations(r){
+  r.updatedAt=new Date().toISOString();
+  saveLocal(r);Statistics.prefer(r);
+  if(folder||localServer)autoFile(r).then(()=>updateDiskStatus(r));
+  if($('observationTitle'))$('observationTitle').innerHTML=observationTitle(r);
+  for(const flag of document.querySelectorAll('.observation .autoFlag')){
+    const field=flag.closest('label').querySelector('select').id;
+    if(!r.assumed?.includes(field))flag.remove();
+  }
+  const button=document.querySelector('[data-scope="same"]');
+  if(button)button.textContent='Сходные · '+allSessions().filter(s=>sameSet(s,r)).length;
+}
 function reportChange(el){
   if(el.id==='historyLang'){historyLang=el.value;historyLimit=12;renderHistory();return}
   if(el.id==='order'){tableSort=el.value;detailTable();return}
@@ -3930,10 +3972,7 @@ function reportChange(el){
   if(['technique','swaps','looked'].includes(el.id)){
     const r=archive.get(selectedId);
     if(!r)return;
-    r[el.id]=el.value;r.updatedAt=new Date().toISOString();saveLocal(r);Statistics.prefer(r);
-    if(folder||localServer)autoFile(r).then(()=>updateDiskStatus(r));
-    const button=document.querySelector('[data-scope="same"]');
-    if(button)button.textContent='Сходные · '+allSessions().filter(s=>sameSet(s,r)).length;
+    Takt.setObservation(r,el.id,el.value);saveObservations(r);
   }
 }
 function reportAction(b){
@@ -3960,6 +3999,9 @@ function reportAction(b){
     return;
   }
   switch(d.act){
+    case 'confirmTechnique':
+      if(r?.assumed?.length){delete r.assumed;saveObservations(r);toast('Отметки о технике подтверждены')}
+      break;
     case 'historyMore':historyLimit+=20;renderHistory();break;
     case 'toggleFull':showFull=!showFull;detailTable();break;
     case 'metrics':methodology();break;
@@ -4771,7 +4813,8 @@ const Statistics = (()=>{
     const options=['Вся серия · '+attempts(scopeList.length),...scopeList.map((r,i)=>dateText(r.startedAt)+' · '+presses(r.stats.presses)+' · №'+(i+1))];
     const individual=scopeList.length>1?selectMenu('sIndividual',options,String(scopeList.findIndex(r=>r.sessionId===singleId)+1),'Вся серия или один подход'):'';
     return '<div class="sScope">'+selectMenu('sSeries',choices,String(seriesList.findIndex(g=>g.id===selected.id)),'Какие подходы сравнивать')+
-      individual+'<span>'+(scopeList.length===1?attempts(selected.rows.length)+' · ':'')+conditions(selected.ref)+'</span></div>';
+      individual+'<span>'+(scopeList.length===1?attempts(selected.rows.length)+' · ':'')+conditions(selected.ref)+
+      (selected.rows.some(r=>r.assumed?.length)?' · есть отметки по умолчанию':'')+'</span></div>';
   }
   function numbers(){
     const {s,summary:q,time,free}=data;
@@ -5075,9 +5118,11 @@ function routeDialog(){
       r.technique==='new'&&r.swaps==='no'&&r.looked==='no'&&r.stats.first>=40);
     const passes=new Map();
     for(const r of tests)if(!passes.has(Metrics.dayKey(r.startedAt)))passes.set(Metrics.dayKey(r.startedAt),r);
-    const ready=passes.size>=2&&[...passes.values()].slice(0,2).every(r=>r.stats.bad/r.stats.first<=.05);
+    const lastTwo=[...passes.values()].slice(0,2);
+    const ready=lastTwo.length===2&&lastTwo.every(r=>r.stats.bad/r.stats.first<=.05);
+    const automatic=lastTwo.some(r=>r.assumed?.length);
     const next=names[names.indexOf(stage)+1],title=Course.title({lang,subset:stage});
-    let status=ready?'Две проверки пройдены':rows.length?fmt(rows.length)+' подх. · '+passes.size+' дн. среза':'';
+    let status=ready?(automatic?'Два среза от 95% · есть отметки по умолчанию':'Две проверки пройдены'):rows.length?fmt(rows.length)+' подх. · '+passes.size+' дн. среза':'';
     if(Course.isCode(stage))status='EN'+(status?' · '+status:'');
     const tag=String(names.indexOf(stage)+1).padStart(2,'0');
     return {ready,title,next,row:'<div class="routeRow'+(current===stage?' selected':'')+'">'+
@@ -5091,8 +5136,8 @@ function routeDialog(){
     stages.map(k=>info[k].row).join('')+'</section>').join('');
   const intro='<div class="notice routeIntro"><div><small>'+(target===current?'Текущий этап':'Можно попробовать дальше')+
     '</small><b>'+htmlText(info[target].title)+'</b></div><button class="btn primary" data-stage="'+target+'">Открыть '+icon('arrow')+'</button></div>';
-  showModal('Маршрут',intro+'<p>Можно открыть любой этап. Срез даёт минуту одного и того же материала без подстройки. Для проверки новой постановки заранее скрой клавиши.</p>'+
-    '<details><summary>Когда двигаться дальше</summary><p>Мой ориентир для перехода — в последние два разных дня с проверкой пройти минутный срез с точностью первой попытки от 95% на 40 и более позициях. Считаю последний подход за день, где ты отметил новую постановку без подмен и взглядов вниз, с выключенными подсказками. Скорость и паузы смотри в динамике. Это подсказка для выбора занятия. Все этапы открыты.</p>'+
+  showModal('Маршрут',intro+'<p>Можно открыть любой этап. Срез даёт минуту одного и того же материала без подстройки. Для проверки новой постановки заранее скрой клавиши. Поправь отметки после среза, только если печатал иначе.</p>'+
+    '<details><summary>Когда двигаться дальше</summary><p>Мой ориентир для перехода — в последние два разных дня с проверкой пройти минутный срез с точностью первой попытки от 95% на 40 и более позициях. Учитываю последний подход за день с выключенными подсказками и новой постановкой без подмен и взглядов вниз. Отметки по умолчанию тоже учитываются. Скорость и паузы смотри в динамике. Это подсказка для выбора занятия. Все этапы открыты.</p>'+
     '<p>Порядок клавиш основан на программе Typing Jungle. Русские тексты, режимы для разработчика и критерии перехода составлены для «Такта».</p></details>'+
     '<div class="routeFlow">'+sections+'</div>'+
     '<div class="actions"><button data-act="homeOptions" class="btn ghost">Варианты домашнего ряда</button><button data-act="close" class="btn primary">Закрыть</button></div>');
@@ -5197,7 +5242,7 @@ function settings(){
     row('focus','Концентрация','Скрывать счётчики и фон во время набора')+
     row('sound','Звук клавиш','Тихий щелчок и отдельный сигнал промаха')+
     row('trace','Хронология нажатий','Только в упражнении. В JSON можно восстановить набранный текст, включая ошибки и свободный набор.'+(active()?' Изменится со следующего подхода.':''))+
-    '<div class="pref"><span><b>Память для подстройки</b><small>Использовать подходы с этой постановкой. Сам результат отмечай после набора.</small></span>'+
+    '<div class="pref"><span><b>Память для подстройки</b><small>Выбирает историю для подбора упражнений. Новый подход всегда начинается с отметки «Новая».</small></span>'+
     selectMenu('memoryFor',{latest:'Последняя серия',...topics},prefs.memoryFor,'Память по постановке')+'</div>'+
     '<div class="pref"><b>Размер текста</b><select id="zoom" aria-label="Размер текста">'+[['small','Меньше'],['regular','Обычный'],['large','Крупнее']].map(([k,v])=>'<option value="'+k+'"'+(prefs.size===k?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'+
     '<div class="actions"><button class="btn ghost" data-act="storage">'+icon('folder')+'Сохранение данных</button><button class="btn primary" data-act="close">Готово</button></div>');
@@ -5205,7 +5250,7 @@ function settings(){
 function storageDialog(){
   const pick=typeof window.showDirectoryPicker==='function';
   if(localServer){
-    showModal('Автосохранение','<div class="notice"><b>Папка «Такт» рядом с программой</b><p>Каждый завершённый подход записывается в отдельный JSON. Когда ты отмечаешь постановку и подмены, тот же файл обновляется. В следующий раз история загрузится из этой папки.</p></div>'+
+    showModal('Автосохранение','<div class="notice"><b>Папка «Такт» рядом с программой</b><p>Каждый завершённый подход записывается в отдельный JSON. Когда ты меняешь отметки о технике, обновляется тот же файл. В следующий раз история загрузится из этой папки.</p></div>'+
       '<p>Хронология хранит все попытки внутри упражнения. При выгрузке файла можно восстановить набранные символы. В настройках доступен режим только со сводкой.</p><p>Страница работает на этом компьютере. Пока тренируешься, оставь окно запуска открытым. Если запись не удалась, скачай JSON вручную.</p>'+
       '<div class="actions"><button class="btn ghost" data-act="import">'+icon('upload')+'Импорт JSON</button><button class="btn primary" data-act="exportAll"'+(!archive.size?' disabled':'')+'>'+icon('save')+'Вся история</button></div>');
     return;
@@ -5223,7 +5268,7 @@ function help(){
     '<p>После промаха просто нажми нужную клавишу. Исправленные символы отмечены янтарным. Удержание клавиши не создаёт повторных попыток.</p>'+
     '<p><b>Дзен</b> продолжается, пока ты сам не закончишь. В остальных режимах тоже можно остановиться раньше. <kbd>Esc</kbd> ставит тренировку на паузу и возвращает к набору. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> завершает её.</p>'+
     '<p><b>Статистика → Зеркала</b> сравнивает замены после разных клавиш. Например, после S нужна K, но нажалась L. Если помнишь, что произошло, выбери отметку рядом со временем промаха. Это можно сделать после завершения.</p>'+
-    '<p>Если сменишь вкладку, включится пауза. Для проверки без подсказок скрой клавиши до первого нажатия. А после тренировки отметь, как печатал.</p>'+
+    '<p>Если сменишь вкладку, включится пауза. Для проверки без подсказок скрой клавиши до первого нажатия. Новые подходы сразу сохраняются с новой постановкой, без подмен пальцев и взгляда вниз. Если что-то было иначе, поменяй только нужное поле. «Всё верно» подтверждает отметки по желанию.</p>'+
     '<p>На кнопке «Маршрут» можно перейти к любому этапу или повторить одинаковый срез без подстройки. ↵ означает Enter. Для отступов используй пробел.</p><p><b>Подстройка</b> использует повторяющиеся промахи и задержки из истории и текущего подхода. До одной группы из четырёх подбирается специально. Остальные идут обычным порядком. В срезах, парах, своих сериях и свободном наборе подстройка отключена.</p>'+
     '<div class="actions"><button class="btn ghost" data-act="metrics">Как считаются замеры</button><button class="btn primary" data-act="close">Понятно</button></div>');
 }

@@ -14,9 +14,11 @@ function routeDialog(){
       r.technique==='new'&&r.swaps==='no'&&r.looked==='no'&&r.stats.first>=40);
     const passes=new Map();
     for(const r of tests)if(!passes.has(Metrics.dayKey(r.startedAt)))passes.set(Metrics.dayKey(r.startedAt),r);
-    const ready=passes.size>=2&&[...passes.values()].slice(0,2).every(r=>r.stats.bad/r.stats.first<=.05);
+    const lastTwo=[...passes.values()].slice(0,2);
+    const ready=lastTwo.length===2&&lastTwo.every(r=>r.stats.bad/r.stats.first<=.05);
+    const automatic=lastTwo.some(r=>r.assumed?.length);
     const next=names[names.indexOf(stage)+1],title=Course.title({lang,subset:stage});
-    let status=ready?'Две проверки пройдены':rows.length?fmt(rows.length)+' подх. · '+passes.size+' дн. среза':'';
+    let status=ready?(automatic?'Два среза от 95% · есть отметки по умолчанию':'Две проверки пройдены'):rows.length?fmt(rows.length)+' подх. · '+passes.size+' дн. среза':'';
     if(Course.isCode(stage))status='EN'+(status?' · '+status:'');
     const tag=String(names.indexOf(stage)+1).padStart(2,'0');
     return {ready,title,next,row:'<div class="routeRow'+(current===stage?' selected':'')+'">'+
@@ -30,8 +32,8 @@ function routeDialog(){
     stages.map(k=>info[k].row).join('')+'</section>').join('');
   const intro='<div class="notice routeIntro"><div><small>'+(target===current?'Текущий этап':'Можно попробовать дальше')+
     '</small><b>'+htmlText(info[target].title)+'</b></div><button class="btn primary" data-stage="'+target+'">Открыть '+icon('arrow')+'</button></div>';
-  showModal('Маршрут',intro+'<p>Можно открыть любой этап. Срез даёт минуту одного и того же материала без подстройки. Для проверки новой постановки заранее скрой клавиши.</p>'+
-    '<details><summary>Когда двигаться дальше</summary><p>Мой ориентир для перехода — в последние два разных дня с проверкой пройти минутный срез с точностью первой попытки от 95% на 40 и более позициях. Считаю последний подход за день, где ты отметил новую постановку без подмен и взглядов вниз, с выключенными подсказками. Скорость и паузы смотри в динамике. Это подсказка для выбора занятия. Все этапы открыты.</p>'+
+  showModal('Маршрут',intro+'<p>Можно открыть любой этап. Срез даёт минуту одного и того же материала без подстройки. Для проверки новой постановки заранее скрой клавиши. Поправь отметки после среза, только если печатал иначе.</p>'+
+    '<details><summary>Когда двигаться дальше</summary><p>Мой ориентир для перехода — в последние два разных дня с проверкой пройти минутный срез с точностью первой попытки от 95% на 40 и более позициях. Учитываю последний подход за день с выключенными подсказками и новой постановкой без подмен и взглядов вниз. Отметки по умолчанию тоже учитываются. Скорость и паузы смотри в динамике. Это подсказка для выбора занятия. Все этапы открыты.</p>'+
     '<p>Порядок клавиш основан на программе Typing Jungle. Русские тексты, режимы для разработчика и критерии перехода составлены для «Такта».</p></details>'+
     '<div class="routeFlow">'+sections+'</div>'+
     '<div class="actions"><button data-act="homeOptions" class="btn ghost">Варианты домашнего ряда</button><button data-act="close" class="btn primary">Закрыть</button></div>');

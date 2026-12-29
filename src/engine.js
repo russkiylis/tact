@@ -118,12 +118,27 @@ const Takt = ((C) => {
     if(globalThis.crypto?.randomUUID)return crypto.randomUUID();
     return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
   }
+  // Значения для новых записей. У старых записей без assumed сохраняем их собственные ответы.
+  const observationDefaults=Object.freeze({technique:'new',swaps:'no',looked:'no'});
+  function validAssumptions(row){
+    const fields=row.assumed;
+    return fields===undefined||Array.isArray(fields)&&fields.length<=3&&new Set(fields).size===fields.length&&
+      fields.every(k=>typeof k==='string'&&Object.hasOwn(observationDefaults,k)&&row[k]===observationDefaults[k]);
+  }
+  function setObservation(row,field,value){
+    if(!Object.hasOwn(observationDefaults,field))return;
+    row[field]=value;
+    if(row.assumed){
+      row.assumed=row.assumed.filter(k=>k!==field);
+      if(!row.assumed.length)delete row.assumed;
+    }
+  }
   // Базовые распределения. Chronicle.Session при включённой записи добавляет события.
   class Run{
     constructor(config,limit,show,id=identifier()){
       this.data={format:'takt-v1',version:VERSION,sessionId:id,config,limitSec:limit,
         hintsUsed:!!show,startedAt:null,endedAt:null,activeMs:0,wallMs:0,pausedMs:0,
-        stop:null,technique:'unknown',swaps:'unknown',looked:'unknown',stats:empty()};
+        stop:null,...observationDefaults,assumed:Object.keys(observationDefaults),stats:empty()};
       this.state='ready';this.segment=null;this.total=0;this.holds=new Map();
       this.last=null;this.errorAt=null;this.prevEdge=null;this.origin=null;this.lastPress=null;
     }
@@ -269,6 +284,6 @@ const Takt = ((C) => {
     }).filter(r=>r.slow||r.misses).sort((a,b)=>b.score-a.score||b.total-a.total);
   }
   return {course:C,layouts,subsets,formats,fingers,STALL,MIN_N,chars,words,parseGroups,recipe,generator,Run,
-    empty,keyStat,edgeStat,round,quantile,sum,keyRows,summary,rank};
+    empty,keyStat,edgeStat,round,quantile,sum,keyRows,summary,rank,observationDefaults,validAssumptions,setObservation};
 })(typeof module!=='undefined'&&module.exports?require('./course.js'):Course);
 if(typeof module!=='undefined' && module.exports)module.exports=Takt;

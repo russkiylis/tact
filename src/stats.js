@@ -31,7 +31,8 @@ const Statistics = (()=>{
     const options=['Вся серия · '+attempts(scopeList.length),...scopeList.map((r,i)=>dateText(r.startedAt)+' · '+presses(r.stats.presses)+' · №'+(i+1))];
     const individual=scopeList.length>1?selectMenu('sIndividual',options,String(scopeList.findIndex(r=>r.sessionId===singleId)+1),'Вся серия или один подход'):'';
     return '<div class="sScope">'+selectMenu('sSeries',choices,String(seriesList.findIndex(g=>g.id===selected.id)),'Какие подходы сравнивать')+
-      individual+'<span>'+(scopeList.length===1?attempts(selected.rows.length)+' · ':'')+conditions(selected.ref)+'</span></div>';
+      individual+'<span>'+(scopeList.length===1?attempts(selected.rows.length)+' · ':'')+conditions(selected.ref)+
+      (selected.rows.some(r=>r.assumed?.length)?' · есть отметки по умолчанию':'')+'</span></div>';
   }
   function numbers(){
     const {s,summary:q,time,free}=data;

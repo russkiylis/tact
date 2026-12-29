@@ -82,10 +82,19 @@ def check_adaptive(c, s):
             raise ValueError
 
 
+def valid_assumptions(row):
+    """Отсутствие поля сохраняет совместимость со старыми записями."""
+    defaults = {"technique": "new", "swaps": "no", "looked": "no"}
+    fields = row.get("assumed", [])
+    return (isinstance(fields, list) and len(fields) <= len(defaults)
+            and all(isinstance(k, str) and k in defaults and row.get(k) == defaults[k] for k in fields)
+            and len(fields) == len(set(fields)))
+
+
 def validate(r):
     if (not isinstance(r, dict) or r["format"] != "takt-v1" or r["version"] != 1
             or not re.fullmatch("[a-f0-9-]{16,48}", r["sessionId"])
-            or r["technique"] not in ("unknown", "new", "habit", "mixed")
+            or r["technique"] not in ("unknown", "new", "habit", "mixed") or not valid_assumptions(r)
             or r["looked"] not in ("yes", "no", "unknown") or r["swaps"] not in ("yes", "no", "unknown")
             or type(r["hintsUsed"]) is not bool or r["stop"] not in ("manual", "timer", "recovered")):
         raise ValueError
@@ -206,7 +215,7 @@ def collect(root):
                         conflicts.add(key)
                         continue
                     earlier, later = (stamp(x.get("updatedAt", x["endedAt"])) for x in (old, r))
-                    if earlier == later and any(old.get(k) != r.get(k) for k in ("technique", "swaps", "looked", "mirrorNotes")):
+                    if earlier == later and any(old.get(k) != r.get(k) for k in ("technique", "swaps", "looked", "mirrorNotes", "assumed")):
                         conflicts.add(key)
                     if earlier >= later:
                         continue
@@ -224,6 +233,7 @@ def analyze(r, detail=False):
     result = overview(r)
     result["chronology"] = takt_trace.summary(r, quantile, detail)
     result.update({k: r[k] for k in ("sessionId", "limitSec", "stop", "pausedMs", "technique", "swaps", "looked", "hintsUsed")})
+    result["assumed"] = r.get("assumed", [])
     result.update(startMSK=stamp(r["startedAt"]).isoformat(), revision=stamp(r.get("updatedAt", r["endedAt"])).isoformat(),
                   presses=s["presses"], correct=s["correct"], first=s["first"],
                   missedFirst=None if c["style"] == "free" else s["bad"], breaks=s["breaks"])
@@ -355,6 +365,7 @@ def series_summary(rows, detail=False):
                 pooled.update(ordinary=combine(ordinary), selected=combine(selected))
             result["pairs"][p] = pooled
         traced = [takt_trace.summary(r, quantile, include_mirrors=False) for r in part if "trace" in r]
+        result["assumedBySession"] = {r["sessionId"]: r["assumed"] for r in part if r.get("assumed")}
         result["traced"] = len(traced)
         result["mirrors"] = takt_trace.mirror_series(part, detail) if traced and not free else None
         if traced and not free:

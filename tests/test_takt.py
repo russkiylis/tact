@@ -53,6 +53,19 @@ class TaktTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             takt.validate(self.row)
 
+    def test_assumptions_are_read_without_relabeling_old_sessions(self):
+        row = dict(sample(), technique="new", swaps="no", looked="no", assumed=["swaps", "looked"])
+        self.assertEqual(takt.analyze(row)["assumed"], ["swaps", "looked"])
+        group, = takt.series_summary([row])
+        self.assertEqual(group["assumedBySession"], {row["sessionId"]: row["assumed"]})
+        self.assertEqual(takt.analyze(sample())["assumed"], [])
+        self.assertEqual(takt.analyze(sample())["technique"], "unknown")
+        for invalid in (["bad"], ["looked", "looked"], ["config"], [{}], None):
+            with self.assertRaises(ValueError):
+                takt.validate(dict(row, assumed=invalid))
+        with self.assertRaises(ValueError):
+            takt.validate(dict(row, swaps="yes"))
+
     def test_adaptive_checks(self):
         a = dict(version=1,groups=4,focused=1,picks={"fg":1},added={})
         for broken in [dict(groups=3), dict(focused=2), dict(picks={"z":1}), dict(picks={"fg":4}),

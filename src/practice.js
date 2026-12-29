@@ -1,4 +1,4 @@
-const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'latest'};
+const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'new'};
 function checkedPrefs(source){
   const p={...defaults};
   if(!source||typeof source!=='object')return p;
@@ -54,7 +54,7 @@ function resetPractice(pin=''){
   $('adaptToggle').setAttribute('aria-pressed',String(Adapt.activeIn(config)));
   run=new Chronicle.Session(config,prefs.limit,prefs.hints,undefined,prefs.trace);
   const rows=allSessions(),seed=rows.find(r=>Recall.compatible(r,config,prefs.hints,prefs.limit,r.technique)&&Recall.dayNumber(r.startedAt)<=Recall.dayNumber(Date.now()));
-  const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||'unknown';
+  const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||run.data.technique;
   profile=getRecall(config,prefs.hints,prefs.limit,technique);
   if(run.data.trace)run.data.trace.basis={technique,sessions:profile.rows.length,days:profile.days.size,
     mirrorPairs:Adapt.activeIn(config)?[...profile.mirrors.keys()].filter(k=>k.length===2):[],

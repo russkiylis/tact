@@ -57,12 +57,22 @@ function diskStatus(row){
 function updateDiskStatus(row){
   if($('diskStatus')&&row.sessionId===selectedId)$('diskStatus').textContent=diskStatus(row);
 }
+function observationTitle(r){
+  const n=r.assumed?.length||0;
+  return '<h3>Как печатал?</h3>'+(n?'<small>'+(n===3?'По умолчанию':'Есть отметки «авто»')+'</small>'+
+    '<button class="link" data-act="confirmTechnique" title="Подтвердить все три отметки">Всё верно '+icon('check')+'</button>':
+    '<small>Для следующего разбора</small>');
+}
+function observationField(r,key,label,options,description){
+  const auto=r.assumed?.includes(key)?'<small class="autoFlag" title="Значение по умолчанию">авто</small>':'';
+  return '<label><span>'+label+auto+'</span>'+selectMenu(key,options,r[key],description)+'</label>';
+}
 function techniquePanel(r){
   return '<div class="paper observation">'+
-    '<div class="observationTitle"><h3>Как печатал?</h3><small>Для следующего разбора</small></div>'+
-    '<label>Постановка'+selectMenu('technique',topics,r.technique,'Постановка')+'</label>'+
-    '<label>Подменял пальцы?'+selectMenu('swaps',boolLabels,r.swaps,'Подменял пальцы')+'</label>'+
-    '<label>Смотрел вниз?'+selectMenu('looked',boolLabels,r.looked,'Смотрел на клавиатуру')+'</label>'+
+    '<div class="observationTitle" id="observationTitle">'+observationTitle(r)+'</div>'+
+    observationField(r,'technique','Постановка',topics,'Постановка')+
+    observationField(r,'swaps','Подменял пальцы?',boolLabels,'Подменял пальцы')+
+    observationField(r,'looked','Смотрел вниз?',boolLabels,'Смотрел на клавиатуру')+
     '<div class="download">'+action('download','Скачать JSON','save','primary')+'<button class="link" data-act="storage" id="diskStatus">'+diskStatus(r)+'</button></div></div>';
 }
 function rhythm(row){
@@ -296,7 +306,7 @@ function renderHistory(){
       const m=aggregate(r);
       return '<div class="historyEntry"><button class="historyRow" data-record="'+r.sessionId+'">'+
         '<span><b>'+configTitle(r.config)+' · '+r.config.lang.toUpperCase()+'</b><small>'+dateText(r.startedAt)+' МСК · '+Takt.formats[r.config.style]+(r.limitSec?' · '+r.limitSec+' с':' · Дзен')+(Adapt.activeIn(r.config)?' · авто':'')+'</small></span>'+
-        '<span class="tag">'+topics[r.technique]+'</span>'+capPill(clocks(r.activeMs/1000),'Время')+capPill(fmt(m.wpm,1),'WPM')+capPill(showPct(m.accuracy),'Точность')+capPill(showMs(m.p50),'Медиана')+icon('arrow')+'</button>'+
+        '<span class="tag">'+topics[r.technique]+(r.assumed?.includes('technique')?' · авто':'')+'</span>'+capPill(clocks(r.activeMs/1000),'Время')+capPill(fmt(m.wpm,1),'WPM')+capPill(showPct(m.accuracy),'Точность')+capPill(showMs(m.p50),'Медиана')+icon('arrow')+'</button>'+
         '<button class="icon" data-save="'+r.sessionId+'" aria-label="Скачать JSON" title="Скачать JSON">'+icon('save')+'</button></div>';
     }).join(''):'<p class="blank">По этой раскладке пока нет тренировок.</p>')+
     (filtered.length>historyLimit?'<button class="link more" data-act="historyMore">Показать ещё</button>':'')+'</div>'+
@@ -313,6 +323,18 @@ function methodology(){
     '<p>Для отметки медленной пары нужны хотя бы пять чистых повторов и задержка свыше 20% от своей медианы. Для повторяющихся промахов — от двух ошибок на пяти или более целях. Это ориентиры для тренировки.</p>'+
     '<p>Время берётся из событий браузера в миллисекундах. Доступная точность зависит от браузера и клавиатуры. Автоповтор, вставка и смена раскладки не считаются набором. Промежутки после потери фокуса не склеиваются.</p>');
 }
+function saveObservations(r){
+  r.updatedAt=new Date().toISOString();
+  saveLocal(r);Statistics.prefer(r);
+  if(folder||localServer)autoFile(r).then(()=>updateDiskStatus(r));
+  if($('observationTitle'))$('observationTitle').innerHTML=observationTitle(r);
+  for(const flag of document.querySelectorAll('.observation .autoFlag')){
+    const field=flag.closest('label').querySelector('select').id;
+    if(!r.assumed?.includes(field))flag.remove();
+  }
+  const button=document.querySelector('[data-scope="same"]');
+  if(button)button.textContent='Сходные · '+allSessions().filter(s=>sameSet(s,r)).length;
+}
 function reportChange(el){
   if(el.id==='historyLang'){historyLang=el.value;historyLimit=12;renderHistory();return}
   if(el.id==='order'){tableSort=el.value;detailTable();return}
@@ -320,10 +342,7 @@ function reportChange(el){
   if(['technique','swaps','looked'].includes(el.id)){
     const r=archive.get(selectedId);
     if(!r)return;
-    r[el.id]=el.value;r.updatedAt=new Date().toISOString();saveLocal(r);Statistics.prefer(r);
-    if(folder||localServer)autoFile(r).then(()=>updateDiskStatus(r));
-    const button=document.querySelector('[data-scope="same"]');
-    if(button)button.textContent='Сходные · '+allSessions().filter(s=>sameSet(s,r)).length;
+    Takt.setObservation(r,el.id,el.value);saveObservations(r);
   }
 }
 function reportAction(b){
@@ -350,6 +369,9 @@ function reportAction(b){
     return;
   }
   switch(d.act){
+    case 'confirmTechnique':
+      if(r?.assumed?.length){delete r.assumed;saveObservations(r);toast('Отметки о технике подтверждены')}
+      break;
     case 'historyMore':historyLimit+=20;renderHistory();break;
     case 'toggleFull':showFull=!showFull;detailTable();break;
     case 'metrics':methodology();break;

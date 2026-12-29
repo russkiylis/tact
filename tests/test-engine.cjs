@@ -7,6 +7,29 @@ function hit(run,k,t,actual=k,hold=55){
   const result=run.press(k,actual,actual,t);
   run.release(actual,t+hold);return result;
 }
+test('Новый подход и черновик сохраняют три автоматические отметки, поправки не переходят на следующий',()=>{
+  const run=fresh();hit(run,'f',0);
+  const draft=run.snapshot(250,'recovered');
+  const row=run.finish(500);
+  for(const x of [draft,row]){
+    assert.deepEqual([x.technique,x.swaps,x.looked],['new','no','no']);
+    assert.deepEqual(x.assumed,['technique','swaps','looked']);
+    assert.ok(T.validAssumptions(x));
+  }
+  T.setObservation(row,'swaps','yes');
+  assert.equal(row.swaps,'yes');assert.deepEqual(row.assumed,['technique','looked']);
+  assert.ok(T.validAssumptions(row));
+  T.setObservation(row,'technique','habit');T.setObservation(row,'looked','unknown');
+  assert.ok(!Object.hasOwn(row,'assumed'));
+  const next=fresh().data;
+  assert.deepEqual([next.technique,next.swaps,next.looked],['new','no','no']);
+  assert.deepEqual(next.assumed,['technique','swaps','looked']);
+  assert.ok(T.validAssumptions({technique:'unknown',swaps:'unknown',looked:'unknown'}));
+  for(const assumed of ['new',['technique','technique'],['unexpected'],['__proto__'],null,[false]]){
+    assert.ok(!T.validAssumptions({...next,assumed}));
+  }
+  assert.ok(!T.validAssumptions({...next,looked:'yes'}));
+});
 test('баланс и границы всех наборов',()=>{
   for(const lang in T.layouts)for(const name in T.subsets)for(const style in T.formats){
     const custom=[T.layouts[lang].slice(0,3)];

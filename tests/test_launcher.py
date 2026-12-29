@@ -66,6 +66,20 @@ class SaveTests(unittest.TestCase):
                 launcher.store(invalid)
         self.assertEqual(launcher.history(), [more])
 
+    def test_default_notes_and_independent_edits(self):
+        row = dict(event(), technique="new", swaps="no", looked="no", assumed=["technique", "swaps", "looked"])
+        launcher.store(row)
+        changed = dict(row, swaps="yes", assumed=["technique", "looked"], updatedAt="2026-12-28T12:01:00.000Z")
+        launcher.store(changed)
+        self.assertEqual(launcher.history(), [changed])
+        for invalid in (["swaps"], ["technique", "technique"], ["stats"], [None], False):
+            with self.assertRaises(ValueError):
+                launcher.store(dict(changed, assumed=invalid))
+        confirmed = dict(changed, updatedAt="2026-12-28T12:02:00.000Z")
+        del confirmed["assumed"]
+        launcher.store(confirmed)
+        self.assertEqual(launcher.history(), [confirmed])
+
     def test_mirror_notes_do_not_replace_or_duplicate_trace(self):
         row = event()
         row["stats"]["presses"] = 3

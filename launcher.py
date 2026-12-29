@@ -25,6 +25,15 @@ FIELDS = {"format", "version", "sessionId", "config", "limitSec", "hintsUsed", "
           "endedAt", "activeMs", "wallMs", "pausedMs", "stop", "technique", "swaps", "looked", "stats"}
 
 
+def valid_assumptions(row):
+    """Отсутствие поля сохраняет совместимость со старыми записями."""
+    defaults = {"technique": "new", "swaps": "no", "looked": "no"}
+    fields = row.get("assumed", [])
+    return (isinstance(fields, list) and len(fields) <= len(defaults)
+            and all(isinstance(k, str) and k in defaults and row.get(k) == defaults[k] for k in fields)
+            and len(fields) == len(set(fields)))
+
+
 def valid_notes(row):
     """Здесь проверяем формат и позиции. Раскладку проверяют страница и анализатор."""
     if "mirrorNotes" not in row:
@@ -50,7 +59,7 @@ def valid_notes(row):
 
 
 def valid(row):
-    return (isinstance(row, dict) and FIELDS <= row.keys() <= FIELDS | {"updatedAt", "trace", "mirrorNotes"}
+    return (isinstance(row, dict) and FIELDS <= row.keys() <= FIELDS | {"updatedAt", "trace", "mirrorNotes", "assumed"}
             and row["format"] == "takt-v1" and row["version"] == 1
             and isinstance(row["sessionId"], str) and ID.fullmatch(row["sessionId"])
             and row["stop"] in ("timer", "recovered", "manual")
@@ -60,7 +69,7 @@ def valid(row):
                  and row["trace"].get("version") == 1
                  and all(isinstance(row["trace"].get(k), list) for k in ("keys", "groups", "actions", "pauses"))
                  and len(row["trace"]["keys"]) == row["stats"]["presses"])
-            and valid_notes(row))
+            and valid_assumptions(row) and valid_notes(row))
 
 
 def directory():

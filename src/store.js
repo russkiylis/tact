@@ -35,7 +35,7 @@ function checkRecord(r){
     ||![0,30,60,180,300].includes(r.limitSec)||(r.limitSec&&r.activeMs>r.limitSec*1000+.1)
     ||!['manual','timer','recovered'].includes(r.stop)||typeof r.hintsUsed!=='boolean'
     ||![r.swaps,r.looked].every(k=>typeof k==='string'&&Object.hasOwn(boolLabels,k))
-    ||typeof r.technique!=='string'||!Object.hasOwn(topics,r.technique))return false;
+    ||typeof r.technique!=='string'||!Object.hasOwn(topics,r.technique)||!Takt.validAssumptions(r))return false;
   const c=r.config,s=r.stats;
   if(!c||!['en','ru'].includes(c.lang)||typeof c.subset!=='string'||!(Object.hasOwn(Takt.subsets,c.subset)||Course.deck(c.subset))
      ||typeof c.style!=='string'||!Object.hasOwn(Takt.formats,c.style)||!Array.isArray(c.groups)||c.groups.length>60
