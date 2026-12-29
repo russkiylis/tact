@@ -7,6 +7,8 @@
 ## What you can do
 
 - **Practice a weak transition in context.** If you hesitate between S and K, Tact can bring back the movement in words such as `ask` and `flask`. At most one group in four is deliberately selected. The other groups let you check how the movement holds up in ordinary typing.
+- **Fill gaps in the map.** Infrequent transitions share the same practice budget as difficult ones. Compare the same pair in a word and in a letter group. The trainer can bring it back in the harder setting.
+- **Replay your progress.** Drag the all-time transition map by session or day. Watch the number of clean samples, typical timing and first misses change. Compare a day with yesterday, three days ago, a week ago or a month ago.
 - **Check for mirror errors.** Compare L in place of K after S with the same substitution after other left-hand keys. Track direct K/D mix-ups separately. Mark a hand shift, inspect the exact keystroke and see which patterns influenced practice.
 - **See what happened before a typo.** Replay key presses, releases, overlaps and corrections. Compare first misses with retries on the same character. Jump from an error burst to the exact attempt.
 - **Track a sequence across days.** Search for one to five characters. Inspect the median, P10, P90, typical variation and the timing of each step. Switch between all, ordinary and selected material.
@@ -38,6 +40,8 @@ Choose **Практика → Домашний ряд → Микс → Дзен*
 **«Такт» — автономный тренажёр слепой печати с долговременной памятью.** Он замечает, на каких клавишах ты замедляешься и что нажимаешь вместо нужного знака. Английская раскладка — US QWERTY, русская — ЙЦУКЕН.
 
 - **Подстройка в словах.** Если тормозит S → K, в потоке чаще встречаются `ask` и `flask`. Специально подбирается до одной группы из четырёх. Обычные группы помогают проверить, сохраняется ли навык в другом окружении.
+- **[Редкие переходы и контекст](docs/guide.ru.md#слова-и-группы).** «Такт» добирает пары с малым числом замеров в обычном потоке упражнений. Сравни один переход в слове и в группе букв, выбери одинаковую длину. Подстройка вернёт пару в более трудное окружение.
+- **[Карта за всё время](docs/guide.ru.md#карта-за-всё-время).** Нажми «Пуск» или двигай ползунок по подходам и дням. Следи за чистыми повторами, временем и промахами. В обзоре видно, что изменилось со вчерашнего дня, за три дня, неделю и месяц.
 - **[Зеркальные ошибки](docs/guide.ru.md#зеркальные-ошибки).** «Такт» проверяет, чаще ли ты нажимаешь L вместо K именно после S. Отдельно показывает путаницу D и K, сравнивает обе руки и учитывает твои отметки при подборе следующих слов.
 - **Разбор промахов.** Открой любую ошибку, посмотри соседние нажатия и время до исправления. Первые промахи, повторные попытки на той же позиции и серии ошибок считаются отдельно.
 - **Ритм до миллисекунд.** Для цепочек из одного–пяти знаков доступны интервалы, удержания, перекрытия, распределение времени и изменения по дням. Точность времени зависит от клавиатуры и браузера.

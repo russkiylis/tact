@@ -41,7 +41,7 @@ function showMap(){
   if(!archive.size){emptyPage('map');return}
   const current=archive.get(selectedId)||allSessions()[0];
   selectedId=current.sessionId;
-  scope='same';pickKey=null;pickPair=null;renderReport();
+  scope=current.config.style==='free'||current.stop==='recovered'?'same':'global';pickKey=null;pickPair=null;renderReport();
 }
 function sameSet(r,ref){
   return Adapt.comparable(r,ref)&&Adapt.activeIn(r.config)===Adapt.activeIn(ref.config);
@@ -117,12 +117,18 @@ function insight(){
   }
   return '<div class="paper insight"><div class="roundIcon">'+icon('pulse')+'</div><div><h3>'+title+'</h3><p>'+note+'</p></div>'+drill+'</div>';
 }
-function renderReport(fresh=false){
+function renderReport(fresh=false,retain=false){
+  Atlas.stop();
   const ref=archive.get(selectedId);
   if(!ref){emptyPage('map');return}
   const matching=allSessions().filter(r=>sameSet(r,ref));
+  const single=scope==='one',rows=allSessions(),index=rows.findIndex(x=>x.sessionId===selectedId);
+  const picker=scope!=='global'||retain&&Atlas.isStrict();
+  const scopeControls='<div class="reportScope"><div class="segments"><button data-scope="one" aria-pressed="'+single+'">Один подход</button><button data-scope="same" aria-pressed="'+(scope==='same')+'">Сходные · '+matching.length+'</button><button data-scope="global" aria-pressed="'+(scope==='global')+'">За всё время</button></div>'+
+    (picker?'<select id="recordPicker" aria-label="Выбрать подход">'+rows.map((r,i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+dateText(r.startedAt)+' · '+r.config.lang.toUpperCase()+' · '+Takt.formats[r.config.style]+' · '+fmt(r.stats.presses)+' наж.</option>').join('')+'</select>':'')+'</div>';
+  if(scope==='global'){Atlas.render(ref,scopeControls,retain);return}
   visibleRows=scope==='same'?matching:[ref];
-  const single=scope==='one', n=visibleRows.length;
+  const n=visibleRows.length;
   currentAlpha=Takt.layouts[ref.config.lang]+' ';
   viewStats=single?ref.stats:Takt.sum(visibleRows);
   viewKeys=Takt.keyRows(viewStats);
@@ -134,12 +140,8 @@ function renderReport(fresh=false){
   const keyList=Object.keys(viewKeys).filter(k=>k!==' ').sort((x,y)=>viewKeys[y].first-viewKeys[x].first);
   if(!viewKeys[pickKey])pickKey=keyList[0]||' ';
   if(!s.pairs[pickPair])pickPair=Takt.rank(s)[0]?.pair||Object.keys(s.pairs).filter(p=>!p.includes(' ')).sort((x,y)=>s.pairs[y].first-s.pairs[x].first)[0]||Object.keys(s.pairs)[0]||null;
-  const rows=allSessions();
-  const index=rows.findIndex(x=>x.sessionId===selectedId);
   const name=fresh?'Итоги подхода':'Карта нажатий';
   const status=ref.stop==='timer'?'Время вышло':ref.stop==='recovered'?'Восстановлено':ref.limitSec?'Завершено досрочно':'Завершено вручную';
-  const scopeControls='<div class="reportScope"><div class="segments"><button data-scope="one" aria-pressed="'+single+'">Один подход</button><button data-scope="same" aria-pressed="'+(!single)+'">Сходные · '+matching.length+'</button></div>'+
-    '<select id="recordPicker" aria-label="Выбрать подход">'+rows.map((r,i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+dateText(r.startedAt)+' · '+r.config.lang.toUpperCase()+' · '+Takt.formats[r.config.style]+' · '+fmt(r.stats.presses)+' наж.</option>').join('')+'</select></div>';
   const note=single?dateText(ref.startedAt)+' МСК · '+status:
     'Совпадают упражнение, постановка, режим, подсказки и подстройка';
   $('map').innerHTML=topOf(name,describe(ref),action(active()?'practice':'repeat',active()?'Вернуться к набору':'Повторить',active()?'keyboard':'refresh','ghost'))+
@@ -152,7 +154,7 @@ function renderReport(fresh=false){
       '<button class="link" data-stat="mirrors">Зеркала · '+fmt(MirrorView.totals([ref]).allHits)+'</button>')+'<button class="link" data-stat="combos">'+icon('trend')+'Сочетания</button></div>':'')+insight()+
     '<div class="paper statSection"><div class="sectionHead"><div><h2>Клавиши</h2><p>Выбери клавишу для деталей</p></div>'+
     '<div id="metrics" class="segments"></div></div><div id="heatKeys"></div><div id="keyDetail"></div></div>'+
-    '<div class="paper statSection"><div class="sectionHead"><div><h2>Карта переходов</h2><p>Из строки в столбец · ␣ означает пробел</p></div><div id="metricCaption" class="sub"></div></div>'+
+    '<div class="paper statSection"><div class="sectionHead"><div><h2>Карта переходов</h2><p>Из строки в столбец · ␣ означает пробел</p><button class="link" data-scope="global">'+icon('play')+'Посмотреть за всё время</button></div><div id="metricCaption" class="sub"></div></div>'+
     '<div class="scroller"><div id="matrix"></div></div><div class="scale legend"><span>Мало данных</span><span>Быстрее</span><div class="grad"></div><span>Медленнее</span></div><div id="pairDetail"></div></div>'+
     '<div class="paper statSection"><div class="sectionHead"><h2>Подробно</h2><button class="link" data-act="metrics">'+icon('info')+'Методика</button></div>'+
       '<div class="summaryLine">'+capPill(showPct(a.accuracyFirst),'С первого раза')+capPill(showMs(a.hold),'Удержание')+capPill(showMs(a.gap),'После отпускания')+
@@ -198,7 +200,9 @@ function drawKeys(){
     '<div class="routes"><span>Перед</span><div>'+direction(1)+'</div><span>После</span><div>'+direction(0)+'</div></div>';
 }
 function drawMatrix(){
+  const coverage=Evolution.coverage(viewStats.pairs,currentAlpha);
   $('metricCaption').textContent=metric==='errors'?'Ошибки на первом нажатии, %':'От нажатия до нажатия, мс';
+  $('metricCaption').textContent+=' · от 5 чистых повторов у '+coverage.covered+' из '+coverage.total+' пар без пробела';
   const alpha=currentAlpha.length>13?[...currentAlpha].sort((a,b)=>(viewKeys[b]?.first||0)-(viewKeys[a]?.first||0)).slice(0,12).join(''):currentAlpha;
   $('matrix').style.gridTemplateColumns='36px repeat('+alpha.length+',minmax(38px,1fr))';
   if(alpha.length<currentAlpha.length)$('metricCaption').textContent+=' · 12 частых знаков, остальные в таблице';
@@ -319,7 +323,7 @@ function methodology(){
     '<p><b>Чистый переход.</b> Время между нажатиями двух соседних целей, обе верны с первой попытки. Интервалы длиннее трёх секунд, промахи, исправления и переходы после них собраны отдельно. Переход через паузу не измеряется.</p>'+
     '<p><b>Медиана</b> — середина упорядоченного ряда. <b>P90</b> — граница, ниже которой лежит примерно 90% замеров. Между соседними значениями используется линейная интерполяция.</p>'+
     '<p><b>Удержание</b> длится от нажатия верной клавиши до её отпускания. Если следующая нажата, пока предыдущая ещё зажата, промежуток от отпускания отрицательный. Это перекрытие.</p>'+
-    '<p><b>Карта.</b> Время клавиши — медиана всех чистых входов в неё. Ошибки — доля первых промахов. У пар без пробела скорость сравнивается с твоей медианой без пробелов. Цвет удержания сравнивается с медианой удержания. По одной длительности судить о технике нельзя.</p>'+
+    '<p><b>Карта за всё время.</b> Шкала цвета фиксирована во всех кадрах. Двигай ползунок по подходам или дням. В «Повторах» видны и редкие пары.</p><p><b>Один подход и сходные.</b> Время клавиши — медиана всех чистых входов в неё. Ошибки — доля первых промахов. У пар без пробела скорость сравнивается с твоей медианой без пробелов. Цвет удержания сравнивается с медианой удержания. По одной длительности судить о технике нельзя.</p>'+
     '<p>Для отметки медленной пары нужны хотя бы пять чистых повторов и задержка свыше 20% от своей медианы. Для повторяющихся промахов — от двух ошибок на пяти или более целях. Это ориентиры для тренировки.</p>'+
     '<p>Время берётся из событий браузера в миллисекундах. Доступная точность зависит от браузера и клавиатуры. Автоповтор, вставка и смена раскладки не считаются набором. Промежутки после потери фокуса не склеиваются.</p>');
 }
@@ -336,6 +340,7 @@ function saveObservations(r){
   if(button)button.textContent='Сходные · '+allSessions().filter(s=>sameSet(s,r)).length;
 }
 function reportChange(el){
+  if(Atlas.change(el))return;
   if(el.id==='historyLang'){historyLang=el.value;historyLimit=12;renderHistory();return}
   if(el.id==='order'){tableSort=el.value;detailTable();return}
   if(el.id==='recordPicker'){selectedId=allSessions()[Number(el.value)].sessionId;pickKey=pickPair=null;renderReport();return}
@@ -346,8 +351,12 @@ function reportChange(el){
   }
 }
 function reportAction(b){
+  if(Atlas.click(b))return;
   const d=b.dataset,r=archive.get(selectedId);
-  if(d.scope){scope=d.scope;pickKey=pickPair=null;renderReport();return}
+  if(d.scope){
+    if(scope==='global'&&d.scope==='one'&&Atlas.frameRow())selectedId=Atlas.frameRow().sessionId;
+    scope=d.scope;pickKey=pickPair=null;renderReport();return;
+  }
   if(d.metric){metric=d.metric;refreshHeat();return}
   if(d.key){pickKey=d.key;drawKeys();return}
   if(d.pair){

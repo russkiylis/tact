@@ -1,6 +1,6 @@
 /* Долговременная память воспроизводится из первичных JSON. Дни считаются по Москве.
    Специально подобранные фразы не подтверждают перенос навыка на обычный материал. */
-const Recall=((T,A,H,M,X)=>{
+const Recall=((T,A,H,M,X,B)=>{
   const DAY=86400000,steps=[1,3,7,14,30];
   const dayNumber=stamp=>Math.round(Date.parse(M.dayKey(stamp)+'T00:00:00Z')/DAY);
   const dayLabel=n=>new Date(n*DAY).toISOString().slice(0,10);
@@ -91,6 +91,19 @@ const Recall=((T,A,H,M,X)=>{
     const today=dayNumber(now),priorities=new Map(),records=new Map(),days=new Map();
     const data={today,technique,limit,records,priorities,days,rows:[],list:[],mirrorSeed:X.pool(),mirrors:new Map()};
     if(!A.eligible(c))return data;
+    // Из общей карты берём только число чистых повторов до порога.
+    // Ошибки, времена и направление подстройки остаются в совместимом профиле.
+    data.globalCounts=new Map();
+    const counted=new Set();
+    for(const r of rows){
+      if(r.config.lang!==c.lang||r.config.style==='free'||r.stop==='recovered'||
+          dayNumber(r.startedAt)>today||counted.has(r.sessionId))continue;
+      counted.add(r.sessionId);
+      for(const [label,v] of Object.entries(r.stats.pairs)){
+        if(!v.ms.length||/\s/.test(label))continue;
+        data.globalCounts.set(label,Math.min(T.MIN_N,(data.globalCounts.get(label)||0)+v.ms.length));
+      }
+    }
     const filtered=rows.filter(r=>compatible(r,c,hints,limit,technique)&&dayNumber(r.startedAt)<=today)
       .sort((a,b)=>a.startedAt.localeCompare(b.startedAt));
     data.rows=filtered;
@@ -192,12 +205,14 @@ const Recall=((T,A,H,M,X)=>{
       items.set(k,v);
     }
     const mirrors=X.add(X.pool(),{trace,config:c},list);
-    return {items,baseline,observe,mirrors,trimmed:list[0]?.e.pos>0};
+    const material=c.style==='mix'&&B.eligible(c)?B.add(B.empty(),c,list):null;
+    return {items,baseline,observe,mirrors,material,trimmed:list[0]?.e.pos>0};
   }
   return {profile,ordinary,baselines,observe,intervals,compatible,dayNumber,dayLabel,steps,recent};
 })(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
    typeof module!=='undefined'&&module.exports?require('./adaptive.js'):Adapt,
    typeof module!=='undefined'&&module.exports?require('./chronicle.js'):Chronicle,
    typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics,
-   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror);
+   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror,
+   typeof module!=='undefined'&&module.exports?require('./material.js'):Material);
 if(typeof module!=='undefined'&&module.exports)module.exports=Recall;

@@ -22,7 +22,7 @@ ROW_IDS = list(TITLE)[:10]
 READING = set(TITLE) - set(ROW_IDS)
 CODE = {"terminal", "sql", "cpp", "qml", "extreme"}
 ACTIONS = {"shift", "caps", "erase", "repeat", "layout", "hintOn", "hintOff", "outside", "tab"}
-REASONS = {"обычная", "выбор", "повтор", "замена", "ошибки", "задержка", "вручную", "проверка", "зеркало"}
+REASONS = {"обычная", "выбор", "повтор", "замена", "ошибки", "задержка", "вручную", "проверка", "зеркало", "охват", "контекст"}
 
 
 def title(config):

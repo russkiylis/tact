@@ -3,6 +3,7 @@
 /sessions/
 /history/
 *.json
+!/src/lexicon.json
 *.jsonl
 *.ndjson
 *.csv

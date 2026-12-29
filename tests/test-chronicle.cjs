@@ -235,8 +235,8 @@ test('цена исправления усиливает повторяемый 
   assert.ok(hard.score>easy.score);
   assert.equal(R.observe({...bin,bad:1,fix:[8000],retries:10},base).score,0);
 });
-test('независимый анализатор Python понимает все этапы, ввод в обеих раскладках и хронологию',()=>{
-  const path=require('node:path'),{spawnSync}=require('node:child_process');
+test('независимый анализатор Python понимает все этапы, ввод в обеих раскладках и хронологию',async()=>{
+  const path=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events');
   const rows=[sample(1,665,10,3),sample(2,400,12,4,false)];
   for(const lang of ['en','ru'])for(const subset in C.stages){
     if(C.isCode(subset)&&lang==='ru')continue;
@@ -266,9 +266,17 @@ test('независимый анализатор Python понимает все
     assert.ok(H.valid(row)&&A.valid(c,row.stats),lang+subset);rows.push(row);
   }
   const script='import sys,json,takt\nfor r in json.load(sys.stdin):\n x=takt.analyze(r,True)\n assert len(x["chronology"]["errors"])==r["stats"]["bad"]\n assert x["chronology"]["released"]==r["stats"]["presses"]\n';
-  const child=spawnSync(process.env.PYTHON||'python3',['-B','-c',script],{
-    input:JSON.stringify(rows),encoding:'utf8',cwd:path.resolve(__dirname,'../tools')});
-  assert.equal(child.status,0,child.stderr);
+  // Отправляем большой пакет асинхронно. Пишем до EOF, читаем ошибки
+  // параллельно и ограничиваем время ожидания дочернего процесса.
+  const child=spawn(process.env.PYTHON||'python3',['-B','-c',script],{
+    stdio:['pipe','ignore','pipe'],timeout:20000,cwd:path.resolve(__dirname,'../tools')});
+  let stderr='';
+  child.stderr.setEncoding('utf8').on('data',msg=>{stderr+=msg});
+  child.stdin.on('error',err=>{stderr+=err.message});
+  const done=once(child,'close');
+  child.stdin.end(JSON.stringify(rows));
+  const [status,signal]=await done;
+  assert.equal(status,0,stderr||signal||'Python');
 });
 
 test('восстановленные попытки не смешиваются с завершёнными на графике и в памяти',()=>{

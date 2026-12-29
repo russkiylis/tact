@@ -1,4 +1,4 @@
-/* Независимая сводка. «Карта» по-прежнему открывает все исходные замеры одного подхода. */
+/* Сводка сопоставимой серии, календарные изменения и материал. */
 const Statistics = (()=>{
   let days=0,preferred='',seriesList=[],selected=null,data=null,singleId='',scopeList=[];
   let chartType='words',detail='pairs',order='priority',more=false,chosenIndex=0;
@@ -33,6 +33,87 @@ const Statistics = (()=>{
     return '<div class="sScope">'+selectMenu('sSeries',choices,String(seriesList.findIndex(g=>g.id===selected.id)),'Какие подходы сравнивать')+
       individual+'<span>'+(scopeList.length===1?attempts(selected.rows.length)+' · ':'')+conditions(selected.ref)+
       (selected.rows.some(r=>r.assumed?.length)?' · есть отметки по умолчанию':'')+'</span></div>';
+  }
+  let useRange=false,exactTechnique=false,materialMode='ordinary',materialLength=0;
+  const dayText=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Moscow'});
+  function dayChanges(){
+    const ref=selected.ref;
+    if(ref.stop==='recovered')return '<p>Черновики показаны отдельно. Для сравнения по дням выбери завершённый подход.</p>';
+    const view=Evolution.changes(allSessions(),ref,useRange,exactTechnique);
+    const today=view.anchor===Metrics.dayKey(Date.now());
+    const keys=data.free?['wpm','median']:['wpm','accuracy','first','median'];
+    const labels={wpm:'WPM',accuracy:'Точность',first:'Сразу верно',median:'Между знаками'};
+    const value=(n,k)=>n==null?'—':k==='wpm'?fmt(n,1):k==='median'?fmt(n,1)+' мс':fmt(n,2)+'%';
+    const diff=(n,k)=>{
+      if(n==null)return '<b>—</b>';
+      const d=k==='wpm'||k==='median'?1:2,delta=Number(n.toFixed(d));
+      const sign=delta>0?'+':delta<0?'−':'';
+      const cls=!delta?'':(k==='median'?delta<0:delta>0)?'up':'down';
+      return '<b class="'+cls+'">'+sign+fmt(Math.abs(delta),d)+(k==='median'?' мс':k==='wpm'?'':' п. п.')+'</b>';
+    };
+    const anchor=view.current;
+    const days=useRange?['За 1 день','За 3 дня','За 7 дней','За 30 дней']:[today?'Вчера':'Днём раньше','3 дня назад','Неделю назад','Месяц назад'];
+    const observations=base=>attempts(base.sessions)+' · '+fmt(base.presses)+' наж.'+(base.auto?' · авто':'');
+    const past=view.comparisons.map((row,i)=>{
+      const t=dayText(row.from)+(row.from!==row.to?' — '+dayText(row.to):'');
+      const line='<th scope="row">'+days[i]+'<small>'+t+'</small></th>';
+      if(!row.base)return '<tr>'+line+'<td class="missing" colspan="'+(keys.length+1)+'">Нет сопоставимых подходов</td></tr>';
+      return '<tr>'+line+keys.map(k=>'<td>'+diff(row.delta[k],k)+'<small>было '+value(row.base[k],k)+'</small></td>').join('')+
+        '<td>'+observations(row.base)+(useRange?'<small>Дней с данными · '+row.base.days+'</small>':'')+
+        (row.unknown?'<small class="uncertain">Постановка неизвестна</small>':'')+'</td></tr>';
+    }).join('');
+    const changed=view.comparisons.some(x=>x.unknown);
+    return '<div class="sectionHead"><h2>Изменения по дням</h2>'+
+      control('reference',{date:'По датам',range:'По периодам'},useRange?'range':'date','Как сравнивать дни')+'</div>'+
+      '<p>Весь день '+dayText(view.anchor)+' по Москве · '+(useRange?'сравнение с предыдущими периодами без этого дня':'разница с указанными датами')+'.</p>'+
+      '<div class="scroller"><table class="dayTable"><thead><tr><th>Сравнение</th>'+keys.map(k=>'<th>'+labels[k]+'</th>').join('')+'<th>Объём</th></tr></thead>'+
+      '<tbody><tr class="anchorDay"><th scope="row">'+(today?'Сегодня':'Выбранный день')+'<small>'+dayText(view.anchor)+'</small></th>'+
+      keys.map(k=>'<td>'+value(anchor[k],k)+'</td>').join('')+'<td>'+observations(anchor)+'</td></tr>'+past+'</tbody></table></div>'+
+      '<div class="dayFoot"><label><input type="checkbox" id="matchTechnique" '+(exactTechnique?'checked':'')+'> Только та же постановка</label>'+
+      '<button class="link" data-stat="atlas">'+icon('play')+'Карта за всё время</button></div>'+
+      (changed?'<p class="uncertain">В отмеченных строках нет подходов с указанной постановкой. Показаны только записи без отметки. Сравнивай их с осторожностью.</p>':'')+
+      '<details><summary>Как считаются изменения</summary><p>Сравниваем весь день выбранного подхода с историей той же серии, даже если на экране выбрана неделя или один подход. Требуются одинаковые раскладка, упражнение, формат, таймер, схема и режим подстройки. При отсутствии совпадений можно видеть старые записи с неизвестной постановкой отдельно. Разные известные техники не объединяются.</p>'+
+      '<p>По датам берутся конкретные сутки, для месяца — та же дата прошлого месяца или его последний день. По периодам объединяются предыдущие 1, 3, 7 или 30 дней. Пустые даты пропускаются. Точность считается по нажатиям, «Сразу верно» по позициям, разница в процентных пунктах. WPM считается по общему активному времени от 5 с. Интервал — медиана от 5 чистых переходов без пробела и Enter. Зелёный цвет означает рост скорости или точности, сокращение времени. «Авто» обозначает постановку по умолчанию.</p></details>';
+  }
+  function materials(){
+    const rows=selected.rows;
+    const modes={ordinary:'Обычные',selected:'Подобранные',all:'Все'};
+    const sizes=new Set();
+    for(const row of rows)for(const g of row.trace?.groups||[]){
+      if(Material.kind(row.config,g.text))sizes.add(g.text.length);
+    }
+    if(!sizes.has(materialLength))materialLength=0;
+    const lengths={0:'Любая длина'};
+    for(const n of sizes)lengths[n]=plural(n,'знак','знака','знаков');
+    const filter=sizes.size>1?selectMenu('materialLength',lengths,String(materialLength),'Длина слова или группы'):'';
+    const sample=Material.sample(rows,materialMode,materialLength),state=Material.compare(sample);
+    const head='<div class="sectionHead"><h2>Слова и группы</h2>'+
+      control('materialMode',modes,materialMode,'Выборка для слов и групп')+'</div>';
+    if(!sample.covered)return head+'<p>Для разбивки нужна хронология с границами групп. В старых сводках видны общие переходы.</p>';
+    const chunks=Material.types.filter(k=>sample[k].first>0);
+    const max=Math.max(1,...chunks.map(k=>middle(sample[k].ms)||0));
+    const lines=chunks.map(k=>{
+      const v=sample[k],ms=middle(v.ms),n=v.ms.length;
+      return '<div class="materialRow '+k+'"><div><b>'+Material.names[k]+'</b><small>'+plural(v.groups,'группа','группы','групп')+' · '+plural(v.first,'знак','знака','знаков')+'</small></div>'+
+        '<div><div class="materialBar"><i style="width:'+100*(ms||0)/max+'%"></i></div><small>Чистых переходов · '+fmt(n)+'</small></div>'+
+        '<div><b>'+showMs(ms)+'</b><small>P90 · '+showMs(middle(v.ms,.9))+'</small></div>'+
+        '<div><b>'+showPct(100*(1-v.bad/v.first))+'</b><small>Промахи · '+fmt(v.bad)+' из '+fmt(v.first)+'</small></div></div>';
+    }).join('');
+    const m=state.matched;
+    const matched=!m.length?'<p>Пока нет пар с пятью чистыми замерами и в словах, и в группах.'+
+      (materialMode!=='all'&&Object.keys(sample.reasons).length?' <button class="link" data-stat="materialMode" data-value="all">Проверить вместе с подобранными</button>':'')+'</p>':
+      '<h3>Один переход в разном окружении</h3><div class="scroller"><table><thead><tr><th>Пара</th><th>В словах</th><th>В группах</th><th>Разница</th><th></th></tr></thead><tbody>'+
+      m.map(p=>'<tr><th scope="row">'+mono(pretty(p.label))+'</th><td>'+showMs(p.word)+' · '+fmt(p.wordN)+' раз</td><td>'+
+        showMs(p.group)+' · '+fmt(p.groupN)+' раз</td><td>'+(p.delta>0?'+':'')+fmt(p.delta,1)+' мс</td><td>'+mixButton(p.label,'В микс')+'</td></tr>').join('')+'</tbody></table></div>';
+    const reason=sample.reasons;
+    const count=Object.values(reason).reduce((s,v)=>s+v,0);
+    const feedback=count?'<div class="evoFeedback"><b>Подбор за всю выборку</b><span>Специальных групп · '+fmt(count)+'</span><span>Редкие переходы · '+fmt(reason['охват']||0)+'</span><span>Смена контекста · '+fmt(reason['контекст']||0)+'</span><span>Зеркала · '+fmt(reason['зеркало']||0)+'</span></div>':'';
+    const notice=state.ratio!=null?'<p>В группах медиана '+(state.ratio===1?'такая же, как в словах':(state.ratio>1?'выше':'ниже')+' на '+fmt(Math.abs(100*(state.ratio-1)),1)+'% по сравнению со словами')+
+      '. Состав букв отличается. Точнее сравнивать одну и ту же пару.</p>':'';
+    return head+'<div class="materialFilter"><p>Медиана внутри группы и попадания с первого раза. С хронологией · '+sample.covered+' из '+rows.length+' подходов.</p>'+filter+'</div>'+
+      (lines||'<p>Для этой выборки нет подходящих групп. Попробуй изменить длину или выбрать «Все».</p>')+notice+matched+feedback+
+      '<details><summary>Где проходит граница и как меняется подбор</summary><p>В «Миксе» знакомыми считаются слова из словаря этапа длиной от трёх знаков. Двухбуквенные фрагменты показаны отдельно. В режиме «Слова» весь материал словарный. Вход с пробела в медиану не входит. Точность учитывает первую попытку на каждой позиции внутри группы, в том числе на первой букве. Можно сравнить фрагменты одной длины. Длину считаем по заданию, попадания и интервалы — только по набранной части. Объём меньше пяти — предварительное наблюдение.</p>'+
+      '<p>Разница во времени равна медиане в группах минус медиана в словах. В таблице нужны пять чистых переходов с каждой стороны. При явной разнице на обычном материале тренажёр пробует знакомую пару в более трудном окружении. Выбранные им пробы учитываются отдельно. Счётчики подбора относятся ко всем начатым группам с хронологией в выбранных подходах.</p></details>';
   }
   function numbers(){
     const {s,summary:q,time,free}=data;
@@ -236,7 +317,7 @@ const Statistics = (()=>{
     showModal('Как работает подстройка',
       '<p>Во время практики тренажёр учитывает свежие строки. Для долговременной памяти берёт обычные группы за все дни в одинаковых условиях. В парах, своих сериях, срезах и свободном наборе подстройка выключена.</p>'+
       '<p>Смотрим на первые промахи и медиану чистых переходов. Для задержки нужны хотя бы 5 замеров, для отдельной клавиши — 8. В обзоре отмечаем превышение на 20%. Для подстройки входим в приоритет выше 25% и выходим ниже 15%. Промахи учитываются отдельно. Времена пробелов и цепочек сравниваем с похожими.</p>'+
-      '<p>До одной из четырёх групп подбирается под трудное движение. Например, S → K может попасть в ask или flask. В счётчик попадают только начатые группы. Обычные совпадения туда не входят.</p>'+
+      '<p>До одной группы из четырёх подбирается специально. Этот лимит делят трудные движения, редкие переходы и проверка пары в другом окружении. Например, S → K может попасть в ask или flask. В счётчик попадают только начатые группы. Обычные совпадения туда не входят.</p>'+
       '<p>Зеркальные замены получают дополнительный вес, если в обычных группах они чаще, чем на той же цели после других клавиш. В «Зеркалах» можно увидеть сравнение и уточнить причину промаха.</p>'+
       '<p>«В фокусе» показывает трудности за выбранный период. Для отдельной буквы здесь считаются входы без пробела. Если в обычных группах пара даётся труднее, тренажёр помнит об этом. «В микс» даёт движению временный приоритет.</p>'+
       '<div class="actions">'+action('close','Понятно','check','primary')+'</div>');
@@ -267,7 +348,9 @@ const Statistics = (()=>{
       return;
     }
     $('stats').innerHTML=subhead+numbers()+'<div class="sGrid"><section class="paper" id="sChart">'+chart()+
-      '</section><section class="paper sTargets">'+priorities()+'</section></div>'+compare()+balance()+
+      '</section><section class="paper sTargets">'+priorities()+'</section></div>'+
+      '<section class="paper evo" id="dayChanges">'+dayChanges()+'</section>'+
+      (Material.eligible(selected.ref.config)?'<section class="paper evo" id="materialCompare">'+materials()+'</section>':'')+compare()+balance()+
       '<section class="paper" id="sTable">'+detailTable()+'</section>'+deep()+
       '<div class="endActions">'+action('metrics','Как считаются замеры','info')+
       '<button class="btn ghost" data-stat="map">'+icon('map')+'Карта последнего подхода</button></div>';
@@ -296,6 +379,12 @@ const Statistics = (()=>{
     }
     if(key==='mix')blendIntoMix(selected.ref,value);
     if(key==='map')openReport(selected.ref);
+    if(key==='atlas'){selectedId=selected.ref.sessionId;showMap()}
+    if(key==='reference'||key==='materialMode'){
+      if(key==='reference'){useRange=value==='range';$('dayChanges').innerHTML=dayChanges()}
+      else{materialMode=value;$('materialCompare').innerHTML=materials()}
+      $('stats').querySelector('[data-stat="'+key+'"][aria-pressed="true"]')?.focus({preventScroll:true});
+    }
     if(key==='explain')explain();
     if(['period','detail','plot','more','choose'].includes(key)){
       $('stats').querySelector('[data-stat="'+key+'"]'+(value?'[data-value="'+value+'"]':''))?.focus({preventScroll:true});
@@ -304,6 +393,14 @@ const Statistics = (()=>{
   }
   function change(el){
     if(Insights.change(el))return;
+    if(el.id==='materialLength'){
+      materialLength=Number(el.value);$('materialCompare').innerHTML=materials();
+      $('materialLength')?.focus({preventScroll:true});return;
+    }
+    if(el.id==='matchTechnique'){
+      exactTechnique=el.checked;$('dayChanges').innerHTML=dayChanges();
+      $('matchTechnique').focus({preventScroll:true});return;
+    }
     if(el.id==='sIndividual'){
       singleId=scopeList[Number(el.value)-1]?.sessionId||'';show();$('sIndividual')?.focus({preventScroll:true});
     }else if(el.id==='sSeries'){

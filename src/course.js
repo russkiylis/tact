@@ -61,10 +61,8 @@ const Course=(()=>{
     }
     return {key:k,finger:''};
   }
-  const vocabulary={
-    en:'far hue read red rule dusk sharp dull guard rural rush hurt hand real hide ride silk shelf risk deer jade safe idea side sail raise issue also draw word world owner work follow slow shadow should sound where hope power good would you yes why quick quiet joy years daily reply query quality type write return little title right target upper port support start status group output task text delay feature release last first host trust file await loop show input move value drive give more movie over save leave view remove vector code core client clear close access collect create check cache case count expect expand fix path next exit extra example size zero zone zoom binary branch name bank link load bind open build index new input string signal known clean before between debug change event window source commit keyboard record signal packet sample clock',
-    ru:'рот рука круг парк урок удар город дорога вода где едва берег горе год пила кофе декабрь привет ветер время дело дом поле окно слово сборка код карта строка печать ввод образец строк все свет сила школа поток слог вывод экран скорость пример этап вход голос автор данные случай смена адрес точка исходник ответ между кнопка перед после день размер шаг проект пара правило сигнал цвет звук задача режим обозрение шрифт',
-  };
+  const lexicon=typeof module!=='undefined'&&module.exports?require('./lexicon.json'):TaktLexicon;
+  const vocabulary=lexicon.extended;
   const banks={
     words3:{
       en:['the sun rose over the empty station','we found a tiny track beside the river','keep a steady pace and let the hands return','she wrote a short note and closed the book','two small birds sat quietly on the wire','the last bus stopped near the bridge','a quiet clock ticks in the next room','slow fingers often find a better rhythm','we left the lights on in the workshop','my friend drew a map of the town','read the line before you move your hand','the train went north along the lake','every clear sound has a little echo','the room was warm and the air was still','some letters repeat in the same word','the last page held a hidden message'],
@@ -202,6 +200,6 @@ const Course=(()=>{
   }
   function additions(lang,subset){return map(stages[subset]?.[2]||'',lang)}
   const expected=(k,lang)=>k==='\n'||rows[lang].concat(raised[lang]).join('').includes(k)||k===' ';
-  return {stages,sections,rows,raised,material,isCode,deck,title,locate,vocabulary,samples,chars,additions,expected};
+  return {stages,sections,rows,raised,material,isCode,deck,title,locate,lexicon,vocabulary,samples,chars,additions,expected};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Course;

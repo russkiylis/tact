@@ -42,14 +42,18 @@ function routeDialog(){
 function recallDialog(){
   const p=profile;
   if(!p)return;
-  const proposed=generate.priorities();
+  const proposed=generate.priorities(),coverage=generate.coverage();
+  const progress=coverage?'<h3>Переходы в этом упражнении</h3><p>От 5 чистых повторов · '+fmt(coverage.covered)+' из '+fmt(coverage.total)+' возможных пар без пробелов.'+
+    (coverage.globalCovered!=null&&coverage.globalCovered!==coverage.covered?' Из них по всей раскладке вместе с другими режимами достаточно замеров у '+fmt(coverage.globalCovered)+' пар.':'')+
+    (coverage.covered<coverage.total?' В первую очередь добираем пары, редкие даже на общей карте.':p.rows.length>3?' В последних трёх подходах и этом наборе редких пар · '+fmt(coverage.rare)+'.':'')+
+    (coverage.harder?' По обычным группам сложнее даются '+(coverage.harder==='groups'?'наборы букв':'слова')+'. Подбор проверяет знакомые переходы в другом окружении.':'')+'</p>':'';
   const body=proposed.slice(0,4).map(x=>'<div class="recallItem">'+mono(pretty(x.label))+
     '<span>'+(x.manual?'Выбрано вручную':x.mirror?'Зеркало · '+safeKey(x.mirror.mirror)+' вместо '+safeKey(x.label.at(-1))+' · '+fmt(x.mirror.hits)+' из '+fmt(x.mirror.first):x.review?'Проверка после перерыва':x.wrong?fmt(x.bad)+' промахов из '+fmt(x.first):'Медиана '+showMs(x.ms))+
     (!x.mirror&&x.confusedWith?' · встречается '+safeKey(x.confusedWith):'')+'</span></div>').join('');
   showModal('Память подстройки','<div class="notice"><b>'+configTitle(run.data.config)+' · '+prefs.lang.toUpperCase()+'</b>'+
     '<p>Подходов в памяти · '+p.rows.length+'<br>Дней с замерами · '+p.days.size+'<br>Постановка в истории · '+topics[p.technique]+'</p></div>'+
     '<h3>В ближайших строках</h3>'+(body||'<p>'+(prefs.adaptive?'Повторяющихся трудностей с достаточным числом наблюдений пока нет.':'Подстройка выключена.')+'</p>')+
-    '<p>В памяти остаются обычные фрагменты с тем же набором, форматом, таймером, подсказками и постановкой. Материал для практики обновляется во время набора. Видимые слова остаются на месте.</p>'+
-    '<p>Если пауза или промахи повторяются, до одной из четырёх групп будет подобрано специально. После улучшения проверяем движение через 1, 3, 7, 14 и 30 календарных дней. Пропущенные дни оценку не меняют.</p>'+
+    progress+'<p>В памяти остаются обычные фрагменты с тем же набором, форматом, таймером, подсказками и постановкой. Материал для практики обновляется во время набора. Видимые слова остаются на месте.</p>'+
+    '<p>До одной группы из четырёх подбирается для трудных или редких переходов и смены контекста. После улучшения проверяем движение через 1, 3, 7, 14 и 30 календарных дней. Пропущенные дни оценку не меняют.</p>'+
     '<div class="actions">'+action('settings','Настроить','settings')+action('close','Готово','check','primary')+'</div>');
 }

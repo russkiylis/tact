@@ -1145,6 +1145,100 @@ body[data-view=stats] #scene{opacity:.43}
   .mirrorKeys span{border-radius:5px}
 }
 
+/* Общая карта и измерения по датам */
+.reportScope .segments{max-width:100%;height:auto;min-height:44px;flex-wrap:wrap;gap:2px}
+.reportScope .segments button{min-height:36px;padding:0 12px;font-size:13px}
+.atlas{padding:22px 26px}
+.atlasOpts,.atlasBand,.atlasPlaybar,.atlasMetrics,.dayFoot,.evoFeedback{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.atlasOpts select{font-size:13px;max-width:100%}
+.atlas .atlasHint,#stats .evo p,.atlas details p{font-size:13px;margin:10px 0 14px}
+.atlasBand{border-top:1px solid var(--edge);padding:16px 0 10px}
+.atlasBand>div:first-child{margin-right:auto;display:grid;gap:1px}
+#atlasDate{font-weight:640;letter-spacing:-.025em;font-size:21px;font-variant-numeric:tabular-nums}
+.atlas .segments{height:auto;padding:3px;max-width:100%;flex-wrap:wrap}
+.atlas .segments button{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.atlasPlaybar{display:grid;grid-template-columns:96px auto minmax(60px,1fr) auto auto;gap:12px}
+#atlasPlay{padding-inline:8px}
+[data-atlas="prev"] svg{transform:rotate(180deg)}
+#atlasRange{display:block;width:100%;cursor:pointer;height:32px;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--mint) var(--fill),#324457 var(--fill)) center / 100% 5px no-repeat;accent-color:var(--mint)}
+#atlasRange::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#b4f4db;box-shadow:0 0 0 5px #74e3be1f}
+#atlasRange::-moz-range-thumb{width:17px;height:17px;border:none;background:#b4f4db;border-radius:50%}
+#atlasRange:disabled{opacity:.55;cursor:default}
+#atlasSpeed{padding:8px;font-size:13px}
+.atlasMetrics{justify-content:space-between;margin:16px 0 8px}
+.atlasProgress{min-width:min(290px,100%);font-size:13px;color:var(--dim);display:grid;gap:7px}
+.atlasProgress>div,.materialBar{height:5px;border-radius:20px;background:#28394b;overflow:hidden}
+.atlasProgress i,.materialBar i{display:block;background:var(--mint);border-radius:inherit;height:100%}
+.atlasScroll{overflow:auto;max-height:max(460px,68vh);scrollbar-width:thin;scrollbar-color:#435971 transparent;isolation:isolate}
+#atlasCells{display:grid;gap:4px;padding:0 4px 4px 0}
+#atlasCells b{font:600 13px var(--mono);background:var(--sheet);color:#c8d7e8;display:grid;place-items:center;position:sticky;top:0;z-index:2;min-height:29px}
+#atlasCells .rowKey{left:0;top:auto}
+#atlasCells .corner{left:0;z-index:3}
+#atlasCells .cell{min-height:31px;padding:4px 2px;font:560 13px var(--mono);transition:background-color .22s ease,color .22s ease}
+#atlasCells .cell[aria-pressed=true]{outline-offset:-1px;outline:2px solid #a7ffed}
+#atlasCells .cell:focus-visible{outline:2px dashed var(--white);outline-offset:-2px}
+.atlas .cov1{--tone:#393343;--ink:#e2c2ed}
+.atlas .cov2{--tone:#544b2d;--ink:#ffe18c}
+#atlasLegend{display:flex;align-items:center;gap:5px 18px;flex-wrap:wrap;color:var(--dim);font-size:12px;margin:12px 0 16px}
+#atlasLegend i{display:inline-block;vertical-align:middle;margin-right:6px;border-radius:3px;width:14px;height:10px;background:var(--tone,#1b293a)}
+#atlasDetail{border-top:1px solid var(--edge);padding-top:12px}
+#atlasDetail .detailHead{justify-content:start}
+#atlasDetail .detailHead .btn{margin-left:auto}
+#atlasDetail p{margin:0 0 6px;font-size:13px}
+#atlasDetail .summaryLine{margin-top:12px}
+.atlas details,.evo details{font-size:13px;color:var(--dim);margin-top:12px}
+#stats .evo{margin:14px 0;padding:21px 25px;min-width:0}
+.evo .dayTable{font-size:14px;color:#e0eaf7}
+.evo .dayTable td,.evo .dayTable th{padding:10px 15px 10px 0}
+.evo th[scope="row"]{color:#d8e6f6;font-size:14px}
+.evo th:last-child,.evo td:last-child{text-align:right;padding-right:0}
+.evo tbody tr:last-child th{border-bottom:none}
+.evo .dayTable small,.materialRow small{display:block;font-size:12px;line-height:1.55;margin-top:3px}
+.evo .anchorDay td,.evo .anchorDay th{color:var(--white);font-weight:690}
+.evo .up{color:var(--mint)}
+.evo .down{color:var(--coral)}
+#stats .evo .uncertain{color:#f4cd82}
+#stats .evo .missing{text-align:left;color:var(--muted);font-size:13px}
+.dayFoot{margin-top:14px;justify-content:space-between}
+.dayFoot label{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}
+.dayFoot input{accent-color:var(--mint);width:16px;height:16px}
+.materialFilter{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 12px}
+#stats .evo .materialFilter p{margin:0}
+#materialLength{font-size:13px;padding-block:6px}
+.materialRow{display:grid;grid-template-columns:1.1fr 1.55fr .8fr 1fr;gap:18px;align-items:center;border-top:1px solid var(--edge);padding:14px 0}
+.materialRow b{font-size:16px;font-weight:640;font-variant-numeric:tabular-nums}
+.materialBar{height:9px;margin-bottom:7px}
+.materialRow.groups .materialBar i{background:#f7c779}
+.materialRow.pairs .materialBar i{background:#8dbbff}
+#materialCompare h3{margin:20px 0 10px}
+.evoFeedback{gap:4px 18px;font-size:13px;color:var(--dim);background:#192739;border-radius:12px;padding:12px 15px;margin:16px 0 0}
+.evoFeedback b{color:#e1eaf7}
+@media(max-width:800px){
+  .atlasBand>div:first-child{width:100%}
+  .atlasPlaybar{gap:5px;grid-template-columns:78px auto minmax(50px,1fr) auto auto}
+  .atlasOpts select{flex:1 0 35%}
+  .materialRow{grid-template-columns:1fr 1fr;gap:9px}
+  .atlas,#stats .evo{padding:16px}
+  .reportScope select{max-width:100%}
+}
+@media(max-width:530px){
+  .reportScope .segments{width:100%}
+  .reportScope .segments button{flex:1;font-size:11.5px;padding:0 2px}
+  .atlas .segments,.evo .segments{width:100%;flex-wrap:wrap;height:auto}
+  .atlas .segments button,#stats .evo .segments button{font-size:12px;flex:auto;padding:0 5px}
+  .atlasPlaybar{grid-template-columns:68px 25px minmax(46px,1fr) 25px 51px}
+  .atlasPlaybar .icon{width:26px}
+  .atlasPlaybar #atlasPlay{padding:5px 2px;gap:4px;font-size:12px;min-height:36px}
+  .atlasPlaybar #atlasSpeed{padding:7px 3px;font-size:12px}
+  .atlasOpts{gap:6px}
+  .atlasOpts select{font-size:12px;flex:1 0 45%;min-width:0;padding:8px 4px}
+  .materialRow small{font-size:11px}
+  .atlasProgress{width:100%}
+  #stats .evo,.atlas{padding:13px}
+  #atlasDetail .detailHead .btn{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){#atlasCells .cell{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1231,7 +1325,7 @@ body[data-view=stats] #scene{opacity:.43}
 <section id="map" hidden></section>
 <section id="history" hidden></section>
 </main>
-<footer><button id="saveInfo" data-act="storage"><i data-icon="drive"></i>Сохранение</button><span>Такт · 2.2</span></footer>
+<footer><button id="saveInfo" data-act="storage"><i data-icon="drive"></i>Сохранение</button><span>Такт · 2.3</span></footer>
 <dialog id="modal" aria-labelledby="dialogHeading">
   <div class="dialogHead"><h2 id="dialogHeading"></h2><button data-act="close" class="icon" aria-label="Закрыть"><i data-icon="x"></i></button></div>
   <div id="dialogBody"></div>
@@ -1240,6 +1334,16 @@ body[data-view=stats] #scene{opacity:.43}
 <div id="toast" role="status" hidden></div>
 <noscript>Чтобы открыть тренажёр, включи JavaScript для этого файла.</noscript>
 <script>
+const TaktLexicon={
+  "home": {
+    "en": "ask add sad dad lad hall fall flash flag glad dash half glass salad all had has shall lash ash saga hash jag lag gag flask gash sag lads gala sass salsa alas lass aha fad gaff shad as ad ah ha halal hajj flak falls flags halls salsa asks adds fads dads salads flasks lads gags shag gals gas gala",
+    "ru": "вода рад лапа пара жара вал плавал ждал двор жало право дала фара жажда жал два пола дар пол ров олово правда пора опора ложа лад лада врал вол пожар дрова повар жар дало лава водопад дыра дол вдова поло провод вола вы вправо повал алло до ода подал да дал опал овод пропал пар полы доллары рвал вожжа пропажа папа рада вор воры орда под лад ладов овал подвал провал вода вода жар волов повод повода плод вода плов жало довод оправа"
+  },
+  "extended": {
+    "en": "far hue read red rule dusk sharp dull guard rural rush hurt hand real hide ride silk shelf risk deer jade safe idea side sail raise issue also draw word world owner work follow slow shadow should sound where hope power good would you yes why quick quiet joy years daily reply query quality type write return little title right target upper port support start status group output task text delay feature release last first host trust file await loop show input move value drive give more movie over save leave view remove vector code core client clear close access collect create check cache case count expect expand fix path next exit extra example size zero zone zoom binary branch name bank link load bind open build index new input string signal known clean before between debug change event window source commit keyboard record signal packet sample clock",
+    "ru": "рот рука круг парк урок удар город дорога вода где едва берег горе год пила кофе декабрь привет ветер время дело дом поле окно слово сборка код карта строка печать ввод образец строк все свет сила школа поток слог вывод экран скорость пример этап вход голос автор данные случай смена адрес точка исходник ответ между кнопка перед после день размер шаг проект пара правило сигнал цвет звук задача режим обозрение шрифт"
+  }
+};
 /* Тренировочный материал Такта. Все фразы и фрагменты кода составлены для этого проекта.
    Подсказки рассчитаны на QWERTY US и стандартную ЙЦУКЕН, с десятипальцевой постановкой. */
 const Course=(()=>{
@@ -1303,10 +1407,8 @@ const Course=(()=>{
     }
     return {key:k,finger:''};
   }
-  const vocabulary={
-    en:'far hue read red rule dusk sharp dull guard rural rush hurt hand real hide ride silk shelf risk deer jade safe idea side sail raise issue also draw word world owner work follow slow shadow should sound where hope power good would you yes why quick quiet joy years daily reply query quality type write return little title right target upper port support start status group output task text delay feature release last first host trust file await loop show input move value drive give more movie over save leave view remove vector code core client clear close access collect create check cache case count expect expand fix path next exit extra example size zero zone zoom binary branch name bank link load bind open build index new input string signal known clean before between debug change event window source commit keyboard record signal packet sample clock',
-    ru:'рот рука круг парк урок удар город дорога вода где едва берег горе год пила кофе декабрь привет ветер время дело дом поле окно слово сборка код карта строка печать ввод образец строк все свет сила школа поток слог вывод экран скорость пример этап вход голос автор данные случай смена адрес точка исходник ответ между кнопка перед после день размер шаг проект пара правило сигнал цвет звук задача режим обозрение шрифт',
-  };
+  const lexicon=typeof module!=='undefined'&&module.exports?require('./lexicon.json'):TaktLexicon;
+  const vocabulary=lexicon.extended;
   const banks={
     words3:{
       en:['the sun rose over the empty station','we found a tiny track beside the river','keep a steady pace and let the hands return','she wrote a short note and closed the book','two small birds sat quietly on the wire','the last bus stopped near the bridge','a quiet clock ticks in the next room','slow fingers often find a better rhythm','we left the lights on in the workshop','my friend drew a map of the town','read the line before you move your hand','the train went north along the lake','every clear sound has a little echo','the room was warm and the air was still','some letters repeat in the same word','the last page held a hidden message'],
@@ -1444,7 +1546,7 @@ const Course=(()=>{
   }
   function additions(lang,subset){return map(stages[subset]?.[2]||'',lang)}
   const expected=(k,lang)=>k==='\n'||rows[lang].concat(raised[lang]).join('').includes(k)||k===' ';
-  return {stages,sections,rows,raised,material,isCode,deck,title,locate,vocabulary,samples,chars,additions,expected};
+  return {stages,sections,rows,raised,material,isCode,deck,title,locate,lexicon,vocabulary,samples,chars,additions,expected};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Course;
 
@@ -1467,10 +1569,7 @@ const Takt = ((C) => {
   const formats = {mix:'Микс', pairs:'Пары', words:'Слова', groups:'Группы', probe:'Срез', free:'Свободный набор', exact:'Свои сочетания'};
   const fingers = ['Левый мизинец','Левый безымянный','Левый средний','Левый указательный','Левый указательный',
     'Правый указательный','Правый указательный','Правый средний','Правый безымянный','Правый мизинец'];
-  const banks = {
-    en:'ask add sad dad lad hall fall flash flag glad dash half glass salad all had has shall lash ash saga hash jag lag gag flask gash sag lads gala sass salsa alas lass aha fad gaff shad as ad ah ha halal hajj flak falls flags halls salsa asks adds fads dads salads flasks lads gags shag gals gas gala',
-    ru:'вода рад лапа пара жара вал плавал ждал двор жало право дала фара жажда жал два пола дар пол ров олово правда пора опора ложа лад лада врал вол пожар дрова повар жар дало лава водопад дыра дол вдова поло провод вола вы вправо повал алло до ода подал да дал опал овод пропал пар полы доллары рвал вожжа пропажа папа рада вор воры орда под лад ладов овал подвал провал вода вода жар волов повод повода плод вода плов жало довод оправа'
-  };
+  const banks=C.lexicon.home;
   const STALL=3000, MIN_N=5, VERSION=1;
   function chars(lang,subset) {
     if(C.deck(subset))return C.chars(lang,subset);
@@ -1746,7 +1845,7 @@ const Chronicle=((T)=>{
   const printable=k=>typeof k==='string'&&/^[\x20-\x7eА-Яа-яЁё№\n]$/u.test(k);
   const tag=k=>typeof k==='string'&&k.length>0&&k.length<=40;
   const actionKinds=['shift','caps','erase','repeat','layout','hintOn','hintOff','outside','tab'];
-  const sources=['обычная','выбор','повтор','замена','ошибки','задержка','вручную','проверка','зеркало'];
+  const sources=['обычная','выбор','повтор','замена','ошибки','задержка','вручную','проверка','зеркало','охват','контекст'];
   const diff=(x,y)=>x==null||y==null?null:T.round(x-y);
   class Session extends T.Run{
     constructor(config,limit,hints,id,enabled=true){
@@ -2050,6 +2149,280 @@ const Chronicle=((T)=>{
 if(typeof module!=='undefined'&&module.exports)module.exports=Chronicle;
 
 
+/* Сопоставляем введённые позиции внутри одной начатой группы.
+   Время поиска первой клавиши после пробела в ритм слова не входит. */
+const Material=((T,H)=>{
+  const types=['words','groups','pairs'],names={words:'Слова',groups:'Группы',pairs:'Отдельные пары'};
+  const cache=new Map();
+  function dictionary(c){
+    const key=c.lang+'/'+c.subset;
+    if(!cache.has(key))cache.set(key,new Set(T.words(c.lang,c.subset)));
+    return cache.get(key);
+  }
+  const eligible=c=>!T.course.material(c.subset)&&!['free','exact'].includes(c.style);
+  function kind(c,text){
+    if(!eligible(c)||!text)return null;
+    if(c.style==='words')return 'words';
+    if(text.length===2)return 'pairs';
+    return text.length>=3?(dictionary(c).has(text)?'words':'groups'):null;
+  }
+  const bucket=()=>({groups:0,first:0,bad:0,errors:0,ms:[],pairs:{}});
+  const empty=()=>({covered:0,reasons:{},words:bucket(),groups:bucket(),pairs:bucket()});
+  function add(result,c,positions,mode='ordinary',length=0){
+    if(!eligible(c))return result;
+    let prev=null,group=null,item=null,seen=false;
+    for(const p of positions){
+      const {e,group:g}=p;
+      if(g&&g!==group){
+        group=g;seen=true;
+        if(g.focus&&e.pos===g.pos)result.reasons[g.why]=(result.reasons[g.why]||0)+1;
+        const type=kind(c,g.text);
+        item=type&&(!length||g.text.length===length)&&(mode==='all'||!!g.focus===(mode==='selected'))?result[type]:null;
+        if(item&&e.pos===g.pos)item.groups++;
+      }
+      if(!item||!g||e.pos>=g.pos+g.text.length){prev=null;continue}
+      item.first++;item.bad+=Number(p.bad);item.errors+=p.errors;
+      if(prev&&prev.group===g&&prev.end.seg===e.seg){
+        const edge=item.pairs[prev.e.want+e.want]??={first:0,bad:0,ms:[]};
+        edge.first++;edge.bad+=Number(p.bad);
+        if(!p.bad&&!prev.bad&&e.dt!=null&&e.dt<=T.STALL){
+          edge.ms.push(e.dt);item.ms.push(e.dt);
+        }
+      }
+      prev=p;
+    }
+    if(seen)result.covered++;
+    return result;
+  }
+  function sample(rows,mode='ordinary',length=0){
+    const result=empty();
+    for(const r of rows)if(r.trace?.groups.length&&eligible(r.config))add(result,r.config,H.positions(r),mode,length);
+    return result;
+  }
+  function compare(s){
+    const words=s.words,groups=s.groups;
+    const speed=v=>v.ms.length>=24?T.quantile(v.ms):null;
+    const word=speed(words),group=speed(groups);
+    const enough=types.slice(0,2).every(k=>s[k].first>=40&&s[k].groups>=10)&&word>0&&group>0;
+    const gap=enough?groups.bad/groups.first-words.bad/words.first:null;
+    const ratio=enough?group/word:null;
+    // Отличие общего состава даёт повод проверить ту же пару в другом окружении.
+    // Оно не включает штраф за конкретную клавишу.
+    let harder=null;
+    if(enough){
+      const g=ratio>=1.2||gap>=.04,w=ratio<=1/1.2||gap<=-.04;
+      if(w!==g)harder=g?'groups':'words';
+    }
+    const matched=[];
+    for(const [label,left] of Object.entries(words.pairs)){
+      const right=groups.pairs[label];
+      if(!right||Math.min(left.ms.length,right.ms.length)<T.MIN_N)continue;
+      const a=T.quantile(left.ms),b=T.quantile(right.ms);
+      matched.push({label,word:a,group:b,wordN:left.ms.length,groupN:right.ms.length,delta:T.round(b-a)});
+    }
+    matched.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.label.localeCompare(b.label));
+    return {ratio,gap,harder,matched};
+  }
+  return {types,names,kind,eligible,dictionary,empty,add,sample,compare};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./chronicle.js'):Chronicle);
+if(typeof module!=='undefined'&&module.exports)module.exports=Material;
+
+
+/* Добор наблюдений и проверка одной пары в разных контекстах.
+   Запланированные группы не становятся замерами, пока человек их не напечатает. */
+const Sampling=((T,B)=>{
+  function labels(c){
+    const words=T.course.material(c.subset)||c.style==='words';
+    const pool=new Map();
+    if(words){
+      for(const word of T.words(c.lang,c.subset)){
+        if(word.length<3)continue;
+        for(let i=1;i<word.length;i++){
+          const p=word.slice(i-1,i+1);
+          if(/\s/.test(p))continue;
+          if(!pool.has(p))pool.set(p,new Set());
+          pool.get(p).add(word);
+        }
+      }
+    }else{
+      const letters=T.chars(c.lang,c.subset);
+      for(const x of letters)for(const y of letters){
+        if(c.subset==='switch'&&(letters.indexOf(x)<5)===(letters.indexOf(y)<5))continue;
+        pool.set(x+y,null);
+      }
+    }
+    return pool;
+  }
+  function combine(history,live){
+    if(!live?.covered)return history;
+    if(!history.covered)return live;
+    const s=B.empty();
+    for(const k of ['words','groups']){
+      const dest=s[k];
+      for(const v of [history[k],live[k]]){
+        dest.groups+=v.groups;dest.first+=v.first;dest.bad+=v.bad;dest.ms=dest.ms.concat(v.ms);
+        for(const [p,edge] of Object.entries(v.pairs)){
+          const e=dest.pairs[p]??={first:0,bad:0,ms:[]};
+          e.first+=edge.first;e.bad+=edge.bad;e.ms=e.ms.concat(edge.ms);
+        }
+      }
+    }
+    return s;
+  }
+  function planner(c,rows,rand,{seeded=true,globalCounts=null}={}){
+    const pool=labels(c),keys=[...pool.keys()],letters=T.chars(c.lang,c.subset);
+    const lexical=c.style==='words'||T.course.material(c.subset);
+    const mix=c.style==='mix'&&!lexical&&c.subset!=='switch'&&B.dictionary(c).size>=4;
+    const words=mix?[...B.dictionary(c)].filter(w=>w.length>=3):[];
+    const history=mix?B.sample(rows.slice(-6)):B.empty();
+    const earned=new Map(),latest=new Map(),pending=new Map(),seen=new Map(),planned=[];
+    for(const r of rows)for(const [p,v] of Object.entries(r.stats.pairs)){
+      earned.set(p,(earned.get(p)||0)+v.ms.length);
+    }
+    for(const r of rows.slice(-3))for(const [p,v] of Object.entries(r.stats.pairs)){
+      latest.set(p,(latest.get(p)||0)+v.ms.length);
+    }
+    let stats=null,bridges=[],harder=null,round=0,starts=0,open=false,review=false;
+    const pairCount=p=>(earned.get(p)||0)+(stats?.pairs?.[p]?.ms.length||0);
+    const expected=(p,recent=false)=>((recent?latest:earned).get(p)||0)+(stats?.pairs?.[p]?.ms.length||0)+(pending.get(p)||0);
+    const need=p=>Math.max(0,T.MIN_N-expected(p,review));
+    const globalN=p=>(globalCounts?.get(p)||0)+(stats?.pairs?.[p]?.ms.length||0);
+    // Две цели чередуются. Одна доводит клетку до пяти, другая
+    // даёт шанс совсем незнакомым движениям. Повторы сверх порога не нужны.
+    const gain=p=>{
+      const left=need(p);
+      if(!left)return 0;
+      // Из уже редких в этом упражнении раньше показываем те, которых
+      // ещё не хватает даже с учётом всех остальных режимов этой раскладки.
+      const bonus=globalCounts&&!review&&globalN(p)+(pending.get(p)||0)<T.MIN_N?T.MIN_N:0;
+      return bonus+(round%3===0?left:T.MIN_N+1-left);
+    };
+    const pick=list=>list[Math.floor(rand()*list.length)];
+    function reserve(text,amount){
+      for(let i=1;i<text.length;i++){
+        const p=text.slice(i-1,i+1);
+        if(pool.has(p))pending.set(p,(pending.get(p)||0)+amount);
+      }
+    }
+    function queued(text){
+      planned.push(text);reserve(text,1);
+    }
+    function refresh(s,live,easing){
+      stats=s;
+      const done=c.adapt?.groups||0;
+      while(starts<done&&planned.length){reserve(planned.shift(),-1);starts++}
+      open=!easing&&(s.first>=16||seeded&&rows.length>0);
+      if(!mix||!open)return;
+      const material=combine(history,live);
+      harder=B.compare(material).harder;
+      bridges=[];
+      // Проверяем перенос с хорошо представленной стороны. Ни одна специально
+      // выбранная группа не считается независимым доказательством трудности.
+      for(const p of new Set([...Object.keys(material.words.pairs),...Object.keys(material.groups.pairs)])){
+        if(!pool.has(p)||!words.some(x=>x.includes(p)))continue;
+        const w=material.words.pairs[p],g=material.groups.pairs[p],nw=w?.ms.length||0,ng=g?.ms.length||0;
+        let target=harder,weight=1;
+        if(nw>=5&&ng>=5){
+          const a=T.quantile(w.ms),b=T.quantile(g.ms);
+          const gap=g.bad/g.first-w.bad/w.first;
+          const right=b>a*1.25||gap>=.10,left=a>b*1.25||gap<=-.10;
+          if(left===right)continue;
+          target=right?'groups':'words';weight=2;
+        }else{
+          if(!target)continue;
+          const ref=target==='groups'?nw:ng,n=target==='groups'?ng:nw;
+          if(ref<5||n>=5)continue;
+          weight=1+Math.min(20,ref)/40+n/10;
+        }
+        bridges.push({p,target,weight});
+      }
+    }
+    // Добираем ещё несколько редких соседей в той же короткой группе.
+    // Сохраняем границы этапа и чередование рук. Даже AA не превращается в AAAA.
+    function surround(p,recent,size){
+      for(let retry=0;retry<8;retry++){
+        let text=p;
+        const used=new Set([p]);
+        while(text.length<size){
+          let best=-1,opts=[];
+          for(const x of letters)for(const before of [false,true]){
+            const edge=before?x+text[0]:text.at(-1)+x;
+            if(!pool.has(edge)||used.has(edge)||edge[0]===edge[1]&&text.includes(x+x))continue;
+            const value=gain(edge)+(text.includes(x)?0:.18);
+            if(value>best){best=value;opts=[]}
+            if(value===best)opts.push({edge,word:before?x+text:text+x});
+          }
+          if(!opts.length)break;
+          const add=pick(opts);text=add.word;used.add(add.edge);
+        }
+        if(text.length>2&&!recent.includes(text)&&B.kind(c,text)==='groups')return text;
+      }
+      return '';
+    }
+    function natural(options,recent){
+      const fresh=[...options].filter(w=>!recent.includes(w));
+      const available=fresh.length?fresh:[...options].filter(w=>!recent.slice(-3).includes(w));
+      if(!available.length)return '';
+      return pick(available);
+    }
+    function transfer(recent,last){
+      if(!bridges.length)return null;
+      const opts=bridges.filter(x=>x.p!==last&&(seen.get(x.p)||0)<2);
+      // Частота ограничена и для тех пар, которые уже время от времени
+      // появлялись в материале для проверки.
+      for(const v of opts)v.score=v.weight/(1+(seen.get(v.p)||0))+.12*rand();
+      for(const v of opts.sort((x,y)=>y.score-x.score)){
+        const word=v.target==='groups'?surround(v.p,recent,rand()<.5?3:4):
+          natural(words.filter(w=>w.includes(v.p)),recent);
+        if(word){
+          seen.set(v.p,(seen.get(v.p)||0)+1);
+          return {focus:v.p,word,why:'контекст'};
+        }
+      }
+      return null;
+    }
+    function offer(recent,last,other){
+      if(!open)return null;
+      round++;
+      // При сильном сигнале ему остаются первый слот и не меньше половины
+      // обычной ротации. При уменьшении числа пробелов добираем их реже.
+      review=false;
+      let holes=keys.filter(p=>need(p));
+      if(!holes.length&&rows.length>3){
+        // Когда накопительная карта уже полна, время от времени возвращаем
+        // переходы, редкие в последних трёх подходах и текущей строке.
+        review=true;
+        holes=keys.filter(p=>need(p));
+      }
+      // Если осталась одна пара, не блокируем её навсегда после неудачи.
+      // Сначала оставляем место другому выбору и обычному потоку.
+      if(holes.length!==1||other||round%4!==0)holes=holes.filter(p=>p!==last);
+      const many=!review&&holes.length>keys.length*.18;
+      if(round%6===4||!other&&!holes.length&&round%3===1){
+        const probe=transfer(recent,last);
+        if(probe)return probe;
+      }
+      if(!holes.length||(other||review)&&round%(many?2:4)!==0)return null;
+      const rank=holes.map(p=>({p,n:gain(p)+rand()*.95})).sort((x,y)=>y.n-x.n);
+      for(const {p} of rank){
+        const word=lexical?natural(pool.get(p),recent):surround(p,recent,harder==='groups'&&round%3===0?4:5);
+        if(word)return {word,focus:p,why:'охват'};
+      }
+      return null;
+    }
+    const state=()=>({total:keys.length,covered:keys.filter(p=>pairCount(p)>=T.MIN_N).length,
+      globalCovered:globalCounts?keys.filter(p=>globalN(p)>=T.MIN_N).length:null,
+      rare:keys.filter(p=>(latest.get(p)||0)+(stats?.pairs?.[p]?.ms.length||0)<T.MIN_N).length,
+      harder,bridges:bridges.length});
+    return {refresh,offer,queued,state};
+  }
+  return {labels,planner};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./material.js'):Material);
+if(typeof module!=='undefined'&&module.exports)module.exports=Sampling;
+
+
 /* Кандидат в зеркальную ошибку описывает клавиши. Движение руки может подтвердить
    только человек. Для каждой пары сравниваем одну и ту же замену на той же цели. */
 const Mirror=((T,H)=>{
@@ -2235,7 +2608,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Mirror;
 
 /* Подмешивание сложных движений в обычную ленту.
    Время сравнивается внутри одного вида задания. Интервалы на пробеле обрабатываются отдельно. */
-const Adapt = ((T,X)=>{
+const Adapt = ((T,X,S)=>{
   const eligible=c=>['mix','words','groups'].includes(c.style)&&c.subset!=='custom';
   const activeIn=c=>c.adapt?.version===1;
   const blank=()=>({version:1,groups:0,focused:0,picks:{},added:{}});
@@ -2429,6 +2802,9 @@ const Adapt = ((T,X)=>{
   }
   function trainer(config,rows,rand=Math.random,pin='',profile=null){
     const basic=T.generator(config,rand);
+    if(pin&&!feasible(config,pin))pin='';
+    const sampler=activeIn(config)&&eligible(config)?S.planner(config,profile?.rows||rows.slice().reverse(),rand,
+      {seeded:!!profile,globalCounts:profile?.globalCounts}):null;
     const memory=activeIn(config)?(profile?new Map(profile.basePriorities||profile.priorities):mostRecent(rows)):new Map();
     let priorities=[],count=0,due=4,last='',lastUpdate=-1,rotation=0;
     const recent=[],used=new Map(),marks=[];
@@ -2457,6 +2833,7 @@ const Adapt = ((T,X)=>{
           else if(v.clean||!v.wrong&&!v.slow&&!memory.get(key)?.wrong)memory.delete(key);
         }
       }
+      sampler?.refresh(stats,pattern?.material,stats.first<easeUntil);
       if(stats.first<easeUntil){priorities=[];return}
       // Не записываем надбавку в память повторно при каждой перерисовке.
       // После выхода начала сеанса за пределы окна опираемся на свежие движения.
@@ -2472,7 +2849,11 @@ const Adapt = ((T,X)=>{
     function next(){
       let focus='',word='',why='';
       count++;
-      if(priorities.length&&count>=due){
+      const offer=count>=due&&(!pin||rotation>=6||!priorities.some(p=>p.manual))?sampler?.offer(recent,last,priorities.length>0):null;
+      if(offer){
+        ({word,focus,why}=offer);last=focus;
+        due=count+4;
+      }else if(priorities.length&&count>=due){
         // Сильные сигналы встречаются чаще, но одна и та же связка не идёт подряд.
         const willing=priorities.filter(r=>(!r.manual||rotation<6)&&(!r.review||!used.has(r.label)));
         const options=willing.filter(r=>willing.length<2||r.label!==last);
@@ -2482,7 +2863,7 @@ const Adapt = ((T,X)=>{
           if(word){
             focus=last=choice.label;used.set(focus,(used.get(focus)||0)+1);
             why=choice.manual?'вручную':choice.mirror?'зеркало':choice.review?'проверка':choice.wrong?(choice.confusedWith?'замена':'ошибки'):choice.slow?'задержка':'повтор';
-            due=count+4+Math.floor(rand()*3);if(choice.manual)rotation++;break;
+            due=count+4+Math.floor(rand()*(sampler&&config.style==='mix'?2:3));if(choice.manual)rotation++;break;
           }
         }
       }
@@ -2490,11 +2871,12 @@ const Adapt = ((T,X)=>{
         word=deferred||basic();deferred='';
         if(lastPicked&&word===recent.at(-1)){deferred=word;word=basic()}
       }
+      sampler?.queued(word);
       lastPicked=Boolean(focus);
       recent.push(word);if(recent.length>9)recent.shift();
       return focus?{word,focus,why}:{word,focus};
     }
-    return {next,refresh,priorities:()=>priorities.slice()};
+    return {next,refresh,priorities:()=>priorities.slice(),coverage:()=>sampler?.state()};
   }
   function logStart(config,focus){
     const a=config.adapt;if(!a)return;
@@ -2526,7 +2908,8 @@ const Adapt = ((T,X)=>{
   return {eligible,activeIn,blank,valid,comparable,history,evidence,sortCandidates,prioritized,mostRecent,
     feasible,fits,possibleWords,context,trainer,logStart,logPair,splitPairs,withOrdinary};
 })(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
-   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror);
+   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror,
+   typeof module!=='undefined'&&module.exports?require('./sampling.js'):Sampling);
 if(typeof module!=='undefined'&&module.exports)module.exports=Adapt;
 
 
@@ -2656,9 +3039,144 @@ typeof module!=='undefined'&&module.exports?require('./adaptive.js'):Adapt);
 if(typeof module!=='undefined'&&module.exports)module.exports=Metrics;
 
 
+/* Снимки истории и календарные сравнения. Никаких пар между подходами. */
+const Evolution=((T,M,B)=>{
+  const DAY=86400000;
+  const stamp=day=>Date.parse(day+'T00:00:00Z');
+  const iso=ms=>new Date(ms).toISOString().slice(0,10);
+  const shift=(day,n)=>iso(stamp(day)-n*DAY);
+  function monthBefore(day){
+    const d=new Date(stamp(day)),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),0));
+    last.setUTCDate(Math.min(d.getUTCDate(),last.getUTCDate()));
+    return iso(last);
+  }
+  function byTime(a,b){
+    return Date.parse(a.startedAt)-Date.parse(b.startedAt)||a.sessionId.localeCompare(b.sessionId);
+  }
+  function unique(rows){
+    const map=new Map();
+    for(const r of rows){
+      const other=map.get(r.sessionId);
+      if(!other||Date.parse(r.updatedAt||r.endedAt)>Date.parse(other.updatedAt||other.endedAt))map.set(r.sessionId,r);
+    }
+    return [...map.values()];
+  }
+  function totals(rows){
+    if(!rows.length)return null;
+    const body=[],dates=new Set();
+    let correct=0,presses=0,first=0,bad=0,ms=0;
+    for(const r of rows){
+      const s=r.stats;
+      dates.add(M.dayKey(r.startedAt));
+      ms+=r.activeMs;correct+=s.correct;presses+=s.presses;first+=s.first;bad+=s.bad;
+      for(const [p,v] of Object.entries(s.pairs))if(!/\s/.test(p))for(const x of v.ms)body.push(x);
+    }
+    const free=rows[0].config.style==='free';
+    return {sessions:rows.length,days:dates.size,presses,ms,n:body.length,
+      wpm:ms>=5000?12000*correct/ms:null,accuracy:free||!presses?null:100*correct/presses,
+      first:free||!first?null:100*(1-bad/first),median:body.length>=T.MIN_N?T.quantile(body):null,
+      auto:rows.some(r=>r.assumed?.includes('technique'))};
+  }
+  function changes(rows,ref,range=false,strict=false){
+    const anchor=M.dayKey(ref.startedAt),target=M.signature(ref);
+    const unknown=M.signature({...ref,technique:'unknown'});
+    const exact=[],fallback=[];
+    for(const r of unique(rows)){
+      if(r.stop==='recovered'||!r.stats.first)continue;
+      const day=M.dayKey(r.startedAt),match=M.signature(r);
+      if(day>anchor)continue;
+      if(match===target)exact.push({r,day});
+      else if(!strict&&match===unknown&&['new','habit'].includes(ref.technique))fallback.push({r,day});
+    }
+    const current=totals(exact.filter(x=>x.day===anchor).map(x=>x.r));
+    const comparisons=[1,3,7,30].map(n=>{
+      const from=n===30&&!range?monthBefore(anchor):shift(anchor,n);
+      const to=range?shift(anchor,1):from;
+      const within=x=>x.day>=from&&x.day<=to;
+      const regular=exact.filter(within);
+      const list=regular.length?regular:fallback.filter(within);
+      const base=totals(list.map(x=>x.r)),delta={};
+      for(const k of ['wpm','accuracy','first','median']){
+        delta[k]=current?.[k]!=null&&base?.[k]!=null?current[k]-base[k]:null;
+      }
+      return {n,from,to,base,delta,unknown:!!base&&!regular.length};
+    });
+    return {anchor,current,comparisons};
+  }
+
+  function frames(rows,lang,unit='session',type='all',ref=null){
+    const selected=ref?M.signature(ref):null,frames=[];
+    for(const r of unique(rows).sort(byTime)){
+      if(r.config.lang!==lang||r.stop==='recovered'||r.config.style==='free'||
+        selected&&M.signature(r)!==selected)continue;
+      const pairs=type==='all'?r.stats.pairs:B.sample([r],'all')[type]?.pairs;
+      if(!pairs||!Object.keys(pairs).length)continue;
+      const date=M.dayKey(r.startedAt);
+      if(unit!=='day'||frames.at(-1)?.date!==date)frames.push({date,at:r.startedAt,items:[]});
+      frames.at(-1).items.push({r,pairs});
+    }
+    return frames;
+  }
+  function alphabet(frames,lang,full){
+    const home=T.layouts[lang];
+    if(!full)return home+' ';
+    const used=new Set();
+    for(const f of frames)for(const {pairs} of f.items)for(const key of Object.keys(pairs)){
+      for(const k of key)used.add(k);
+    }
+    const known=home+T.course.rows[lang].join('')+T.course.raised[lang].join('');
+    return [...new Set(home+[...known].filter(k=>used.has(k)).join('')+[...used].filter(k=>!known.includes(k)).join('')+' ')].join('');
+  }
+  function coverage(pairs,alphabet){
+    let covered=0,empty=0,missing=0,total=0;
+    for(const a of alphabet)for(const b of alphabet){
+      if(/\s/.test(a+b))continue;
+      const edge=pairs[a+b],n=edge?.ms?.length||0;
+      total++;covered+=Number(n>=T.MIN_N);empty+=Number(n===0);missing+=Math.max(0,T.MIN_N-n);
+    }
+    return {covered,empty,missing,total};
+  }
+  // Курсор добавляет или откатывает только пройденные кадры. Подходы
+  // одного дня объединяем по исходным измерениям, не по медианам.
+  function timeline(frames,rolling=true){
+    let index=-1,pairs={},sessions=0;
+    function update(frame,sign){
+      for(const {pairs:part} of frame.items){
+        sessions+=sign;
+        for(const [label,v] of Object.entries(part)){
+          const x=pairs[label]??={first:0,bad:0,ms:[]};
+          x.first+=sign*v.first;x.bad+=sign*v.bad;
+          if(sign>0)for(const n of v.ms)x.ms.push(n);
+          else x.ms.length-=v.ms.length;
+          delete x.median;
+          if(!x.first)delete pairs[label];
+        }
+      }
+    }
+    function at(i){
+      if(!frames.length)return null;
+      const k=Math.max(0,Math.min(frames.length-1,Math.floor(i)));
+      if(k!==index){
+        if(!rolling){pairs={};sessions=0;update(frames[k],1);index=k}
+        else{
+          while(index<k)update(frames[++index],1);
+          while(index>k)update(frames[index--],-1);
+        }
+      }
+      return {index,frame:frames[index],sessions,pairs};
+    }
+    return {at};
+  }
+  return {changes,totals,monthBefore,frames,alphabet,coverage,timeline,shift};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics,
+   typeof module!=='undefined'&&module.exports?require('./material.js'):Material);
+if(typeof module!=='undefined'&&module.exports)module.exports=Evolution;
+
+
 /* Долговременная память воспроизводится из первичных JSON. Дни считаются по Москве.
    Специально подобранные фразы не подтверждают перенос навыка на обычный материал. */
-const Recall=((T,A,H,M,X)=>{
+const Recall=((T,A,H,M,X,B)=>{
   const DAY=86400000,steps=[1,3,7,14,30];
   const dayNumber=stamp=>Math.round(Date.parse(M.dayKey(stamp)+'T00:00:00Z')/DAY);
   const dayLabel=n=>new Date(n*DAY).toISOString().slice(0,10);
@@ -2749,6 +3267,19 @@ const Recall=((T,A,H,M,X)=>{
     const today=dayNumber(now),priorities=new Map(),records=new Map(),days=new Map();
     const data={today,technique,limit,records,priorities,days,rows:[],list:[],mirrorSeed:X.pool(),mirrors:new Map()};
     if(!A.eligible(c))return data;
+    // Из общей карты берём только число чистых повторов до порога.
+    // Ошибки, времена и направление подстройки остаются в совместимом профиле.
+    data.globalCounts=new Map();
+    const counted=new Set();
+    for(const r of rows){
+      if(r.config.lang!==c.lang||r.config.style==='free'||r.stop==='recovered'||
+          dayNumber(r.startedAt)>today||counted.has(r.sessionId))continue;
+      counted.add(r.sessionId);
+      for(const [label,v] of Object.entries(r.stats.pairs)){
+        if(!v.ms.length||/\s/.test(label))continue;
+        data.globalCounts.set(label,Math.min(T.MIN_N,(data.globalCounts.get(label)||0)+v.ms.length));
+      }
+    }
     const filtered=rows.filter(r=>compatible(r,c,hints,limit,technique)&&dayNumber(r.startedAt)<=today)
       .sort((a,b)=>a.startedAt.localeCompare(b.startedAt));
     data.rows=filtered;
@@ -2850,14 +3381,16 @@ const Recall=((T,A,H,M,X)=>{
       items.set(k,v);
     }
     const mirrors=X.add(X.pool(),{trace,config:c},list);
-    return {items,baseline,observe,mirrors,trimmed:list[0]?.e.pos>0};
+    const material=c.style==='mix'&&B.eligible(c)?B.add(B.empty(),c,list):null;
+    return {items,baseline,observe,mirrors,material,trimmed:list[0]?.e.pos>0};
   }
   return {profile,ordinary,baselines,observe,intervals,compatible,dayNumber,dayLabel,steps,recent};
 })(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
    typeof module!=='undefined'&&module.exports?require('./adaptive.js'):Adapt,
    typeof module!=='undefined'&&module.exports?require('./chronicle.js'):Chronicle,
    typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics,
-   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror);
+   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror,
+   typeof module!=='undefined'&&module.exports?require('./material.js'):Material);
 if(typeof module!=='undefined'&&module.exports)module.exports=Recall;
 
 
@@ -3671,7 +4204,7 @@ function showMap(){
   if(!archive.size){emptyPage('map');return}
   const current=archive.get(selectedId)||allSessions()[0];
   selectedId=current.sessionId;
-  scope='same';pickKey=null;pickPair=null;renderReport();
+  scope=current.config.style==='free'||current.stop==='recovered'?'same':'global';pickKey=null;pickPair=null;renderReport();
 }
 function sameSet(r,ref){
   return Adapt.comparable(r,ref)&&Adapt.activeIn(r.config)===Adapt.activeIn(ref.config);
@@ -3747,12 +4280,18 @@ function insight(){
   }
   return '<div class="paper insight"><div class="roundIcon">'+icon('pulse')+'</div><div><h3>'+title+'</h3><p>'+note+'</p></div>'+drill+'</div>';
 }
-function renderReport(fresh=false){
+function renderReport(fresh=false,retain=false){
+  Atlas.stop();
   const ref=archive.get(selectedId);
   if(!ref){emptyPage('map');return}
   const matching=allSessions().filter(r=>sameSet(r,ref));
+  const single=scope==='one',rows=allSessions(),index=rows.findIndex(x=>x.sessionId===selectedId);
+  const picker=scope!=='global'||retain&&Atlas.isStrict();
+  const scopeControls='<div class="reportScope"><div class="segments"><button data-scope="one" aria-pressed="'+single+'">Один подход</button><button data-scope="same" aria-pressed="'+(scope==='same')+'">Сходные · '+matching.length+'</button><button data-scope="global" aria-pressed="'+(scope==='global')+'">За всё время</button></div>'+
+    (picker?'<select id="recordPicker" aria-label="Выбрать подход">'+rows.map((r,i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+dateText(r.startedAt)+' · '+r.config.lang.toUpperCase()+' · '+Takt.formats[r.config.style]+' · '+fmt(r.stats.presses)+' наж.</option>').join('')+'</select>':'')+'</div>';
+  if(scope==='global'){Atlas.render(ref,scopeControls,retain);return}
   visibleRows=scope==='same'?matching:[ref];
-  const single=scope==='one', n=visibleRows.length;
+  const n=visibleRows.length;
   currentAlpha=Takt.layouts[ref.config.lang]+' ';
   viewStats=single?ref.stats:Takt.sum(visibleRows);
   viewKeys=Takt.keyRows(viewStats);
@@ -3764,12 +4303,8 @@ function renderReport(fresh=false){
   const keyList=Object.keys(viewKeys).filter(k=>k!==' ').sort((x,y)=>viewKeys[y].first-viewKeys[x].first);
   if(!viewKeys[pickKey])pickKey=keyList[0]||' ';
   if(!s.pairs[pickPair])pickPair=Takt.rank(s)[0]?.pair||Object.keys(s.pairs).filter(p=>!p.includes(' ')).sort((x,y)=>s.pairs[y].first-s.pairs[x].first)[0]||Object.keys(s.pairs)[0]||null;
-  const rows=allSessions();
-  const index=rows.findIndex(x=>x.sessionId===selectedId);
   const name=fresh?'Итоги подхода':'Карта нажатий';
   const status=ref.stop==='timer'?'Время вышло':ref.stop==='recovered'?'Восстановлено':ref.limitSec?'Завершено досрочно':'Завершено вручную';
-  const scopeControls='<div class="reportScope"><div class="segments"><button data-scope="one" aria-pressed="'+single+'">Один подход</button><button data-scope="same" aria-pressed="'+(!single)+'">Сходные · '+matching.length+'</button></div>'+
-    '<select id="recordPicker" aria-label="Выбрать подход">'+rows.map((r,i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+dateText(r.startedAt)+' · '+r.config.lang.toUpperCase()+' · '+Takt.formats[r.config.style]+' · '+fmt(r.stats.presses)+' наж.</option>').join('')+'</select></div>';
   const note=single?dateText(ref.startedAt)+' МСК · '+status:
     'Совпадают упражнение, постановка, режим, подсказки и подстройка';
   $('map').innerHTML=topOf(name,describe(ref),action(active()?'practice':'repeat',active()?'Вернуться к набору':'Повторить',active()?'keyboard':'refresh','ghost'))+
@@ -3782,7 +4317,7 @@ function renderReport(fresh=false){
       '<button class="link" data-stat="mirrors">Зеркала · '+fmt(MirrorView.totals([ref]).allHits)+'</button>')+'<button class="link" data-stat="combos">'+icon('trend')+'Сочетания</button></div>':'')+insight()+
     '<div class="paper statSection"><div class="sectionHead"><div><h2>Клавиши</h2><p>Выбери клавишу для деталей</p></div>'+
     '<div id="metrics" class="segments"></div></div><div id="heatKeys"></div><div id="keyDetail"></div></div>'+
-    '<div class="paper statSection"><div class="sectionHead"><div><h2>Карта переходов</h2><p>Из строки в столбец · ␣ означает пробел</p></div><div id="metricCaption" class="sub"></div></div>'+
+    '<div class="paper statSection"><div class="sectionHead"><div><h2>Карта переходов</h2><p>Из строки в столбец · ␣ означает пробел</p><button class="link" data-scope="global">'+icon('play')+'Посмотреть за всё время</button></div><div id="metricCaption" class="sub"></div></div>'+
     '<div class="scroller"><div id="matrix"></div></div><div class="scale legend"><span>Мало данных</span><span>Быстрее</span><div class="grad"></div><span>Медленнее</span></div><div id="pairDetail"></div></div>'+
     '<div class="paper statSection"><div class="sectionHead"><h2>Подробно</h2><button class="link" data-act="metrics">'+icon('info')+'Методика</button></div>'+
       '<div class="summaryLine">'+capPill(showPct(a.accuracyFirst),'С первого раза')+capPill(showMs(a.hold),'Удержание')+capPill(showMs(a.gap),'После отпускания')+
@@ -3828,7 +4363,9 @@ function drawKeys(){
     '<div class="routes"><span>Перед</span><div>'+direction(1)+'</div><span>После</span><div>'+direction(0)+'</div></div>';
 }
 function drawMatrix(){
+  const coverage=Evolution.coverage(viewStats.pairs,currentAlpha);
   $('metricCaption').textContent=metric==='errors'?'Ошибки на первом нажатии, %':'От нажатия до нажатия, мс';
+  $('metricCaption').textContent+=' · от 5 чистых повторов у '+coverage.covered+' из '+coverage.total+' пар без пробела';
   const alpha=currentAlpha.length>13?[...currentAlpha].sort((a,b)=>(viewKeys[b]?.first||0)-(viewKeys[a]?.first||0)).slice(0,12).join(''):currentAlpha;
   $('matrix').style.gridTemplateColumns='36px repeat('+alpha.length+',minmax(38px,1fr))';
   if(alpha.length<currentAlpha.length)$('metricCaption').textContent+=' · 12 частых знаков, остальные в таблице';
@@ -3949,7 +4486,7 @@ function methodology(){
     '<p><b>Чистый переход.</b> Время между нажатиями двух соседних целей, обе верны с первой попытки. Интервалы длиннее трёх секунд, промахи, исправления и переходы после них собраны отдельно. Переход через паузу не измеряется.</p>'+
     '<p><b>Медиана</b> — середина упорядоченного ряда. <b>P90</b> — граница, ниже которой лежит примерно 90% замеров. Между соседними значениями используется линейная интерполяция.</p>'+
     '<p><b>Удержание</b> длится от нажатия верной клавиши до её отпускания. Если следующая нажата, пока предыдущая ещё зажата, промежуток от отпускания отрицательный. Это перекрытие.</p>'+
-    '<p><b>Карта.</b> Время клавиши — медиана всех чистых входов в неё. Ошибки — доля первых промахов. У пар без пробела скорость сравнивается с твоей медианой без пробелов. Цвет удержания сравнивается с медианой удержания. По одной длительности судить о технике нельзя.</p>'+
+    '<p><b>Карта за всё время.</b> Шкала цвета фиксирована во всех кадрах. Двигай ползунок по подходам или дням. В «Повторах» видны и редкие пары.</p><p><b>Один подход и сходные.</b> Время клавиши — медиана всех чистых входов в неё. Ошибки — доля первых промахов. У пар без пробела скорость сравнивается с твоей медианой без пробелов. Цвет удержания сравнивается с медианой удержания. По одной длительности судить о технике нельзя.</p>'+
     '<p>Для отметки медленной пары нужны хотя бы пять чистых повторов и задержка свыше 20% от своей медианы. Для повторяющихся промахов — от двух ошибок на пяти или более целях. Это ориентиры для тренировки.</p>'+
     '<p>Время берётся из событий браузера в миллисекундах. Доступная точность зависит от браузера и клавиатуры. Автоповтор, вставка и смена раскладки не считаются набором. Промежутки после потери фокуса не склеиваются.</p>');
 }
@@ -3966,6 +4503,7 @@ function saveObservations(r){
   if(button)button.textContent='Сходные · '+allSessions().filter(s=>sameSet(s,r)).length;
 }
 function reportChange(el){
+  if(Atlas.change(el))return;
   if(el.id==='historyLang'){historyLang=el.value;historyLimit=12;renderHistory();return}
   if(el.id==='order'){tableSort=el.value;detailTable();return}
   if(el.id==='recordPicker'){selectedId=allSessions()[Number(el.value)].sessionId;pickKey=pickPair=null;renderReport();return}
@@ -3976,8 +4514,12 @@ function reportChange(el){
   }
 }
 function reportAction(b){
+  if(Atlas.click(b))return;
   const d=b.dataset,r=archive.get(selectedId);
-  if(d.scope){scope=d.scope;pickKey=pickPair=null;renderReport();return}
+  if(d.scope){
+    if(scope==='global'&&d.scope==='one'&&Atlas.frameRow())selectedId=Atlas.frameRow().sessionId;
+    scope=d.scope;pickKey=pickPair=null;renderReport();return;
+  }
   if(d.metric){metric=d.metric;refreshHeat();return}
   if(d.key){pickKey=d.key;drawKeys();return}
   if(d.pair){
@@ -4015,6 +4557,194 @@ function reportAction(b){
 document.addEventListener('pointerover',e=>{
   const hint=e.target.closest('[data-tooltip]');if(hint&&$('barInfo'))$('barInfo').textContent=hint.dataset.tooltip;
 });
+
+
+/* Глобальная карта не изменяет выбранный результат и не смешивает раскладки. */
+const Atlas=(()=>{
+  let unit='session',cumulative=true,material='all',metric='time',axis='home',strict=false;
+  let index=0,timer=0,delay=850,alpha='',frames=[],cursor=null,current=null,pair='',ref=null;
+  const titleDate=t=>new Date(t).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',year:'numeric',
+    ...(unit==='day'?{}:{hour:'2-digit',minute:'2-digit'})});
+  const field=(id,choices,chosen,label)=>selectMenu('atlas'+id,choices,chosen,label);
+  const choice=(key,choices,chosen,label)=>'<div class="segments" role="group" aria-label="'+label+'">'+
+    Object.entries(choices).map(([v,s])=>'<button data-atlas="'+key+'" data-choice="'+v+'" aria-pressed="'+(v===chosen)+'">'+s+'</button>').join('')+'</div>';
+  const mini=(a,label,ico)=>'<button class="icon" data-atlas="'+a+'" aria-label="'+label+'" title="'+label+'">'+icon(ico)+'</button>';
+  function stop(){
+    clearTimeout(timer);timer=0;
+    const play=$('atlasPlay');
+    if(play){
+      play.innerHTML=icon('play')+'Пуск';
+      play.setAttribute('aria-pressed','false');
+    }
+  }
+  function render(row,scopes,retain=false){
+    stop();ref=row;
+    const all=allSessions(),lang=ref.config.lang;
+    if(!retain){
+      strict=false;material='all';index=Infinity;pair='';
+      axis=Course.deck(ref.config.subset)?'all':'home';
+    }
+    frames=Evolution.frames(all,lang,unit,material,strict?ref:null);
+    const list=Object.keys(Takt.layouts).filter(l=>all.some(r=>r.config.lang===l));
+    const langs=Object.fromEntries(list.map(k=>[k,k.toUpperCase()]));
+    const opts='<div class="atlasOpts">'+field('Lang',langs,lang,'Раскладка карты')+
+      field('Scope',{all:'Все упражнения',same:'Только сходные'},strict?'same':'all','Условия карты')+
+      field('Keys',{home:'Домашний ряд',all:'Все знаки'},axis,'Клавиши карты')+
+      field('Material',{all:'Весь материал',...Material.names},material,'Материал карты')+'</div>';
+    const note=(strict?htmlText(describe(ref))+' · '+topics[ref.technique]+' · '+(ref.hintsUsed?'со схемой':'без схемы'):
+      'Включены разные режимы и постановки одной раскладки. Для сравнения в одних условиях выбери «Только сходные».')+
+      (material!=='all'?' По типу материала учитываются только подходы с хронологией.':'');
+    const head=topOf('Карта переходов','За всё время · из строки в столбец · даты по Москве',action('practice','К практике','keyboard'))+
+      scopes+'<section class="paper statSection atlas">'+opts+'<p class="atlasHint">'+note+'</p>';
+    if(!frames.length){
+      cursor=current=null;
+      $('map').innerHTML=head+'<p class="atlasEmpty">В этой выборке пока нет переходов. Попробуй «Все упражнения» и «Весь материал». Свободный набор и черновики доступны в отдельных подходах.</p></section>';
+      return;
+    }
+    alpha=Evolution.alphabet(frames,lang,axis==='all');
+    cursor=Evolution.timeline(frames,cumulative);
+    if(![...pair].every(k=>alpha.includes(k)))pair='';
+    index=Math.min(index,frames.length-1);
+    const max=frames.length-1;
+    const time='<div class="atlasBand"><div><b id="atlasDate"></b><small id="atlasNumber"></small></div>'+
+      choice('unit',{session:'Подходы',day:'Дни'},unit,'Шаг времени')+
+      choice('span',{sum:'Накопление',one:'Один кадр'},cumulative?'sum':'one','Что входит в кадр')+'</div>'+
+      '<div class="atlasPlaybar"><button id="atlasPlay" data-atlas="play" class="btn primary" aria-pressed="false" '+(!max?'disabled':'')+'>'+icon('play')+'Пуск</button>'+
+      mini('prev','Предыдущий кадр','arrow')+
+      '<input id="atlasRange" type="range" min="0" max="'+max+'" step="1" value="'+index+'" aria-label="Время на карте" '+(!max?'disabled':'')+'>'+
+      mini('next','Следующий кадр','arrow')+
+      field('Speed',{1700:'0,5×',850:'1×',425:'2×'},String(delay),'Скорость просмотра')+'</div>'+
+      (max?'':'<p class="atlasHint">Один кадр. Для анимации нужны хотя бы два '+(unit==='day'?'дня. Можно перейти к подходам.':'подхода.')+'</p>');
+    const controls='<div class="atlasMetrics"><div class="atlasProgress"><span id="atlasCoverage"></span><div><i></i></div></div>'+
+      choice('metric',{time:'Время, мс',error:'Ошибки, %',count:'Повторы'},metric,'Показатель карты')+'</div>';
+    $('map').innerHTML=head+time+controls+'<div class="atlasScroll"><div id="atlasCells"></div></div>'+
+      '<div id="atlasLegend"></div><div id="atlasDetail"></div>'+
+      '<details><summary>Как читать карту</summary><p>Шаг ползунка — один записанный подход или день с практикой. «Накопление» собирает все замеры до выбранного момента включительно. «Один кадр» показывает только этот шаг. Во всех кадрах одна шкала цвета.</p>'+
+      '<p>Покрытие — число направленных пар с пятью чистыми переходами. В него входят повторы буквы, пробел и Enter исключены. Время показывает медиану чистых переходов, ошибки — долю промахов на второй позиции с первой попытки. Для цвета нужно не менее пяти наблюдений соответствующего вида. В «Повторах» видно и 1–4 замера. Кнопка «Один подход» откроет последний результат выбранного кадра.</p>'+
+      '<p>Весь материал включает слова, пары, отдельные группы, контрольные срезы, тексты и код. Для отдельных типов учитываются только переходы внутри группы в подходах с хронологией. Свободный набор и восстановленные черновики сюда не входят.</p></details></section>';
+    const cells=$('atlasCells');
+    cells.style.gridTemplateColumns='36px repeat('+alpha.length+',minmax(46px,1fr))';
+    let html='<b class="corner">↘</b>'+[...alpha].map(k=>'<b>'+safeKey(k)+'</b>').join('');
+    for(const a of alpha){
+      html+='<b class="rowKey">'+safeKey(a)+'</b>';
+      for(const b of alpha)html+='<button class="cell" data-atlas="pair" data-choice="'+htmlText(a+b)+'"></button>';
+    }
+    cells.innerHTML=html;
+    $('atlasRange').addEventListener('input',e=>{stop();seek(+e.target.value)});
+    seek(index);
+  }
+  function shade(x,label){
+    const error=metric==='error',count=metric==='count',n=error?x?.first||0:x?.ms.length||0;
+    const value=!n?null:count?n:error?100*x.bad/n:(x.median??=middle(x.ms));
+    const color=!n?'none':count?(n<3?'cov1':n<5?'cov2':n<10?'heat1':'heat0'):
+      n<Takt.MIN_N?'little':error?heatColor(value,n,null,true):'heat'+[180,280,420,650].filter(v=>value>=v).length;
+    const val=n?fmt(value)+(error?'%':''):'·';
+    const title=[...label].map(viewKey).join(' → ')+' · '+(n?(count?'':val+(metric==='time'?' мс':'')+' · ')+(error?'целей ':'чистых ')+n+(n<5?' · предварительно':''):'нет замеров');
+    return {val,color,title};
+  }
+  function legend(){
+    const tags=metric==='count'?[['none','Нет'],['cov1','1–2'],['cov2','3–4'],['heat1','5–9'],['heat0','10 и больше']]:
+      [['none','Нет'],['little','Меньше 5'],...(metric==='time'?['<180','180–279','280–419','420–649','≥650 мс']:
+        ['<1%','1–7%','7–13%','13–22%','≥22%']).map((s,i)=>['heat'+i,s])];
+    return tags.map(([cls,text])=>'<span><i class="'+cls+'"></i>'+htmlText(text)+'</span>').join('');
+  }
+  function draw(){
+    for(const el of $('atlasCells').querySelectorAll('button')){
+      const p=el.dataset.choice,s=shade(current.pairs[p],p);
+      el.textContent=s.val;el.title=s.title;
+      el.setAttribute('aria-label',el.title);el.className='cell '+s.color;el.setAttribute('aria-pressed',String(p===pair));
+    }
+    $('atlasLegend').innerHTML=legend();
+  }
+  function detail(){
+    const el=$('atlasDetail');
+    if(!pair){el.innerHTML='<p>Выбери ячейку и перемещай ползунок, чтобы следить за одной парой.</p>';return}
+    const x=current.pairs[pair],n=x?.ms.length||0;
+    const canDrill=Adapt.feasible(ref.config,pair)&&!(/\s/.test(pair))&&ref.config.lang===current.frame.items[0].r.config.lang;
+    const caption=n>=Takt.MIN_N?'Достаточно чистых повторов':n?'Предварительно · нужно ещё '+(Takt.MIN_N-n):'Пока без чистых повторов';
+    el.innerHTML='<div class="detailHead"><h3>'+mono(pretty(pair))+'</h3><p>'+caption+'</p>'+
+      (canDrill?'<button class="btn ghost" data-drill="'+htmlText(pair)+'">'+icon('tune')+'Вплести в микс</button>':'')+'</div>'+
+      '<div class="summaryLine">'+capPill(fmt(x?.first||0),'Всего целей')+capPill(fmt(n),'Чистых')+
+      capPill(x?fmt(x.bad)+' / '+fmt(x.first):'—','Промахи')+capPill(x?showPct(ratioPct(x.bad,x.first)):'—','Доля ошибок')+
+      capPill(showMs(middle(x?.ms||[])),'Медиана')+capPill(showMs(middle(x?.ms||[],.9)),'P90')+'</div>';
+  }
+  function seek(i){
+    current=cursor.at(i);index=current.index;
+    const r=$('atlasRange'),f=current.frame,cover=Evolution.coverage(current.pairs,alpha);
+    const progress=index/(frames.length-1||1);
+    const name=titleDate(f.at);
+    r.value=String(index);r.style.setProperty('--fill',(progress*100)+'%');
+    r.setAttribute('aria-valuetext',name+' · '+(index+1)+' из '+frames.length);
+    $('atlasDate').textContent=name;
+    $('atlasNumber').textContent='Кадр '+(index+1)+' из '+frames.length+' · подходов в кадре '+current.sessions;
+    $('atlasCoverage').textContent='От 5 чистых повторов · '+cover.covered+' из '+cover.total+' пар';
+    $('atlasCoverage').title='Без замеров · '+cover.empty+' · Не хватает чистых переходов до полной карты · '+cover.missing;
+    document.querySelector('.atlasProgress i').style.width=100*cover.covered/cover.total+'%';
+    for(const a of ['prev','next'])document.querySelector('[data-atlas="'+a+'"]').disabled=a==='prev'?!index:index===frames.length-1;
+    draw();detail();
+  }
+  function play(){
+    if(timer){stop();return}
+    if(!current||frames.length<2)return;
+    if(index===frames.length-1)seek(0);
+    const band=document.querySelector('.atlasBand');
+    if($('atlasLegend').getBoundingClientRect().bottom>innerHeight||band.getBoundingClientRect().top<0)band.scrollIntoView({block:'start'});
+    $('atlasPlay').innerHTML=icon('pause')+'Пауза';$('atlasPlay').setAttribute('aria-pressed','true');
+    const tick=()=>{
+      if(screenName!=='map'||!$('atlasPlay')||document.hidden){stop();return}
+      seek(index+1);
+      if(index===frames.length-1)stop();else timer=setTimeout(tick,delay);
+    };
+    timer=setTimeout(tick,delay);
+  }
+  function click(b){
+    const {atlas:k,choice:v}=b.dataset;
+    if(!k)return false;
+    if(k==='play'){play();return true}
+    if(k==='pair'){
+      pair=v;
+      for(const el of $('atlasCells').querySelectorAll('button'))el.setAttribute('aria-pressed',String(el===b));
+      detail();return true;
+    }
+    stop();
+    if(k==='prev'||k==='next')seek(index+(k==='prev'?-1:1));
+    if(k==='unit'||k==='span'||k==='metric'){
+      if(k==='unit'){
+        const date=frames[index].date;unit=v;
+        const next=Evolution.frames(allSessions(),ref.config.lang,unit,material,strict?ref:null);
+        index=next.reduce((at,f,i)=>f.date<=date?i:at,0);
+      }
+      if(k==='span')cumulative=v==='sum';
+      if(k==='metric')metric=v;
+      renderReport(false,true);
+      document.querySelector('[data-atlas="'+k+'"][aria-pressed="true"]')?.focus({preventScroll:true});
+    }
+    return true;
+  }
+  function change(el){
+    if(!el.id.startsWith('atlas'))return false;
+    if(el.id==='atlasSpeed'){delay=Number(el.value);return true}
+    if(el.id==='atlasRange')return true;
+    if(el.id==='atlasKeys')axis=el.value;
+    else{
+      if(el.id==='atlasScope')strict=el.value==='same';
+      if(el.id==='atlasLang'){
+        const rows=allSessions().filter(r=>r.config.lang===el.value);
+        const row=rows.find(r=>r.stop!=='recovered'&&r.config.style!=='free')||rows[0];
+        if(!row)return true;
+        selectedId=row.sessionId;pair='';strict=false;
+      }
+      if(el.id==='atlasMaterial')material=el.value;
+      index=Infinity;
+    }
+    renderReport(false,true);$(el.id)?.focus({preventScroll:true});return true;
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  function frameRow(){
+    return current?.frame.items.at(-1)?.r;
+  }
+  return {render,click,change,stop,frameRow,isStrict:()=>strict};
+})();
 
 
 /* На экране различаем наблюдаемую замену, сравнение с фоном и самоотчёт. */
@@ -4780,7 +5510,7 @@ const Insights=(()=>{
 })();
 
 
-/* Независимая сводка. «Карта» по-прежнему открывает все исходные замеры одного подхода. */
+/* Сводка сопоставимой серии, календарные изменения и материал. */
 const Statistics = (()=>{
   let days=0,preferred='',seriesList=[],selected=null,data=null,singleId='',scopeList=[];
   let chartType='words',detail='pairs',order='priority',more=false,chosenIndex=0;
@@ -4815,6 +5545,87 @@ const Statistics = (()=>{
     return '<div class="sScope">'+selectMenu('sSeries',choices,String(seriesList.findIndex(g=>g.id===selected.id)),'Какие подходы сравнивать')+
       individual+'<span>'+(scopeList.length===1?attempts(selected.rows.length)+' · ':'')+conditions(selected.ref)+
       (selected.rows.some(r=>r.assumed?.length)?' · есть отметки по умолчанию':'')+'</span></div>';
+  }
+  let useRange=false,exactTechnique=false,materialMode='ordinary',materialLength=0;
+  const dayText=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Moscow'});
+  function dayChanges(){
+    const ref=selected.ref;
+    if(ref.stop==='recovered')return '<p>Черновики показаны отдельно. Для сравнения по дням выбери завершённый подход.</p>';
+    const view=Evolution.changes(allSessions(),ref,useRange,exactTechnique);
+    const today=view.anchor===Metrics.dayKey(Date.now());
+    const keys=data.free?['wpm','median']:['wpm','accuracy','first','median'];
+    const labels={wpm:'WPM',accuracy:'Точность',first:'Сразу верно',median:'Между знаками'};
+    const value=(n,k)=>n==null?'—':k==='wpm'?fmt(n,1):k==='median'?fmt(n,1)+' мс':fmt(n,2)+'%';
+    const diff=(n,k)=>{
+      if(n==null)return '<b>—</b>';
+      const d=k==='wpm'||k==='median'?1:2,delta=Number(n.toFixed(d));
+      const sign=delta>0?'+':delta<0?'−':'';
+      const cls=!delta?'':(k==='median'?delta<0:delta>0)?'up':'down';
+      return '<b class="'+cls+'">'+sign+fmt(Math.abs(delta),d)+(k==='median'?' мс':k==='wpm'?'':' п. п.')+'</b>';
+    };
+    const anchor=view.current;
+    const days=useRange?['За 1 день','За 3 дня','За 7 дней','За 30 дней']:[today?'Вчера':'Днём раньше','3 дня назад','Неделю назад','Месяц назад'];
+    const observations=base=>attempts(base.sessions)+' · '+fmt(base.presses)+' наж.'+(base.auto?' · авто':'');
+    const past=view.comparisons.map((row,i)=>{
+      const t=dayText(row.from)+(row.from!==row.to?' — '+dayText(row.to):'');
+      const line='<th scope="row">'+days[i]+'<small>'+t+'</small></th>';
+      if(!row.base)return '<tr>'+line+'<td class="missing" colspan="'+(keys.length+1)+'">Нет сопоставимых подходов</td></tr>';
+      return '<tr>'+line+keys.map(k=>'<td>'+diff(row.delta[k],k)+'<small>было '+value(row.base[k],k)+'</small></td>').join('')+
+        '<td>'+observations(row.base)+(useRange?'<small>Дней с данными · '+row.base.days+'</small>':'')+
+        (row.unknown?'<small class="uncertain">Постановка неизвестна</small>':'')+'</td></tr>';
+    }).join('');
+    const changed=view.comparisons.some(x=>x.unknown);
+    return '<div class="sectionHead"><h2>Изменения по дням</h2>'+
+      control('reference',{date:'По датам',range:'По периодам'},useRange?'range':'date','Как сравнивать дни')+'</div>'+
+      '<p>Весь день '+dayText(view.anchor)+' по Москве · '+(useRange?'сравнение с предыдущими периодами без этого дня':'разница с указанными датами')+'.</p>'+
+      '<div class="scroller"><table class="dayTable"><thead><tr><th>Сравнение</th>'+keys.map(k=>'<th>'+labels[k]+'</th>').join('')+'<th>Объём</th></tr></thead>'+
+      '<tbody><tr class="anchorDay"><th scope="row">'+(today?'Сегодня':'Выбранный день')+'<small>'+dayText(view.anchor)+'</small></th>'+
+      keys.map(k=>'<td>'+value(anchor[k],k)+'</td>').join('')+'<td>'+observations(anchor)+'</td></tr>'+past+'</tbody></table></div>'+
+      '<div class="dayFoot"><label><input type="checkbox" id="matchTechnique" '+(exactTechnique?'checked':'')+'> Только та же постановка</label>'+
+      '<button class="link" data-stat="atlas">'+icon('play')+'Карта за всё время</button></div>'+
+      (changed?'<p class="uncertain">В отмеченных строках нет подходов с указанной постановкой. Показаны только записи без отметки. Сравнивай их с осторожностью.</p>':'')+
+      '<details><summary>Как считаются изменения</summary><p>Сравниваем весь день выбранного подхода с историей той же серии, даже если на экране выбрана неделя или один подход. Требуются одинаковые раскладка, упражнение, формат, таймер, схема и режим подстройки. При отсутствии совпадений можно видеть старые записи с неизвестной постановкой отдельно. Разные известные техники не объединяются.</p>'+
+      '<p>По датам берутся конкретные сутки, для месяца — та же дата прошлого месяца или его последний день. По периодам объединяются предыдущие 1, 3, 7 или 30 дней. Пустые даты пропускаются. Точность считается по нажатиям, «Сразу верно» по позициям, разница в процентных пунктах. WPM считается по общему активному времени от 5 с. Интервал — медиана от 5 чистых переходов без пробела и Enter. Зелёный цвет означает рост скорости или точности, сокращение времени. «Авто» обозначает постановку по умолчанию.</p></details>';
+  }
+  function materials(){
+    const rows=selected.rows;
+    const modes={ordinary:'Обычные',selected:'Подобранные',all:'Все'};
+    const sizes=new Set();
+    for(const row of rows)for(const g of row.trace?.groups||[]){
+      if(Material.kind(row.config,g.text))sizes.add(g.text.length);
+    }
+    if(!sizes.has(materialLength))materialLength=0;
+    const lengths={0:'Любая длина'};
+    for(const n of sizes)lengths[n]=plural(n,'знак','знака','знаков');
+    const filter=sizes.size>1?selectMenu('materialLength',lengths,String(materialLength),'Длина слова или группы'):'';
+    const sample=Material.sample(rows,materialMode,materialLength),state=Material.compare(sample);
+    const head='<div class="sectionHead"><h2>Слова и группы</h2>'+
+      control('materialMode',modes,materialMode,'Выборка для слов и групп')+'</div>';
+    if(!sample.covered)return head+'<p>Для разбивки нужна хронология с границами групп. В старых сводках видны общие переходы.</p>';
+    const chunks=Material.types.filter(k=>sample[k].first>0);
+    const max=Math.max(1,...chunks.map(k=>middle(sample[k].ms)||0));
+    const lines=chunks.map(k=>{
+      const v=sample[k],ms=middle(v.ms),n=v.ms.length;
+      return '<div class="materialRow '+k+'"><div><b>'+Material.names[k]+'</b><small>'+plural(v.groups,'группа','группы','групп')+' · '+plural(v.first,'знак','знака','знаков')+'</small></div>'+
+        '<div><div class="materialBar"><i style="width:'+100*(ms||0)/max+'%"></i></div><small>Чистых переходов · '+fmt(n)+'</small></div>'+
+        '<div><b>'+showMs(ms)+'</b><small>P90 · '+showMs(middle(v.ms,.9))+'</small></div>'+
+        '<div><b>'+showPct(100*(1-v.bad/v.first))+'</b><small>Промахи · '+fmt(v.bad)+' из '+fmt(v.first)+'</small></div></div>';
+    }).join('');
+    const m=state.matched;
+    const matched=!m.length?'<p>Пока нет пар с пятью чистыми замерами и в словах, и в группах.'+
+      (materialMode!=='all'&&Object.keys(sample.reasons).length?' <button class="link" data-stat="materialMode" data-value="all">Проверить вместе с подобранными</button>':'')+'</p>':
+      '<h3>Один переход в разном окружении</h3><div class="scroller"><table><thead><tr><th>Пара</th><th>В словах</th><th>В группах</th><th>Разница</th><th></th></tr></thead><tbody>'+
+      m.map(p=>'<tr><th scope="row">'+mono(pretty(p.label))+'</th><td>'+showMs(p.word)+' · '+fmt(p.wordN)+' раз</td><td>'+
+        showMs(p.group)+' · '+fmt(p.groupN)+' раз</td><td>'+(p.delta>0?'+':'')+fmt(p.delta,1)+' мс</td><td>'+mixButton(p.label,'В микс')+'</td></tr>').join('')+'</tbody></table></div>';
+    const reason=sample.reasons;
+    const count=Object.values(reason).reduce((s,v)=>s+v,0);
+    const feedback=count?'<div class="evoFeedback"><b>Подбор за всю выборку</b><span>Специальных групп · '+fmt(count)+'</span><span>Редкие переходы · '+fmt(reason['охват']||0)+'</span><span>Смена контекста · '+fmt(reason['контекст']||0)+'</span><span>Зеркала · '+fmt(reason['зеркало']||0)+'</span></div>':'';
+    const notice=state.ratio!=null?'<p>В группах медиана '+(state.ratio===1?'такая же, как в словах':(state.ratio>1?'выше':'ниже')+' на '+fmt(Math.abs(100*(state.ratio-1)),1)+'% по сравнению со словами')+
+      '. Состав букв отличается. Точнее сравнивать одну и ту же пару.</p>':'';
+    return head+'<div class="materialFilter"><p>Медиана внутри группы и попадания с первого раза. С хронологией · '+sample.covered+' из '+rows.length+' подходов.</p>'+filter+'</div>'+
+      (lines||'<p>Для этой выборки нет подходящих групп. Попробуй изменить длину или выбрать «Все».</p>')+notice+matched+feedback+
+      '<details><summary>Где проходит граница и как меняется подбор</summary><p>В «Миксе» знакомыми считаются слова из словаря этапа длиной от трёх знаков. Двухбуквенные фрагменты показаны отдельно. В режиме «Слова» весь материал словарный. Вход с пробела в медиану не входит. Точность учитывает первую попытку на каждой позиции внутри группы, в том числе на первой букве. Можно сравнить фрагменты одной длины. Длину считаем по заданию, попадания и интервалы — только по набранной части. Объём меньше пяти — предварительное наблюдение.</p>'+
+      '<p>Разница во времени равна медиане в группах минус медиана в словах. В таблице нужны пять чистых переходов с каждой стороны. При явной разнице на обычном материале тренажёр пробует знакомую пару в более трудном окружении. Выбранные им пробы учитываются отдельно. Счётчики подбора относятся ко всем начатым группам с хронологией в выбранных подходах.</p></details>';
   }
   function numbers(){
     const {s,summary:q,time,free}=data;
@@ -5018,7 +5829,7 @@ const Statistics = (()=>{
     showModal('Как работает подстройка',
       '<p>Во время практики тренажёр учитывает свежие строки. Для долговременной памяти берёт обычные группы за все дни в одинаковых условиях. В парах, своих сериях, срезах и свободном наборе подстройка выключена.</p>'+
       '<p>Смотрим на первые промахи и медиану чистых переходов. Для задержки нужны хотя бы 5 замеров, для отдельной клавиши — 8. В обзоре отмечаем превышение на 20%. Для подстройки входим в приоритет выше 25% и выходим ниже 15%. Промахи учитываются отдельно. Времена пробелов и цепочек сравниваем с похожими.</p>'+
-      '<p>До одной из четырёх групп подбирается под трудное движение. Например, S → K может попасть в ask или flask. В счётчик попадают только начатые группы. Обычные совпадения туда не входят.</p>'+
+      '<p>До одной группы из четырёх подбирается специально. Этот лимит делят трудные движения, редкие переходы и проверка пары в другом окружении. Например, S → K может попасть в ask или flask. В счётчик попадают только начатые группы. Обычные совпадения туда не входят.</p>'+
       '<p>Зеркальные замены получают дополнительный вес, если в обычных группах они чаще, чем на той же цели после других клавиш. В «Зеркалах» можно увидеть сравнение и уточнить причину промаха.</p>'+
       '<p>«В фокусе» показывает трудности за выбранный период. Для отдельной буквы здесь считаются входы без пробела. Если в обычных группах пара даётся труднее, тренажёр помнит об этом. «В микс» даёт движению временный приоритет.</p>'+
       '<div class="actions">'+action('close','Понятно','check','primary')+'</div>');
@@ -5049,7 +5860,9 @@ const Statistics = (()=>{
       return;
     }
     $('stats').innerHTML=subhead+numbers()+'<div class="sGrid"><section class="paper" id="sChart">'+chart()+
-      '</section><section class="paper sTargets">'+priorities()+'</section></div>'+compare()+balance()+
+      '</section><section class="paper sTargets">'+priorities()+'</section></div>'+
+      '<section class="paper evo" id="dayChanges">'+dayChanges()+'</section>'+
+      (Material.eligible(selected.ref.config)?'<section class="paper evo" id="materialCompare">'+materials()+'</section>':'')+compare()+balance()+
       '<section class="paper" id="sTable">'+detailTable()+'</section>'+deep()+
       '<div class="endActions">'+action('metrics','Как считаются замеры','info')+
       '<button class="btn ghost" data-stat="map">'+icon('map')+'Карта последнего подхода</button></div>';
@@ -5078,6 +5891,12 @@ const Statistics = (()=>{
     }
     if(key==='mix')blendIntoMix(selected.ref,value);
     if(key==='map')openReport(selected.ref);
+    if(key==='atlas'){selectedId=selected.ref.sessionId;showMap()}
+    if(key==='reference'||key==='materialMode'){
+      if(key==='reference'){useRange=value==='range';$('dayChanges').innerHTML=dayChanges()}
+      else{materialMode=value;$('materialCompare').innerHTML=materials()}
+      $('stats').querySelector('[data-stat="'+key+'"][aria-pressed="true"]')?.focus({preventScroll:true});
+    }
     if(key==='explain')explain();
     if(['period','detail','plot','more','choose'].includes(key)){
       $('stats').querySelector('[data-stat="'+key+'"]'+(value?'[data-value="'+value+'"]':''))?.focus({preventScroll:true});
@@ -5086,6 +5905,14 @@ const Statistics = (()=>{
   }
   function change(el){
     if(Insights.change(el))return;
+    if(el.id==='materialLength'){
+      materialLength=Number(el.value);$('materialCompare').innerHTML=materials();
+      $('materialLength')?.focus({preventScroll:true});return;
+    }
+    if(el.id==='matchTechnique'){
+      exactTechnique=el.checked;$('dayChanges').innerHTML=dayChanges();
+      $('matchTechnique').focus({preventScroll:true});return;
+    }
     if(el.id==='sIndividual'){
       singleId=scopeList[Number(el.value)-1]?.sessionId||'';show();$('sIndividual')?.focus({preventScroll:true});
     }else if(el.id==='sSeries'){
@@ -5146,15 +5973,19 @@ function routeDialog(){
 function recallDialog(){
   const p=profile;
   if(!p)return;
-  const proposed=generate.priorities();
+  const proposed=generate.priorities(),coverage=generate.coverage();
+  const progress=coverage?'<h3>Переходы в этом упражнении</h3><p>От 5 чистых повторов · '+fmt(coverage.covered)+' из '+fmt(coverage.total)+' возможных пар без пробелов.'+
+    (coverage.globalCovered!=null&&coverage.globalCovered!==coverage.covered?' Из них по всей раскладке вместе с другими режимами достаточно замеров у '+fmt(coverage.globalCovered)+' пар.':'')+
+    (coverage.covered<coverage.total?' В первую очередь добираем пары, редкие даже на общей карте.':p.rows.length>3?' В последних трёх подходах и этом наборе редких пар · '+fmt(coverage.rare)+'.':'')+
+    (coverage.harder?' По обычным группам сложнее даются '+(coverage.harder==='groups'?'наборы букв':'слова')+'. Подбор проверяет знакомые переходы в другом окружении.':'')+'</p>':'';
   const body=proposed.slice(0,4).map(x=>'<div class="recallItem">'+mono(pretty(x.label))+
     '<span>'+(x.manual?'Выбрано вручную':x.mirror?'Зеркало · '+safeKey(x.mirror.mirror)+' вместо '+safeKey(x.label.at(-1))+' · '+fmt(x.mirror.hits)+' из '+fmt(x.mirror.first):x.review?'Проверка после перерыва':x.wrong?fmt(x.bad)+' промахов из '+fmt(x.first):'Медиана '+showMs(x.ms))+
     (!x.mirror&&x.confusedWith?' · встречается '+safeKey(x.confusedWith):'')+'</span></div>').join('');
   showModal('Память подстройки','<div class="notice"><b>'+configTitle(run.data.config)+' · '+prefs.lang.toUpperCase()+'</b>'+
     '<p>Подходов в памяти · '+p.rows.length+'<br>Дней с замерами · '+p.days.size+'<br>Постановка в истории · '+topics[p.technique]+'</p></div>'+
     '<h3>В ближайших строках</h3>'+(body||'<p>'+(prefs.adaptive?'Повторяющихся трудностей с достаточным числом наблюдений пока нет.':'Подстройка выключена.')+'</p>')+
-    '<p>В памяти остаются обычные фрагменты с тем же набором, форматом, таймером, подсказками и постановкой. Материал для практики обновляется во время набора. Видимые слова остаются на месте.</p>'+
-    '<p>Если пауза или промахи повторяются, до одной из четырёх групп будет подобрано специально. После улучшения проверяем движение через 1, 3, 7, 14 и 30 календарных дней. Пропущенные дни оценку не меняют.</p>'+
+    progress+'<p>В памяти остаются обычные фрагменты с тем же набором, форматом, таймером, подсказками и постановкой. Материал для практики обновляется во время набора. Видимые слова остаются на месте.</p>'+
+    '<p>До одной группы из четырёх подбирается для трудных или редких переходов и смены контекста. После улучшения проверяем движение через 1, 3, 7, 14 и 30 календарных дней. Пропущенные дни оценку не меняют.</p>'+
     '<div class="actions">'+action('settings','Настроить','settings')+action('close','Готово','check','primary')+'</div>');
 }
 
@@ -5169,6 +6000,7 @@ function showModal(title,body){
 }
 function hideModal(){if($('modal').open)$('modal').close();focusTyping()}
 function selectPage(name){
+  Atlas.stop();
   if(name!=='stats')Insights.stop();
   screenName=name;
   for(const id of ['practice','stats','map','history'])$(id).hidden=name!==id;
@@ -5267,9 +6099,10 @@ function help(){
   showModal('Как тренироваться','<p>Поставь указательные пальцы на насечки F и J. Печатай по подсвеченной строке. Таймер запустится с первого символа. Для пробела под курсором появляется короткая черта.</p>'+
     '<p>После промаха просто нажми нужную клавишу. Исправленные символы отмечены янтарным. Удержание клавиши не создаёт повторных попыток.</p>'+
     '<p><b>Дзен</b> продолжается, пока ты сам не закончишь. В остальных режимах тоже можно остановиться раньше. <kbd>Esc</kbd> ставит тренировку на паузу и возвращает к набору. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> завершает её.</p>'+
+    '<p><b>Карта → За всё время</b> покажет накопление по дням и подходам. «Повторы» подсветят, где не хватает замеров. В «Статистике» сравни дни и одинаковые переходы в словах и группах.</p>'+
     '<p><b>Статистика → Зеркала</b> сравнивает замены после разных клавиш. Например, после S нужна K, но нажалась L. Если помнишь, что произошло, выбери отметку рядом со временем промаха. Это можно сделать после завершения.</p>'+
     '<p>Если сменишь вкладку, включится пауза. Для проверки без подсказок скрой клавиши до первого нажатия. Новые подходы сразу сохраняются с новой постановкой, без подмен пальцев и взгляда вниз. Если что-то было иначе, поменяй только нужное поле. «Всё верно» подтверждает отметки по желанию.</p>'+
-    '<p>На кнопке «Маршрут» можно перейти к любому этапу или повторить одинаковый срез без подстройки. ↵ означает Enter. Для отступов используй пробел.</p><p><b>Подстройка</b> использует повторяющиеся промахи и задержки из истории и текущего подхода. До одной группы из четырёх подбирается специально. Остальные идут обычным порядком. В срезах, парах, своих сериях и свободном наборе подстройка отключена.</p>'+
+    '<p>На кнопке «Маршрут» можно перейти к любому этапу или повторить одинаковый срез без подстройки. ↵ означает Enter. Для отступов используй пробел.</p><p><b>Подстройка</b> использует повторяющиеся промахи и задержки из истории и текущего подхода. До одной группы из четырёх подбирается специально. В этот лимит входят трудные места, редкие переходы и проверка одной пары в другом окружении. Остальные идут обычным порядком. В срезах, парах, своих сериях и свободном наборе подстройка отключена.</p>'+
     '<div class="actions"><button class="btn ghost" data-act="metrics">Как считаются замеры</button><button class="btn primary" data-act="close">Понятно</button></div>');
 }
 function flagPref(key,value){

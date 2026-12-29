@@ -16,10 +16,7 @@ const Takt = ((C) => {
   const formats = {mix:'Микс', pairs:'Пары', words:'Слова', groups:'Группы', probe:'Срез', free:'Свободный набор', exact:'Свои сочетания'};
   const fingers = ['Левый мизинец','Левый безымянный','Левый средний','Левый указательный','Левый указательный',
     'Правый указательный','Правый указательный','Правый средний','Правый безымянный','Правый мизинец'];
-  const banks = {
-    en:'ask add sad dad lad hall fall flash flag glad dash half glass salad all had has shall lash ash saga hash jag lag gag flask gash sag lads gala sass salsa alas lass aha fad gaff shad as ad ah ha halal hajj flak falls flags halls salsa asks adds fads dads salads flasks lads gags shag gals gas gala',
-    ru:'вода рад лапа пара жара вал плавал ждал двор жало право дала фара жажда жал два пола дар пол ров олово правда пора опора ложа лад лада врал вол пожар дрова повар жар дало лава водопад дыра дол вдова поло провод вола вы вправо повал алло до ода подал да дал опал овод пропал пар полы доллары рвал вожжа пропажа папа рада вор воры орда под лад ладов овал подвал провал вода вода жар волов повод повода плод вода плов жало довод оправа'
-  };
+  const banks=C.lexicon.home;
   const STALL=3000, MIN_N=5, VERSION=1;
   function chars(lang,subset) {
     if(C.deck(subset))return C.chars(lang,subset);

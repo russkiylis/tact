@@ -1,6 +1,6 @@
 /* Подмешивание сложных движений в обычную ленту.
    Время сравнивается внутри одного вида задания. Интервалы на пробеле обрабатываются отдельно. */
-const Adapt = ((T,X)=>{
+const Adapt = ((T,X,S)=>{
   const eligible=c=>['mix','words','groups'].includes(c.style)&&c.subset!=='custom';
   const activeIn=c=>c.adapt?.version===1;
   const blank=()=>({version:1,groups:0,focused:0,picks:{},added:{}});
@@ -194,6 +194,9 @@ const Adapt = ((T,X)=>{
   }
   function trainer(config,rows,rand=Math.random,pin='',profile=null){
     const basic=T.generator(config,rand);
+    if(pin&&!feasible(config,pin))pin='';
+    const sampler=activeIn(config)&&eligible(config)?S.planner(config,profile?.rows||rows.slice().reverse(),rand,
+      {seeded:!!profile,globalCounts:profile?.globalCounts}):null;
     const memory=activeIn(config)?(profile?new Map(profile.basePriorities||profile.priorities):mostRecent(rows)):new Map();
     let priorities=[],count=0,due=4,last='',lastUpdate=-1,rotation=0;
     const recent=[],used=new Map(),marks=[];
@@ -222,6 +225,7 @@ const Adapt = ((T,X)=>{
           else if(v.clean||!v.wrong&&!v.slow&&!memory.get(key)?.wrong)memory.delete(key);
         }
       }
+      sampler?.refresh(stats,pattern?.material,stats.first<easeUntil);
       if(stats.first<easeUntil){priorities=[];return}
       // Не записываем надбавку в память повторно при каждой перерисовке.
       // После выхода начала сеанса за пределы окна опираемся на свежие движения.
@@ -237,7 +241,11 @@ const Adapt = ((T,X)=>{
     function next(){
       let focus='',word='',why='';
       count++;
-      if(priorities.length&&count>=due){
+      const offer=count>=due&&(!pin||rotation>=6||!priorities.some(p=>p.manual))?sampler?.offer(recent,last,priorities.length>0):null;
+      if(offer){
+        ({word,focus,why}=offer);last=focus;
+        due=count+4;
+      }else if(priorities.length&&count>=due){
         // Сильные сигналы встречаются чаще, но одна и та же связка не идёт подряд.
         const willing=priorities.filter(r=>(!r.manual||rotation<6)&&(!r.review||!used.has(r.label)));
         const options=willing.filter(r=>willing.length<2||r.label!==last);
@@ -247,7 +255,7 @@ const Adapt = ((T,X)=>{
           if(word){
             focus=last=choice.label;used.set(focus,(used.get(focus)||0)+1);
             why=choice.manual?'вручную':choice.mirror?'зеркало':choice.review?'проверка':choice.wrong?(choice.confusedWith?'замена':'ошибки'):choice.slow?'задержка':'повтор';
-            due=count+4+Math.floor(rand()*3);if(choice.manual)rotation++;break;
+            due=count+4+Math.floor(rand()*(sampler&&config.style==='mix'?2:3));if(choice.manual)rotation++;break;
           }
         }
       }
@@ -255,11 +263,12 @@ const Adapt = ((T,X)=>{
         word=deferred||basic();deferred='';
         if(lastPicked&&word===recent.at(-1)){deferred=word;word=basic()}
       }
+      sampler?.queued(word);
       lastPicked=Boolean(focus);
       recent.push(word);if(recent.length>9)recent.shift();
       return focus?{word,focus,why}:{word,focus};
     }
-    return {next,refresh,priorities:()=>priorities.slice()};
+    return {next,refresh,priorities:()=>priorities.slice(),coverage:()=>sampler?.state()};
   }
   function logStart(config,focus){
     const a=config.adapt;if(!a)return;
@@ -291,5 +300,6 @@ const Adapt = ((T,X)=>{
   return {eligible,activeIn,blank,valid,comparable,history,evidence,sortCandidates,prioritized,mostRecent,
     feasible,fits,possibleWords,context,trainer,logStart,logPair,splitPairs,withOrdinary};
 })(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
-   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror);
+   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror,
+   typeof module!=='undefined'&&module.exports?require('./sampling.js'):Sampling);
 if(typeof module!=='undefined'&&module.exports)module.exports=Adapt;

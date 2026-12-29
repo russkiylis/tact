@@ -12,9 +12,11 @@ import sys
 from zoneinfo import ZoneInfo
 
 import takt_trace
+import takt_context
 
 ZONE = ZoneInfo("Europe/Moscow")
 ROOT = Path(__file__).resolve().parents[1]
+LEXICON = ROOT / "src" / "lexicon.json"
 ROWS = {"en": "asdfghjkl;", "ru": "фывапролдж"}
 SETS = {"home": "Домашний ряд", "base": "Опорные клавиши", "eight": "Восемь клавиш",
         "center": "Центр ряда", "edges": "Края ряда", "left": "Левая рука",
@@ -232,6 +234,7 @@ def analyze(r, detail=False):
     c, s = r["config"], r["stats"]
     result = overview(r)
     result["chronology"] = takt_trace.summary(r, quantile, detail)
+    result["material"] = takt_context.summarize([r], quantile, LEXICON, detail)
     result.update({k: r[k] for k in ("sessionId", "limitSec", "stop", "pausedMs", "technique", "swaps", "looked", "hintsUsed")})
     result["assumed"] = r.get("assumed", [])
     result.update(startMSK=stamp(r["startedAt"]).isoformat(), revision=stamp(r.get("updatedAt", r["endedAt"])).isoformat(),
@@ -367,6 +370,7 @@ def series_summary(rows, detail=False):
         traced = [takt_trace.summary(r, quantile, include_mirrors=False) for r in part if "trace" in r]
         result["assumedBySession"] = {r["sessionId"]: r["assumed"] for r in part if r.get("assumed")}
         result["traced"] = len(traced)
+        result["material"] = takt_context.summarize(part, quantile, LEXICON, detail)
         result["mirrors"] = takt_trace.mirror_series(part, detail) if traced and not free else None
         if traced and not free:
             result["bursts"] = sum(len(x["bursts"]) for x in traced)
