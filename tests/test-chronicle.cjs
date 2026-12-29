@@ -120,10 +120,10 @@ test('память не стирает переход после шести за
   const a=sample(1,620,10,3),others=[];
   for(let i=2;i<=11;i++){
     const r=fresh();let t=0;for(const c of 'glad '.repeat(15)){tap(r,c,t);t+=210}
-    others.push({...r.finish(t),startedAt:at(i),technique:'new'});
+    others.push({...r.finish(t),sessionId:i.toString(16).padStart(32,'0'),startedAt:at(i),technique:'new'});
   }
   const all=[a,...others,...[ {technique:'habit'},{technique:'unknown'},{limitSec:30},{hintsUsed:true},{stop:'recovered'},
-    {config:T.recipe('en','home','words')}].map(p=>({...sample(12,220),...p}))];
+    {config:T.recipe('en','home','words')}].map((p,i)=>({...sample(12,220),sessionId:(100+i).toString(16).padStart(32,'0'),...p}))];
   const profile=R.profile(all,a.config,false,0,'new',at(15));
   assert.equal(profile.days.size,11);assert.equal(profile.rows.length,11);
   assert.equal(profile.priorities.get('sk').confusedWith,'l');

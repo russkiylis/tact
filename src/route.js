@@ -39,21 +39,44 @@ function routeDialog(){
     '<div class="actions"><button data-act="homeOptions" class="btn ghost">Варианты домашнего ряда</button><button data-act="close" class="btn primary">Закрыть</button></div>');
   $('modal').classList.add('wideRoute');
 }
+function recallReason(x){
+  if(x.manual)return 'Связку выбрал ты';
+  if(x.mirror)return 'Зеркало · '+safeKey(x.mirror.mirror)+' вместо '+safeKey(x.label.at(-1))+' · '+fmt(x.mirror.hits)+' из '+fmt(x.mirror.first);
+  if(x.review)return x.check?'Перепроверка в обычной группе':'Проверка после перерыва';
+  if(x.wrong)return 'Промахов · '+fmt(x.bad)+' из '+fmt(x.first)+(x.confusedWith?' · встречается '+safeKey(x.confusedWith):'');
+  if(x.ratio!=null)return 'Дольше своего темпа на '+showPct((x.ratio-1)*100);
+  return 'Медиана '+showMs(x.ms);
+}
 function recallDialog(){
   const p=profile;
   if(!p)return;
-  const proposed=generate.priorities(),coverage=generate.coverage();
-  const progress=coverage?'<h3>Переходы в этом упражнении</h3><p>От 5 чистых повторов · '+fmt(coverage.covered)+' из '+fmt(coverage.total)+' возможных пар без пробелов.'+
-    (coverage.globalCovered!=null&&coverage.globalCovered!==coverage.covered?' Из них по всей раскладке вместе с другими режимами достаточно замеров у '+fmt(coverage.globalCovered)+' пар.':'')+
-    (coverage.covered<coverage.total?' В первую очередь добираем пары, редкие даже на общей карте.':p.rows.length>3?' В последних трёх подходах и этом наборе редких пар · '+fmt(coverage.rare)+'.':'')+
-    (coverage.harder?' По обычным группам сложнее даются '+(coverage.harder==='groups'?'наборы букв':'слова')+'. Подбор проверяет знакомые переходы в другом окружении.':'')+'</p>':'';
-  const body=proposed.slice(0,4).map(x=>'<div class="recallItem">'+mono(pretty(x.label))+
-    '<span>'+(x.manual?'Выбрано вручную':x.mirror?'Зеркало · '+safeKey(x.mirror.mirror)+' вместо '+safeKey(x.label.at(-1))+' · '+fmt(x.mirror.hits)+' из '+fmt(x.mirror.first):x.review?'Проверка после перерыва':x.wrong?fmt(x.bad)+' промахов из '+fmt(x.first):'Медиана '+showMs(x.ms))+
-    (!x.mirror&&x.confusedWith?' · встречается '+safeKey(x.confusedWith):'')+'</span></div>').join('');
-  showModal('Память подстройки','<div class="notice"><b>'+configTitle(run.data.config)+' · '+prefs.lang.toUpperCase()+'</b>'+
-    '<p>Подходов в памяти · '+p.rows.length+'<br>Дней с замерами · '+p.days.size+'<br>Постановка в истории · '+topics[p.technique]+'</p></div>'+
-    '<h3>В ближайших строках</h3>'+(body||'<p>'+(prefs.adaptive?'Повторяющихся трудностей с достаточным числом наблюдений пока нет.':'Подстройка выключена.')+'</p>')+
-    progress+'<p>В памяти остаются обычные фрагменты с тем же набором, форматом, таймером, подсказками и постановкой. Материал для практики обновляется во время набора. Видимые слова остаются на месте.</p>'+
-    '<p>До одной группы из четырёх подбирается для трудных или редких переходов и смены контекста. После улучшения проверяем движение через 1, 3, 7, 14 и 30 календарных дней. Пропущенные дни оценку не меняют.</p>'+
+  refreshSelection();
+  const proposed=generate.priorities(),coverage=generate.coverage(),feedback=generate.feedback();
+  const {stats,config}=run.data;
+  const progress=coverage?'<h3>Переходы без пробелов</h3><p>От пяти чистых повторов на этом этапе · '+fmt(coverage.covered)+' из '+fmt(coverage.total)+'.'+
+    (coverage.globalCovered!=null?' По всей раскладке · '+fmt(coverage.globalCovered)+' из '+fmt(coverage.total)+'.':'')+
+    (coverage.covered<coverage.total?' Сначала добираем пары, редкие даже на общей карте.':p.rows.length>3?' Редких пар в последних трёх подходах и этом наборе · '+fmt(coverage.rare)+'.':'')+
+    (coverage.harder?' Сложнее даются '+(coverage.harder==='groups'?'группы букв':'слова')+' ('+Chronicle.layers[coverage.contextLayer].toLowerCase()+'). Проверяем знакомые пары в другом окружении.':'')+'</p>':'';
+  const body=proposed.map(x=>'<div class="recallItem">'+mono(pretty(x.label))+
+    '<span class="recallReason">'+recallReason(x)+'</span><span class="memorySource '+x.layer+'">'+Chronicle.layers[x.layer]+'</span></div>').join('');
+  const status=feedback.rest?(feedback.reason==='burst'?'Промахи пошли серией. ':'Темп снизился, а промахов стало больше. ')+
+    'Отложили подбор новых групп. Осталось позиций · '+fmt(feedback.rest)+'.':!Adapt.activeIn(config)?'Подстройка выключена.':
+    'Пока нет устойчивой трудности. Продолжай в удобном темпе.';
+  const level=(name,value,note)=>'<div><b>'+name+'</b><strong>'+value+'</strong><small>'+note+'</small></div>';
+  const grammar=new Intl.PluralRules('ru');
+  const form=(n,one,few,many)=>({one,few}[grammar.select(n)]||many);
+  const count=p.shared.rows.length+p.checks;
+  const levels='<div class="memoryLevels">'+
+    level('Общая память',fmt(count),form(count,'подход','подхода','подходов')+' в других условиях')+
+    level('Этот этап',fmt(p.rows.length),form(p.rows.length,'сходный подход','сходных подхода','сходных подходов')+' · '+fmt(p.days.size)+' дн.')+
+    level('Сейчас',fmt(stats.first),form(stats.first,'позиция','позиции','позиций')+' · '+fmt(stats.bad)+' с промахом')+'</div>';
+  const note=stats.first&&stats.first<16?'Уточняем выбор с 16-й позиции. ':'';
+  showModal('Память подстройки','<p>'+configTitle(config)+' · '+config.lang.toUpperCase()+' · Постановка · '+topics[p.technique]+'</p>'+
+    levels+'<h3>В ближайших строках</h3>'+(body||'<p>'+status+'</p>')+
+    (Adapt.activeIn(config)?'<p>'+note+'В фокусе до четырёх движений. Когда на этом этапе хватает своих замеров, они определяют выбор.</p>':'')+
+    progress+'<details class="memoryNotes"><summary>Что учитывается</summary><p>На общей карте подходов · '+fmt(p.globalSessions)+
+    '. Для трудностей берём только ту же раскладку и постановку. Срезы и заданные повторы могут предложить разовую проверку. Сходные подходы совпадают по этапу, формату, таймеру и подсказкам.</p>'+
+    '<p>Для проверки используем не более одной группы из четырёх. Уже показанный текст не меняется. Возвращаемся к трудным движениям через 1, 3, 7, 14 и 30 дней.</p></details>'+
     '<div class="actions">'+action('settings','Настроить','settings')+action('close','Готово','check','primary')+'</div>');
+  $('modal').classList.add('wideRoute');
 }

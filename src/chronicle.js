@@ -5,6 +5,7 @@ const Chronicle=((T)=>{
   const tag=k=>typeof k==='string'&&k.length>0&&k.length<=40;
   const actionKinds=['shift','caps','erase','repeat','layout','hintOn','hintOff','outside','tab'];
   const sources=['обычная','выбор','повтор','замена','ошибки','задержка','вручную','проверка','зеркало','охват','контекст'];
+  const layers={shared:'Общая память',stage:'Этот этап',live:'Сейчас',coverage:'Карта пар',manual:'Вручную'};
   const diff=(x,y)=>x==null||y==null?null:T.round(x-y);
   class Session extends T.Run{
     constructor(config,limit,hints,id,enabled=true){
@@ -31,7 +32,9 @@ const Chronicle=((T)=>{
       }
       if(first&&opt.group){
         const g=opt.group;
-        tr.groups.push({pos,text:g.word,focus:g.focus||'',why:g.why||(g.focus?'выбор':'обычная')});
+        const group={pos,text:g.word,focus:g.focus||'',why:g.why||(g.focus?'выбор':'обычная')};
+        if(g.focus&&Object.hasOwn(layers,g.layer))group.layer=g.layer;
+        tr.groups.push(group);
       }
       const hit={pos,...this.stamp(at),want:expected,key,code,dt:answer.dt,up:null,
         shift:!!opt.shift,caps:!!opt.caps};
@@ -113,6 +116,7 @@ const Chronicle=((T)=>{
         const g=x.groups[idx++];
         if(typeof g.text!=='string'||!g.text.length||g.text.length>2048||![...g.text].every(printable)||
           typeof g.focus!=='string'||g.focus.length>5||!sources.includes(g.why)||
+          g.layer!==undefined&&(!g.focus||typeof g.layer!=='string'||!Object.hasOwn(layers,g.layer))||
           g.focus&&!(' '+g.text+' ').includes(g.focus)||group&&pos<group.pos+group.text.length)return false;
         group=g;
         if(g.focus){focusCount++;picks[g.focus]=(picks[g.focus]||0)+1}
@@ -303,6 +307,6 @@ const Chronicle=((T)=>{
     }
     return {bins,covered,partial};
   }
-  return {Session,printable,valid,diff,distribution,positions,bursts,details,collect,combine,freshBin};
+  return {Session,printable,valid,diff,distribution,positions,bursts,details,collect,combine,freshBin,layers};
 })(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt);
 if(typeof module!=='undefined'&&module.exports)module.exports=Chronicle;

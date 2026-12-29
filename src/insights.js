@@ -154,7 +154,8 @@ const Insights=(()=>{
     const aux=tr.actions.map(a=>[a.preMs?'−'+times(a.preMs):time(a.t),goEvent(current,Math.min(keys.length-1,list[a.pos]?.i??keys.length-1),actionNames[a.kind]),htmlText(a.code)+(a.key?' · '+safeKey(a.key):''),times(H.diff(a.up,a.t-(a.preMs||0)))]);
     const pauses=tr.pauses.map(p=>[time(p.t),htmlText(p.reason),times(H.diff(p.resume??current.wallMs,p.wall))]);
     const basis=tr.basis;
-    const origin=basis&&Object.hasOwn(topics,basis.technique)?'<p>В начале подхода учитывались '+fmt(basis.sessions)+' трен. за '+fmt(basis.days)+' дн. · '+topics[basis.technique]+
+    const origin=basis&&Object.hasOwn(topics,basis.technique)?'<p>На старте · этот этап '+fmt(basis.sessions)+' подх. за '+fmt(basis.days)+' дн.'+
+      (Number.isInteger(basis.sharedSessions)?' · другие условия '+fmt(basis.sharedSessions+(basis.checkSessions||0))+' подх.':'')+' · '+topics[basis.technique]+
       (Array.isArray(basis.priorities)&&basis.priorities.length?' · '+basis.priorities.filter(k=>typeof k==='string').slice(0,4).map(m=>mono(pretty(m))).join(', '):'')+'</p>':'';
     $('lab').innerHTML=card(head('Хронология',controls)+'<p>Высота столбика — типичный интервал на этом участке. '+note+'</p>'+
       rail+'<input type="range" min="0" max="'+(keys.length-1)+'" value="'+pos+'" id="labSlider" aria-label="Номер нажатия">'+
@@ -197,7 +198,7 @@ const Insights=(()=>{
     }
     const result=values.free?'Без образца':ok?(retry?'Исправлено':'С первого раза'):'Промах';
     const desc=values.free?mono(safeKey(e.key)):'Нужно '+mono(safeKey(e.want))+' · нажато '+mono(safeKey(e.key));
-    const group=g?.focus?'Подстройка · '+htmlText(g.why)+' · '+mono(pretty(g.focus)):'Обычная группа';
+    const group=g?.focus?(Chronicle.layers[g.layer]||'Подстройка')+' · '+htmlText(g.why)+' · '+mono(pretty(g.focus)):'Обычная группа';
     const attempt=values.free?'':(p.attempts>1||!ok?' · попытка '+number+' из '+p.attempts:'');
     $('eventReport').innerHTML='<div class="eventDescription"><div><b class="'+(ok?retry?'warn':'mint':'coral')+'">'+result+'</b> · '+desc+attempt+
       '<small>'+htmlText(e.code)+(e.shift?' · '+htmlText(e.shiftSide||'Shift'):'')+(e.caps?' · Caps Lock':'')+' · участок '+(e.seg+1)+'</small></div>'+
@@ -220,7 +221,7 @@ const Insights=(()=>{
   function exportCSV(r){
     const enc=x=>{const s=String(x??'').replace(/\n/g,'↵');return '"'+(typeof x==='string'&&/^[=+\-@\t\r]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'};
     const lines=[['event','index','position','segment','active_ms','wall_ms','up_active_ms','interval_ms','hold_ms','gap_ms','want','actual','code','shift','caps_lock','attempt','ok','context','focus','reason','shift_side',
-      'mirror_opportunity','mirror_key','mirror_hit','target_mirror_key','target_mirror_hit','mirror_note']];
+      'mirror_opportunity','mirror_key','mirror_hit','target_mirror_key','target_mirror_hit','mirror_note','memory_layer']];
     const tr=r.trace;
     for(const [i,e] of tr.keys.entries()){
       const p=detail.list[e.pos],prev=tr.keys[i-1],g=p.group;
@@ -229,7 +230,7 @@ const Insights=(()=>{
       lines.push(['key',i+1,e.pos+1,e.seg+1,e.t,e.wall,e.up,e.dt,H.diff(e.up,e.t),prev?.seg===e.seg?H.diff(e.t,prev.up):null,
         values.free?null:e.want,e.key,e.code,+e.shift,+e.caps,i-p.i+1,values.free?null:+(e.want===e.key),g?.text,g?.focus,g?.why,e.shiftSide,
         x?+x.eligible:null,x?.eligible?x.mirror:null,x?.eligible?+x.hit:null,
-        own?.mirror,own?+own.hit:null,(x?.hit||own?.hit)?r.mirrorNotes?.[e.pos]:null]);
+        own?.mirror,own?+own.hit:null,(x?.hit||own?.hit)?r.mirrorNotes?.[e.pos]:null,g?.layer]);
     }
     for(const a of tr.actions)lines.push([a.kind,'',a.pos+1,a.seg+1,a.t-(a.preMs||0),a.wall-(a.preMs||0),a.up,null,H.diff(a.up,a.t-(a.preMs||0)),null,a.want,a.key,a.code]);
     for(const p of tr.pauses)lines.push(['pause','',p.pos+1,p.seg+1,p.t,p.wall,null,null,null,null,null,null,null,null,null,null,null,null,null,p.reason]);
@@ -525,7 +526,25 @@ const Insights=(()=>{
         '<p>Эти измерения остаются в архиве отдельно. Для подстройки выбери «Микс», «Группы», «Слова» или один из этапов с текстом.</p>');return;
     }
     const profile=getRecall(c,r.hintsUsed,r.limitSec,r.technique);
-    const {records,days,priorities,list,today}=profile;
+    const {records,days,stagePriorities:priorities,list,today}=profile;
+    const shared=Adapt.sortCandidates(profile.transfers.values());
+    const sources=[...new Set(profile.shared.rows.map(x=>configTitle(x.config)))];
+    const counts=new Map();
+    for(const x of series.rows)for(const g of x.trace?.groups||[]){
+      if(g.focus&&g.layer)counts.set(g.layer,(counts.get(g.layer)||0)+1);
+    }
+    const choices=counts.size?card(head('Почему появлялись группы')+
+      '<p>Сколько групп ты начал в выбранной серии. Учитываются записи с источником подбора. Клавиша в обычном потоке сюда не входит.</p>'+
+      units(Object.entries(Chronicle.layers).map(([k,title])=>[title,fmt(counts.get(k)||0)]))):'';
+    const transfer=card(head('Общая память','<span class="labTag">'+fmt(shared.length)+' для проверки</span>')+
+      '<p>Перенос из других условий · '+fmt(profile.shared.rows.length)+' подх. за '+fmt(profile.shared.days.size)+' дн.'+
+      (sources.length?' · '+sources.slice(0,5).join(', ')+(sources.length>5?' и ещё '+fmt(sources.length-5):''):'')+
+      (profile.checks?' · отдельных проверок '+fmt(profile.checks):'')+'. Раскладка '+c.lang.toUpperCase()+', постановка «'+topics[r.technique]+'».</p>'+
+      (shared.length?table(['Движение','Почему вернётся','Промахи / цели','К своему темпу'],shared.slice(0,memorized).map(x=>[
+        mono(pretty(x.label)),x.mirror?'Зеркало · '+safeKey(x.mirror.mirror):x.review?'Разовая проверка':x.wrong?(x.confusedWith?'Замена на '+safeKey(x.confusedWith):'Ошибки'):'Задержка',
+        x.first?fraction(x.bad,x.first):'—',x.ratio==null?'—':fmt(x.ratio,2)+' ×']))+
+        '<p>На новом этапе проверяем знакомые движения с меньшим весом. 1,5 × означает, что переход занимал в полтора раза больше времени, чем похожие движения в исходном упражнении. Достаточные замеры здесь заменяют старую оценку.</p>':
+        '<p>Пока нет движений для переноса. В этой таблице остаются только подходящие для текущего упражнения связки без достаточной местной проверки.</p>'));
     const pick=list.slice(0,memorized);
     const rowsTable=pick.map(p=>{
       const last=p.last,relative=last.ratio===null?'—':(last.ratio>=1?'+':'')+fmt(100*(last.ratio-1),1)+'%';
@@ -538,11 +557,10 @@ const Insights=(()=>{
       return [label,'<span class="statusText">'+p.state+'</span><div class="miniDays">'+days+'</div>',
         fraction(p.weakDays,p.days),times(last.ms)+(last.pooled?' *':''),relative,fraction(last.bad,last.first),fmt(p.streak),due];
     });
-    const box=card(head('Долговременная память','<span class="labTag">Весь архив</span>')+
+    const box=card(head('Память этапа','<span class="labTag">Весь архив</span>')+
       '<p>Одинаковые упражнение, язык, формат, постановка, подсказки и таймер. Берём обычные группы с подстройкой и без неё. Фильтр периода действует на график ниже.</p>'+
       units([['Подходов',fmt(profile.rows.length)],['Дней',fmt(days.size)],['Движений',fmt(records.size)],['Повторялись трудности',fmt(list.filter(p=>p.weakDays>1).length)],['К проверке',fmt([...priorities.values()].filter(p=>p.review).length)]])+
       (pick.length?table(['Связка','Последние дни','Сигнал / дни','Медиана','К фону','Промахи','Проверок','Следующая'],rowsTable)+
-        (list.length>memorized?btn('memoryMore','Показать ещё · '+fmt(list.length-memorized)):'')+
         '<p>Коралловый — трудность, зелёный — чисто, жёлтый — промежуточное наблюдение. В столбцах — последняя достаточная выборка. Звёздочка означает накопление за несколько дней. «К фону» сравнивает с твоим темпом в тот же день. Выбери связку для просмотра в текущей серии.</p>':
         '<div class="labBlank">Устойчивых сигналов пока нет. Для отдельной клавиши нужно от 8 наблюдений, для связки от 5.</div>')+
       '<details><summary>Как работает проверка</summary><p>Первые промахи и время рассматриваются отдельно. Для задержки сравниваем с медианой похожих переходов. Приоритет появляется выше +25% и уходит ниже +15%. Для проверки важны чистые попытки в обычном материале на новом дне. Интервалы — 1, 3, 7, 14, затем 30 дней. Даты служат ориентиром, пропуск не снижает результат. Срезы хранятся отдельно.</p></details>');
@@ -550,7 +568,8 @@ const Insights=(()=>{
       '<p>Дополнительный приоритет по обычным группам за последние '+Mirror.limits.days+' дней. Здесь учитываются твои отметки.</p>'+
       table(['Цель','Нажато','Совпало','Для подбора','Фон'],[...profile.mirrors.values()].map(v=>[
         mono(pretty(v.label)),mono(safeKey(v.mirror)),fraction(v.hits,v.first),fraction(v.support,v.first),fraction(v.controlHits,v.control)]))):'';
-    $('lab').innerHTML=mirrorMemory+box+timeline+slices;
+    const more=Math.max(list.length,shared.length)>memorized?btn('memoryMore','Показать больше движений'):'';
+    $('lab').innerHTML=choices+transfer+box+more+mirrorMemory+timeline+slices;
   }
   function activeTraining(){return run?.state==='running'||run?.state==='paused'}
   return {tabs,open,mount,click,change,active,stop};

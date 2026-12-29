@@ -6,6 +6,7 @@
 
 ## What you can do
 
+- **Keep what you learned when changing rows.** Tact combines three sources of evidence. Past exercises suggest what to try, comparable sessions on this stage set priorities, and your current typing updates them. When you add R and U, an old S → K difficulty can return in `dusk`. Only your own results on the new stage count toward its progress.
 - **Practice a weak transition in context.** If you hesitate between S and K, Tact can bring back the movement in words such as `ask` and `flask`. At most one group in four is deliberately selected. The other groups let you check how the movement holds up in ordinary typing.
 - **Fill gaps in the map.** Infrequent transitions share the same practice budget as difficult ones. Compare the same pair in a word and in a letter group. The trainer can bring it back in the harder setting.
 - **Replay your progress.** Drag the all-time transition map by session or day. Watch the number of clean samples, typical timing and first misses change. Compare a day with yesterday, three days ago, a week ago or a month ago.
@@ -39,6 +40,7 @@ Choose **Практика → Домашний ряд → Микс → Дзен*
 
 **«Такт» — автономный тренажёр слепой печати с долговременной памятью.** Он замечает, на каких клавишах ты замедляешься и что нажимаешь вместо нужного знака. Английская раскладка — US QWERTY, русская — ЙЦУКЕН.
 
+- **[Три уровня памяти](docs/guide.ru.md#три-уровня-памяти).** Когда добавляешь R и U, знакомое движение S → K может вернуться в слове `dusk`. Прошлые упражнения подсказывают, что проверить. Результаты этапа и текущая печать уточняют приоритет. В **Практика → Память** видно, откуда взялся выбор.
 - **Подстройка в словах.** Если тормозит S → K, в потоке чаще встречаются `ask` и `flask`. Специально подбирается до одной группы из четырёх. Обычные группы помогают проверить, сохраняется ли навык в другом окружении.
 - **[Редкие переходы и контекст](docs/guide.ru.md#слова-и-группы).** «Такт» добирает пары с малым числом замеров в обычном потоке упражнений. Сравни один переход в слове и в группе букв, выбери одинаковую длину. Подстройка вернёт пару в более трудное окружение.
 - **[Карта за всё время](docs/guide.ru.md#карта-за-всё-время).** Нажми «Пуск» или двигай ползунок по подходам и дням. Следи за чистыми повторами, временем и промахами. В обзоре видно, что изменилось со вчерашнего дня, за три дня, неделю и месяц.
@@ -92,7 +94,7 @@ python3 -B tools/takt.py --series --details
 | `src/course.js`, `src/engine.js` | Exercises, generator, clock and aggregate measurements |
 | `src/chronicle.js` | Event log, validation, correction episodes and sequence statistics |
 | `src/mirror.js`, `src/mirror-view.js`, `tools/takt_mirror.py` | Mirror comparisons, observations and adaptive signals |
-| `src/adaptive.js`, `src/memory.js` | Current-session feedback, historical evidence and review intervals |
+| `src/adaptive.js`, `src/memory.js` | Three levels of memory, live feedback and review intervals |
 | `src/insights.js`, `src/stats.js`, `src/reports.js` | Replay, charts, comparisons and exports |
 | `launcher.py`, `src/store.js` | Local persistence, checkpoints and recovery |
 | `tools/`, `tests/` | Offline analysis and synthetic test cases |

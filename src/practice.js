@@ -56,15 +56,16 @@ function resetPractice(pin=''){
   const rows=allSessions(),seed=rows.find(r=>Recall.compatible(r,config,prefs.hints,prefs.limit,r.technique)&&Recall.dayNumber(r.startedAt)<=Recall.dayNumber(Date.now()));
   const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||run.data.technique;
   profile=getRecall(config,prefs.hints,prefs.limit,technique);
-  if(run.data.trace)run.data.trace.basis={technique,sessions:profile.rows.length,days:profile.days.size,
-    mirrorPairs:Adapt.activeIn(config)?[...profile.mirrors.keys()].filter(k=>k.length===2):[],
-    mirrorKeys:Adapt.activeIn(config)?[...profile.mirrors.keys()].filter(k=>k.length===1):[],
-    priorities:Adapt.activeIn(config)?Adapt.prioritized(Adapt.sortCandidates(profile.priorities.values())).map(v=>v.label):[]};
   generate=Adapt.trainer(config,[],Math.random,pin,profile);
+  generate.refresh(run.data.stats);
+  if(run.data.trace)run.data.trace.basis=Adapt.activeIn(config)?Recall.basis(profile,generate.priorities()):
+    {technique,sessions:0,days:0,mirrorPairs:[],mirrorKeys:[],priorities:[]};
   recentMistakes=[];lastBurst=-1;
   $('traceBadge').innerHTML=icon('dot')+(prefs.trace?'Запись нажатий':'Только сводка');
   $('traceBadge').classList.toggle('enabled',!!prefs.trace);
-  $('recallLabel').textContent='Память'+(profile.rows.length?' · '+profile.days.size+' дн.':'');
+  const days=new Set([...profile.days.keys(),...profile.shared.days.keys()]);
+  $('recallLabel').dataset.normal='Память'+(days.size?' · '+days.size+' дн.':'');
+  $('recallLabel').textContent=$('recallLabel').dataset.normal;
   $('recallButton').hidden=!Adapt.eligible(config);
   $('stageNumber').textContent='· '+String(Math.max(0,Object.keys(Course.stages).indexOf(config.subset))+1).padStart(2,'0')+' / '+Object.keys(Course.stages).length;
   $('formatPicker').hidden=Course.material(prefs.subset);
@@ -141,6 +142,12 @@ function highlight(){
   for(const [k,node] of keyNodes)node.classList.toggle('expected',k===place.key);
   $('finger').textContent=expected===' '?'Пробел · большой палец':(expected==='\n'?'Enter':viewKey(expected))+'  ·  '+place.finger+(place.shift?' + '+place.shift:'');
 }
+function refreshSelection(){
+  generate.refresh(run.data.stats,lastBurst,Recall.recent(run.data.trace,run.data.config));
+  const rest=generate.feedback().rest,label=$('recallLabel');
+  label.textContent=rest?'Память · передышка':label.dataset.normal;
+  $('recallButton').title=rest?'Подбор временно отложен. Открой память, чтобы узнать причину':'Как тренажёр выбрал материал';
+}
 function renderLines(){
   const box=$('lines');
   if(!box.clientWidth||!generate)return;
@@ -165,7 +172,7 @@ function renderLines(){
     highlight();return;
   }
   // Планируем только новую часть строки. Символы, которые уже видны, остаются на месте.
-  generate.refresh(run.data.stats,lastBurst,Recall.recent(run.data.trace,run.data.config));
+  refreshSelection();
   if(cursor>=cols||cursor>0&&queue.lastIndexOf(' ',cols-1)<cursor){
     const trim=cursor>=cols?cursor:Math.max(queue.lastIndexOf(' ',cursor-1),queue.lastIndexOf('\n',cursor-1))+1;
     if(trim){queue.splice(0,trim);starts.splice(0,trim);cursor-=trim;failed=new Set([...failed].filter(i=>i>=trim).map(i=>i-trim))}
@@ -297,7 +304,10 @@ function stroke(raw,code,t,modifiers={}){
     if(firstTry){
       recentMistakes=recentMistakes.filter(x=>t-x<=5000);
       recentMistakes.push(t);
-      if(recentMistakes.length>=3)lastBurst=run.data.stats.first;
+      if(recentMistakes.length>=3){
+        lastBurst=run.data.stats.first;
+        refreshSelection();
+      }
     }
     failed.add(cursor);errorShown=true;updateCaret();
     hint('Нажата '+(actual===' '?'клавиша пробела':viewKey(actual))+' · повтори '+(want===' '?'пробел':viewKey(want)),true);

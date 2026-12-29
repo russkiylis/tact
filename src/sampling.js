@@ -39,7 +39,7 @@ const Sampling=((T,B)=>{
     }
     return s;
   }
-  function planner(c,rows,rand,{seeded=true,globalCounts=null}={}){
+  function planner(c,rows,rand,{seeded=true,globalCounts=null,shared=null}={}){
     const pool=labels(c),keys=[...pool.keys()],letters=T.chars(c.lang,c.subset);
     const lexical=c.style==='words'||T.course.material(c.subset);
     const mix=c.style==='mix'&&!lexical&&c.subset!=='switch'&&B.dictionary(c).size>=4;
@@ -52,7 +52,9 @@ const Sampling=((T,B)=>{
     for(const r of rows.slice(-3))for(const [p,v] of Object.entries(r.stats.pairs)){
       latest.set(p,(latest.get(p)||0)+v.ms.length);
     }
-    let stats=null,bridges=[],harder=null,round=0,starts=0,open=false,review=false;
+    const prior=mix&&shared?.covered?shared:null;
+    const priorComparison=prior?B.compare(prior):null;
+    let stats=null,bridges=[],harder=null,contextLayer=null,round=0,starts=0,open=false,review=false;
     const pairCount=p=>(earned.get(p)||0)+(stats?.pairs?.[p]?.ms.length||0);
     const expected=(p,recent=false)=>((recent?latest:earned).get(p)||0)+(stats?.pairs?.[p]?.ms.length||0)+(pending.get(p)||0);
     const need=p=>Math.max(0,T.MIN_N-expected(p,review));
@@ -81,16 +83,28 @@ const Sampling=((T,B)=>{
       stats=s;
       const done=c.adapt?.groups||0;
       while(starts<done&&planned.length){reserve(planned.shift(),-1);starts++}
-      open=!easing&&(s.first>=16||seeded&&rows.length>0);
+      open=!easing&&(s.first>=16||seeded&&(rows.length>0||!!prior));
       if(!mix||!open)return;
       const material=combine(history,live);
-      harder=B.compare(material).harder;
+      const current=live?.covered?B.compare(live):null,stage=B.compare(material);
+      // Не складываем времена разных этапов. Достаточные свежие измерения
+      // имеют право отменить старое предпочтение, в том числе при равенстве.
+      const comparison=current?.ratio!=null?current:stage.ratio!=null?stage:priorComparison;
+      harder=comparison?.harder||null;
+      contextLayer=!harder?null:comparison===current?'live':comparison===stage?'stage':'shared';
       bridges=[];
       // Проверяем перенос с хорошо представленной стороны. Ни одна специально
       // выбранная группа не считается независимым доказательством трудности.
-      for(const p of new Set([...Object.keys(material.words.pairs),...Object.keys(material.groups.pairs)])){
+      const sources=[['live',live],['stage',material],['shared',prior]].filter(([,s])=>s);
+      const labels=new Set(sources.flatMap(([,s])=>[...Object.keys(s.words.pairs),...Object.keys(s.groups.pairs)]));
+      for(const p of labels){
         if(!pool.has(p)||!words.some(x=>x.includes(p)))continue;
-        const w=material.words.pairs[p],g=material.groups.pairs[p],nw=w?.ms.length||0,ng=g?.ms.length||0;
+        const measured=(s,k)=>s[k].pairs[p]?.ms.length||0;
+        const choice=sources.find(([,s])=>Math.min(measured(s,'words'),measured(s,'groups'))>=T.MIN_N)
+          ||sources.find(([,s])=>Math.max(measured(s,'words'),measured(s,'groups'))>=T.MIN_N);
+        if(!choice)continue;
+        const [source,sample]=choice;
+        const w=sample.words.pairs[p],g=sample.groups.pairs[p],nw=w?.ms.length||0,ng=g?.ms.length||0;
         let target=harder,weight=1;
         if(nw>=5&&ng>=5){
           const a=T.quantile(w.ms),b=T.quantile(g.ms);
@@ -104,7 +118,8 @@ const Sampling=((T,B)=>{
           if(ref<5||n>=5)continue;
           weight=1+Math.min(20,ref)/40+n/10;
         }
-        bridges.push({p,target,weight});
+        const layer=source==='shared'||(Math.min(nw,ng)<T.MIN_N&&contextLayer==='shared')?'shared':source;
+        bridges.push({p,target,layer,weight:weight*(layer==='shared'?.6:1)});
       }
     }
     // Добираем ещё несколько редких соседей в той же короткой группе.
@@ -146,7 +161,7 @@ const Sampling=((T,B)=>{
           natural(words.filter(w=>w.includes(v.p)),recent);
         if(word){
           seen.set(v.p,(seen.get(v.p)||0)+1);
-          return {focus:v.p,word,why:'контекст'};
+          return {focus:v.p,word,why:'контекст',layer:v.layer};
         }
       }
       return null;
@@ -176,14 +191,14 @@ const Sampling=((T,B)=>{
       const rank=holes.map(p=>({p,n:gain(p)+rand()*.95})).sort((x,y)=>y.n-x.n);
       for(const {p} of rank){
         const word=lexical?natural(pool.get(p),recent):surround(p,recent,harder==='groups'&&round%3===0?4:5);
-        if(word)return {word,focus:p,why:'охват'};
+        if(word)return {word,focus:p,why:'охват',layer:'coverage'};
       }
       return null;
     }
     const state=()=>({total:keys.length,covered:keys.filter(p=>pairCount(p)>=T.MIN_N).length,
       globalCovered:globalCounts?keys.filter(p=>globalN(p)>=T.MIN_N).length:null,
       rare:keys.filter(p=>(latest.get(p)||0)+(stats?.pairs?.[p]?.ms.length||0)<T.MIN_N).length,
-      harder,bridges:bridges.length});
+      harder,contextLayer,bridges:bridges.length});
     return {refresh,offer,queued,state};
   }
   return {labels,planner};

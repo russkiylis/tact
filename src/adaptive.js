@@ -83,12 +83,23 @@ const Adapt = ((T,X,S)=>{
     return candidates;
   }
   function sortCandidates(values){
-    return [...values].filter(r=>r.score>0).sort((a,b)=>b.score-a.score||b.first-a.first||a.label.localeCompare(b.label));
+    const ranked=[...values].filter(r=>r.score>0).sort((a,b)=>b.score-a.score||b.first-a.first||a.label.localeCompare(b.label));
+    // При конкуренции за четыре места оставляем первое своему этапу.
+    const own=ranked.findIndex(v=>v.layer!=='shared');
+    if(own>0)ranked.unshift(ranked.splice(own,1)[0]);
+    return ranked;
+  }
+  function remaining(item,first,n,bad){
+    const min=item.label.length===1||item.mirror?8:5;
+    const seen=item.slow?n:first;
+    if(seen>=min&&!bad)return 0;
+    return 1-.8*Math.min(1,seen/min);
   }
   function prioritized(ranked,limit=4){
     const result=[];
     for(const r of ranked){
       if(!r.label.trim()||result.some(x=>x.label.includes(r.label)||r.label.includes(x.label)))continue;
+      if(r.layer==='shared'&&result.some(x=>x.label.trim().at(-1)===r.label.trim().at(-1)))continue;
       result.push(r);if(result.length===limit)return result;
     }
     return result;
@@ -149,6 +160,20 @@ const Adapt = ((T,X,S)=>{
     return {stats:{first:stats.first-from.first,bad:stats.bad-from.bad,
       keys:cut(stats.keys,from.keys),pairs:cut(stats.pairs,from.pairs),triples},added:cut(added,from.added)};
   }
+  // Если хронология отключена, вычитаем нажатия из подобранных групп.
+  // Для троек такого разделения нет, поэтому их не считаем подтверждением.
+  function plainStats({stats,added}){
+    if(!Object.keys(added).length)return stats;
+    const out=T.empty(),parts=splitPairs([{config:{adapt:{added}},stats}]);
+    for(const [k,v] of Object.entries(stats.keys))out.keys[k]={first:v.first,bad:v.bad};
+    for(const [label,{plain,extra}] of Object.entries(parts)){
+      out.pairs[label]=plain;
+      const k=out.keys[label[1]];
+      if(k){k.first=Math.max(0,k.first-extra.first);k.bad=Math.max(0,k.bad-extra.bad)}
+    }
+    for(const k of Object.values(out.keys)){out.first+=k.first;out.bad+=k.bad}
+    return out;
+  }
   function feasible(config,label){
     const letters=T.chars(config.lang,config.subset==='custom'?'home':config.subset),wanted=label.trim();
     if(T.course.material(config.subset))return Boolean(wanted&&label.length<=5&&
@@ -164,11 +189,16 @@ const Adapt = ((T,X,S)=>{
     if(c.style==='groups'||c.subset==='switch')return [];
     return T.words(c.lang,c.subset).filter(w=>T.course.material(c.subset)?w.includes(label)&&w.length>label.length:fits(w,label));
   }
-  function context(config,label,previous=[],rand=Math.random,confusedWith=null){
+  function context(config,label,previous=[],rand=Math.random,confusedWith=null,preferAdded=false){
     if(!feasible(config,label))return null;
     const choose=values=>values[Math.floor(rand()*values.length)];
     const matches=possibleWords(config,label);
     const fresh=matches.filter(w=>!previous.includes(w));
+    if(preferAdded){
+      const added=T.course.additions(config.lang,config.subset);
+      const mixed=fresh.filter(w=>[...added].some(k=>w.includes(k)));
+      if(mixed.length)return choose(mixed);
+    }
     const contrast=fresh.filter(w=>confusedWith&&w.includes(confusedWith));
     if(contrast.length&&rand()<.45)return choose(contrast);
     if(fresh.length)return choose(fresh);
@@ -196,33 +226,57 @@ const Adapt = ((T,X,S)=>{
     const basic=T.generator(config,rand);
     if(pin&&!feasible(config,pin))pin='';
     const sampler=activeIn(config)&&eligible(config)?S.planner(config,profile?.rows||rows.slice().reverse(),rand,
-      {seeded:!!profile,globalCounts:profile?.globalCounts}):null;
+      {seeded:!!profile,globalCounts:profile?.globalCounts,shared:profile?.sharedMaterial}):null;
     const memory=activeIn(config)?(profile?new Map(profile.basePriorities||profile.priorities):mostRecent(rows)):new Map();
+    const borrowed=new Map(profile?.transfers),released=new Set();
     let priorities=[],count=0,due=4,last='',lastUpdate=-1,rotation=0;
     const recent=[],used=new Map(),marks=[];
     let deferred='',lastPicked=false,easeUntil=0,lastBurst=-1;
+    let declining=false,reason='',rest=0,trend=null;
     function refresh(stats,overload=-1,pattern=null){
       if(!activeIn(config)||lastUpdate===stats.presses)return;
       lastUpdate=stats.presses;
-      if(overload>lastBurst){easeUntil=stats.first+36;lastBurst=overload}
+      trend=pattern?.trend||null;
+      if(trend?.ease&&!declining){easeUntil=stats.first+36;reason='rhythm'}
+      declining=!!trend?.ease;
+      if(overload>lastBurst){easeUntil=stats.first+36;lastBurst=overload;reason='burst'}
+      rest=Math.max(0,easeUntil-stats.first);
       // В долгом дзене обращаем внимание на последние несколько строк. Старые
       // измерения сохраняются в отчёте целиком, в память ленты попадают улучшения.
       if(stats.first-(marks.at(-1)?.first||0)>=135){
         marks.push(marker(stats,config.adapt.added));if(marks.length>4)marks.shift();
       }
       if(stats.first>=16){
-        const r=recentSlice(stats,config.adapt.added,marks.length===4?marks[0]:null);
-        const live=withOrdinary(evidence(r.stats,memory),[{config:{adapt:{added:r.added,focused:config.adapt.focused}},stats:r.stats}],memory);
-        for(const [key,v] of live){
-          // При наличии хронологии приоритет снимается по обычным группам.
-          if(v.score)memory.set(key,{...v,confusedWith:memory.get(key)?.confusedWith,score:v.score*1.15});
-          else if(!pattern&&supported(v))memory.delete(key);
+        // Пересчёт относительно исходного веса, без повторного затухания на каждом кадре.
+        // Показанная по подсказке группа не подтверждает и не отменяет перенос.
+        function fade(key,first,n,bad){
+          const old=profile?.transfers?.get(key);
+          if(!old||released.has(key))return;
+          const weight=remaining(old,first,n,bad);
+          if(weight>0)borrowed.set(key,{...old,score:old.score*weight});
+          else release(key);
         }
-        if(pattern)for(const [key,bin] of pattern.items){
-          const v=pattern.observe(bin,pattern.baseline,memory.get(key));
-          if(!v.reliable)continue;
-          if(v.score)memory.set(key,{...v,ordinary:true,score:v.score*1.15});
-          else if(v.clean||!v.wrong&&!v.slow&&!memory.get(key)?.wrong)memory.delete(key);
+        function release(key){
+          if(borrowed.delete(key))released.add(key);
+        }
+        if(pattern){
+          for(const [key,bin] of pattern.bins||pattern.items)fade(key,bin.first,bin.ms.length,bin.bad);
+          for(const [key,bin] of pattern.items){
+            const v=pattern.observe(bin,pattern.baseline,memory.get(key));
+            if(!v.reliable)continue;
+            release(key);
+            if(v.score)memory.set(key,{...v,ordinary:true,layer:'live',score:v.score*1.15});
+            else if(v.clean||!v.wrong&&!v.slow&&!memory.get(key)?.wrong)memory.delete(key);
+          }
+        }else{
+          const part=recentSlice(stats,config.adapt.added,marks.length===4?marks[0]:null);
+          const live=evidence(plainStats(part),memory);
+          for(const [key,v] of live){
+            fade(key,v.first,v.n,v.bad);
+            if(v.score||supported(v))release(key);
+            if(v.score)memory.set(key,{...v,layer:'live',confusedWith:memory.get(key)?.confusedWith,score:v.score*1.15});
+            else if(supported(v))memory.delete(key);
+          }
         }
       }
       sampler?.refresh(stats,pattern?.material,stats.first<easeUntil);
@@ -230,20 +284,28 @@ const Adapt = ((T,X,S)=>{
       // Не записываем надбавку в память повторно при каждой перерисовке.
       // После выхода начала сеанса за пределы окна опираемся на свежие движения.
       const mirrors=pattern?.mirrors?X.signals(pattern.trimmed?null:profile?.mirrorSeed,pattern.mirrors):profile?.mirrors;
-      const ranked=mirrors?.size?X.prioritize(memory,mirrors):memory;
+      const ranked=mirrors?.size?X.prioritize(memory,mirrors):new Map(memory);
+      if(mirrors)for(const [label] of mirrors){
+        const layer=pattern?.mirrors?.bins.get(label)?.support?'live':'stage';
+        ranked.set(label,{...ranked.get(label),layer});
+      }
+      for(const [label,v] of borrowed)if(!ranked.has(label)){
+        // Чередуем проверки. Число показов не изменяет замеры и архив.
+        ranked.set(label,{...v,score:v.score/(1+(used.get(label)||0))});
+      }
       const sorted=sortCandidates(ranked.values()).filter(x=>feasible(config,x.label)&&
         (config.style!=='words'||possibleWords(config,x.label).length));
       if(pin&&feasible(config,pin)&&rotation<6){
-        sorted.unshift({label:pin,manual:true,score:Math.max(1,sorted[0]?.score||0)*1.4});
+        sorted.unshift({label:pin,manual:true,layer:'manual',score:Math.max(1,sorted[0]?.score||0)*1.4});
       }
       priorities=prioritized(sorted);
     }
     function next(){
-      let focus='',word='',why='';
+      let focus='',word='',why='',layer='';
       count++;
       const offer=count>=due&&(!pin||rotation>=6||!priorities.some(p=>p.manual))?sampler?.offer(recent,last,priorities.length>0):null;
       if(offer){
-        ({word,focus,why}=offer);last=focus;
+        ({word,focus,why,layer}=offer);last=focus;
         due=count+4;
       }else if(priorities.length&&count>=due){
         // Сильные сигналы встречаются чаще, но одна и та же связка не идёт подряд.
@@ -251,8 +313,9 @@ const Adapt = ((T,X,S)=>{
         const options=willing.filter(r=>willing.length<2||r.label!==last);
         const ordered=options.sort((a,b)=>b.score/(1+(used.get(b.label)||0))-a.score/(1+(used.get(a.label)||0)));
         for(const choice of ordered){
-          word=context(config,choice.label,recent,rand,choice.confusedWith);
+          word=context(config,choice.label,recent,rand,choice.confusedWith,choice.layer==='shared');
           if(word){
+            layer=choice.layer||'stage';
             focus=last=choice.label;used.set(focus,(used.get(focus)||0)+1);
             why=choice.manual?'вручную':choice.mirror?'зеркало':choice.review?'проверка':choice.wrong?(choice.confusedWith?'замена':'ошибки'):choice.slow?'задержка':'повтор';
             due=count+4+Math.floor(rand()*(sampler&&config.style==='mix'?2:3));if(choice.manual)rotation++;break;
@@ -266,9 +329,10 @@ const Adapt = ((T,X,S)=>{
       sampler?.queued(word);
       lastPicked=Boolean(focus);
       recent.push(word);if(recent.length>9)recent.shift();
-      return focus?{word,focus,why}:{word,focus};
+      return focus?{word,focus,why,layer}:{word,focus};
     }
-    return {next,refresh,priorities:()=>priorities.slice(),coverage:()=>sampler?.state()};
+    return {next,refresh,priorities:()=>priorities.slice(),coverage:()=>sampler?.state(),
+      feedback:()=>({rest,reason:rest?reason:'',trend})};
   }
   function logStart(config,focus){
     const a=config.adapt;if(!a)return;
@@ -297,7 +361,7 @@ const Adapt = ((T,X,S)=>{
     }
     return result;
   }
-  return {eligible,activeIn,blank,valid,comparable,history,evidence,sortCandidates,prioritized,mostRecent,
+  return {eligible,activeIn,blank,valid,comparable,history,evidence,sortCandidates,prioritized,remaining,mostRecent,
     feasible,fits,possibleWords,context,trainer,logStart,logPair,splitPairs,withOrdinary};
 })(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
    typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror,

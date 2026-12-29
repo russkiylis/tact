@@ -23,6 +23,7 @@ READING = set(TITLE) - set(ROW_IDS)
 CODE = {"terminal", "sql", "cpp", "qml", "extreme"}
 ACTIONS = {"shift", "caps", "erase", "repeat", "layout", "hintOn", "hintOff", "outside", "tab"}
 REASONS = {"обычная", "выбор", "повтор", "замена", "ошибки", "задержка", "вручную", "проверка", "зеркало", "охват", "контекст"}
+LAYERS = {"shared", "stage", "live", "manual", "coverage"}
 
 
 def title(config):
@@ -125,6 +126,7 @@ def validate(row, number, count):
                     or not 1 <= len(g["text"]) <= 2048 or set(g["text"]) - CHARS
                     or not isinstance(g["focus"], str) or len(g["focus"]) > 5
                     or g["focus"] not in " " + g["text"] + " " or g["why"] not in REASONS
+                    or "layer" in g and (not g["focus"] or not isinstance(g["layer"], str) or g["layer"] not in LAYERS)
                     or group and pos < group["pos"] + len(group["text"])):
                 raise ValueError("Неверная группа")
             group = g
@@ -213,6 +215,14 @@ def summary(row, quantile, detail=False, include_mirrors=True):
     actions = Counter(a["kind"] for a in x["actions"])
     out = dict(version=1, actions=dict(actions), released=sum(e["up"] is not None for e in ordered),
                startedGroups=len(x["groups"]), pauses=len(x["pauses"]))
+    assigned = {g["pos"]: g["layer"] for g in x["groups"] if g.get("layer")}
+    layers = Counter(assigned.values())
+    if layers:
+        out["memoryLayers"] = dict(layers)
+    basis = x.get("basis")
+    if isinstance(basis, dict) and "sharedSessions" in basis:
+        out["memoryAtStart"] = {k: basis[k] for k in ("sessions", "days", "sharedSessions", "sharedDays",
+                                "checkSessions", "layoutSessions") if type(basis.get(k)) is int and basis[k] >= 0}
     free = row["config"]["style"] == "free"
     cond = [{"n": 0, "bad": 0}, {"n": 0, "bad": 0}]
     misses, fixes = [], []
@@ -232,6 +242,8 @@ def summary(row, quantile, detail=False, include_mirrors=True):
                                target=e["want"], actual=[a["key"] for a in ordered[i:i + p["errors"]]],
                                intervalMs=e["dt"], fixedMs=p["fix"], corrected=p["last"]["key"] == e["want"],
                                focus=p["focus"]))
+            if group := assigned.get(p["group"]):
+                misses[-1]["memoryLayer"] = group
         if detail:
             for size in range(2, min(5, j + 1) + 1):
                 span = rows[j - size + 1:j + 1]
