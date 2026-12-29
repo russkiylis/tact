@@ -39,7 +39,7 @@ const Sampling=((T,B)=>{
     }
     return s;
   }
-  function planner(c,rows,rand,{seeded=true,globalCounts=null,shared=null}={}){
+  function planner(c,rows,rand,{seeded=true,globalCounts=null,shared=null,utility=null}={}){
     const pool=labels(c),keys=[...pool.keys()],letters=T.chars(c.lang,c.subset);
     const lexical=c.style==='words'||T.course.material(c.subset);
     const mix=c.style==='mix'&&!lexical&&c.subset!=='switch'&&B.dictionary(c).size>=4;
@@ -67,7 +67,7 @@ const Sampling=((T,B)=>{
       // Из уже редких в этом упражнении раньше показываем те, которых
       // ещё не хватает даже с учётом всех остальных режимов этой раскладки.
       const bonus=globalCounts&&!review&&globalN(p)+(pending.get(p)||0)<T.MIN_N?T.MIN_N:0;
-      return bonus+(round%3===0?left:T.MIN_N+1-left);
+      return bonus+(round%3===0?left:T.MIN_N+1-left)+(utility?.(p)??.5)*.7;
     };
     const pick=list=>list[Math.floor(rand()*list.length)];
     function reserve(text,amount){

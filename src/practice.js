@@ -1,8 +1,10 @@
-const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'new'};
+const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'new',goal:'auto',mixWeights:Purpose.defaults.slice(),experiments:true};
 function checkedPrefs(source){
   const p={...defaults};
   if(!source||typeof source!=='object')return p;
   for(const k of Object.keys(p))if(typeof source[k]===typeof p[k])p[k]=source[k];
+  p.goal=Purpose.cleanGoal(p.goal);
+  p.mixWeights=Purpose.valid(p.mixWeights)?p.mixWeights.slice():Purpose.defaults.slice();
   if(!['en','ru'].includes(p.lang)||!(Object.hasOwn(Takt.subsets,p.subset)||Course.deck(p.subset))||
     !Object.hasOwn(Takt.formats,p.style)||![0,30,60,180,300].includes(p.limit)||!Array.isArray(p.groups)||
     p.groups.some(g=>typeof g!=='string')||p.groups.join(' ')!==Takt.parseGroups(p.groups.join(' '),p.lang).join(' ')||
@@ -15,7 +17,7 @@ let screenName='practice',run,generate,queue=[],starts=[],cursor=0,failed=new Se
 let nodes=[],keyNodes=new Map(),statusText='',errorShown=false,waitDraft=0,intervalTimer=null;
 const downTimes=new Map(),shiftSides=new Set();
 let audioCtx=null;
-let focusedWord=false,profile=null,lastBurst=-1,recentMistakes=[];
+let focusedWord=false,profile=null,coach=null,monitor=null,lastBurst=-1,recentMistakes=[];
 const active=()=>run?.state==='running'||run?.state==='paused';
 const freeMode=()=>run?.data.config.style==='free';
 function savePrefs(){local.set('settings',prefs);if(localServer&&dbReady)writePrefs(prefs)}
@@ -56,7 +58,10 @@ function resetPractice(pin=''){
   const rows=allSessions(),seed=rows.find(r=>Recall.compatible(r,config,prefs.hints,prefs.limit,r.technique)&&Recall.dayNumber(r.startedAt)<=Recall.dayNumber(Date.now()));
   const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||run.data.technique;
   profile=getRecall(config,prefs.hints,prefs.limit,technique);
-  generate=Adapt.trainer(config,[],Math.random,pin,profile);
+  coach=Coach.make(config,profile,prefs,run.data,pin);
+  Protocol.study(run.data,prefs,coach);
+  monitor=run.data.trace?.study?Watch.stream(run.data):null;
+  generate=Adapt.trainer(config,[],Math.random,pin,profile,coach);
   generate.refresh(run.data.stats);
   if(run.data.trace)run.data.trace.basis=Adapt.activeIn(config)?Recall.basis(profile,generate.priorities()):
     {technique,sessions:0,days:0,mirrorPairs:[],mirrorKeys:[],priorities:[]};
@@ -229,12 +234,12 @@ function displayHUD(t=performance.now()){
 function tick(){
   const t=performance.now();
   if(run.expired(t))return finishSession('timer',t);
-  displayHUD(t);
+  monitor?.(run.elapsed(t));displayHUD(t);
 }
 function pauseSession(reason='Таймер и замеры остановлены'){
   if(run.state!=='running')return;
   const t=performance.now();if(run.expired(t))return finishSession('timer',t);
-  run.pause(t,reason);recentMistakes=[];$('pauseText').textContent=reason;
+  monitor?.(run.elapsed(t));run.pause(t,reason);recentMistakes=[];$('pauseText').textContent=reason;
   downTimes.clear();shiftSides.clear();keyNodes.forEach(el=>el.classList.remove('pressed','miss'));
   $('interval').textContent='—';displayHUD(t);updateState();writeDraft();
 }
@@ -255,6 +260,7 @@ function scheduleDraft(){
 }
 async function finishSession(stop='manual',t=performance.now()){
   if(!active())return;
+  monitor?.(run.elapsed(t));
   const data=run.finish(t,stop);
   clearTimeout(waitDraft);waitDraft=0;updateState();$('recovery').hidden=true;
   const saved=saveLocal(data);

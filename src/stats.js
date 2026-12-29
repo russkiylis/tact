@@ -360,7 +360,7 @@ const Statistics = (()=>{
     if(Insights.click(b,show))return true;
     const {stat:key,value}=b.dataset;
     if(!key)return false;
-    if(['summary','mistakes','mirrors','timeline','combos'].includes(key)){
+    if(['summary','mistakes','mirrors','timeline','combos','study','effect'].includes(key)){
       const r=archive.get(selectedId);
       if(r){days=0;prefer(r);if(key!=='summary')singleId=r.sessionId;Insights.open(key,r);navigate('stats')}
       return true;

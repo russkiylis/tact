@@ -261,7 +261,11 @@ const Recall=((T,A,H,M,X,B)=>{
     const transfers=inherit(local,shared,checks);
     const context=other.filter(r=>r.config.style==='mix'&&today-dayNumber(r.startedAt)<28);
     const sharedMaterial=c.style==='mix'&&B.eligible(c)?contexts(context):B.empty();
-    return {...local,today,technique,limit,globalCounts,globalSessions:unique.size,
+    // Даже короткий подход может содержать повторное целевое упражнение.
+    // Для проверки таких вмешательств оставляем ссылки на журнал отдельно
+    // от отобранных выше источников трудностей.
+    const archive=[...unique.values()].filter(r=>r.trace);
+    return {...local,today,technique,limit,globalCounts,globalSessions:unique.size,archive,
       shared,checks:fixed.length,transfers,sharedMaterial,
       stagePriorities:local.priorities,priorities:new Map([...transfers,...local.priorities])};
   }

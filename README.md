@@ -6,6 +6,10 @@
 
 ## What you can do
 
+- **[See where a movement holds up](docs/study.ru.md).** Pick a key or a sequence of up to five characters. Compare earlier and later days, familiar words and new ones, or the same movement on different rows. A finger path follows the standard keyboard map. The browser cannot see your actual fingers.
+- **Understand a hesitation.** Separate the hold on Space from the gap before H. Check whether a wrong key also matched the following letter, compare typing speed *before* a miss, and see which steps took the most extra time. Burst forecasts are evaluated in the background without changing practice.
+- **Check the benefit of extra practice.** When the history supports it, Tact randomly assigns one of two similar movements to extra practice. It compares both in ordinary material later, the next day and a week later. Repeated evidence can gently adjust future exercise selection. You can switch these checks off.
+- **Choose a goal.** Use English, Russian, terminal commands, SQL, C++ or Qt/QML, or set a custom blend. Priorities come from bundled examples. Your source files stay private.
 - **Keep what you learned when changing rows.** Tact combines three sources of evidence. Past exercises suggest what to try, comparable sessions on this stage set priorities, and your current typing updates them. When you add R and U, an old S → K difficulty can return in `dusk`. Only your own results on the new stage count toward its progress.
 - **Practice a weak transition in context.** If you hesitate between S and K, Tact can bring back the movement in words such as `ask` and `flask`. At most one group in four is deliberately selected. The other groups let you check how the movement holds up in ordinary typing.
 - **Fill gaps in the map.** Infrequent transitions share the same practice budget as difficult ones. Compare the same pair in a word and in a letter group. The trainer can bring it back in the harder setting.
@@ -40,6 +44,10 @@ Choose **Практика → Домашний ряд → Микс → Дзен*
 
 **«Такт» — автономный тренажёр слепой печати с долговременной памятью.** Он замечает, на каких клавишах ты замедляешься и что нажимаешь вместо нужного знака. Английская раскладка — US QWERTY, русская — ЙЦУКЕН.
 
+- **[Карта навыка](docs/study.ru.md).** Выбери клавишу или сочетание до пяти знаков. Сравни типичное время, точность и разброс в разные дни. Проверь, сохраняется ли движение в незнакомых словах, после перерыва и на других этапах.
+- **Откуда взялась задержка.** Раздели удержание пробела и зазор перед H. Проверь, совпадает ли замена с соседней клавишей или следующей буквой. Посмотри темп до промаха, путь пальца по схеме и время на исправление. Прогноз серий ошибок работает только в режиме наблюдения.
+- **[Проверка пользы подстройки](docs/study.ru.md#как-проверяется-эффект).** Одно из двух похожих движений случайно получает дополнительные показы. В обычном наборе сравниваются оба, включая следующий день и проверку через неделю. Веса меняются только по накопленным результатам. Проверку можно выключить.
+- **Цель тренировки.** Выбери английский, русский, терминал, SQL, C++, Qt/QML или свою смесь. Профиль использует встроенные примеры и сохраняет выбранный набор клавиш.
 - **[Три уровня памяти](docs/guide.ru.md#три-уровня-памяти).** Когда добавляешь R и U, знакомое движение S → K может вернуться в слове `dusk`. Прошлые упражнения подсказывают, что проверить. Результаты этапа и текущая печать уточняют приоритет. В **Практика → Память** видно, откуда взялся выбор.
 - **Подстройка в словах.** Если тормозит S → K, в потоке чаще встречаются `ask` и `flask`. Специально подбирается до одной группы из четырёх. Обычные группы помогают проверить, сохраняется ли навык в другом окружении.
 - **[Редкие переходы и контекст](docs/guide.ru.md#слова-и-группы).** «Такт» добирает пары с малым числом замеров в обычном потоке упражнений. Сравни один переход в слове и в группе букв, выбери одинаковую длину. Подстройка вернёт пару в более трудное окружение.
@@ -74,7 +82,7 @@ Choose **Практика → Домашний ряд → Микс → Дзен*
 
 ## Development / Разработка
 
-The checked-in `index.html` runs as-is. Edit `src/` and rebuild the page before committing. The launcher and analyzer use the Python standard library. The analyzer uses the IANA time zone `Europe/Moscow` to group practice days. Tests use Python and the built-in test runner in Node.js 20 or newer. No package install is needed on systems with those runtimes and a time zone database.
+The checked-in `index.html` runs as-is. Edit `src/` and rebuild the page before committing. The launcher and default analyzer use the Python standard library. The optional `--study` report runs the same analysis modules as the browser and requires Node.js 20 or newer. The analyzer uses the IANA time zone `Europe/Moscow` to group practice days. Tests use Python and the built-in test runner in Node.js 20 or newer. No package install is needed on systems with those runtimes and a time zone database.
 
 ```sh
 python3 -B build.py
@@ -87,6 +95,7 @@ python3 -B -m unittest discover -s tests
 ```sh
 python3 -B tools/takt.py
 python3 -B tools/takt.py --series --details
+python3 -B tools/takt.py --study --series --flow plain
 ```
 
 | Source | Role |
@@ -95,6 +104,9 @@ python3 -B tools/takt.py --series --details
 | `src/chronicle.js` | Event log, validation, correction episodes and sequence statistics |
 | `src/mirror.js`, `src/mirror-view.js`, `tools/takt_mirror.py` | Mirror comparisons, observations and adaptive signals |
 | `src/adaptive.js`, `src/memory.js` | Three levels of memory, live feedback and review intervals |
+| `src/kinetics.js`, `src/fluency.js`, `src/watch.js` | Timing, substitutions, finger paths, word history, retention and passive forecasts |
+| `src/coach.js`, `src/purpose.js`, `src/learning.js`, `src/protocol.js` | Contextual selection, goals, paired assignments, follow-up and validation |
+| `src/study.js`, `src/study-view.js`, `src/study.css`, `tools/study.cjs` | Shared reports, interactive views and optional command-line output |
 | `src/insights.js`, `src/stats.js`, `src/reports.js` | Replay, charts, comparisons and exports |
 | `launcher.py`, `src/store.js` | Local persistence, checkpoints and recovery |
 | `tools/`, `tests/` | Offline analysis and synthetic test cases |

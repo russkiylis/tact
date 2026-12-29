@@ -27,10 +27,11 @@ def font_css():
 
 
 def build():
-    css = "\n".join(read(n) for n in ("style.css", "panels.css", "responsive.css", "stats.css", "lab.css", "mirror.css", "evolution.css"))
+    css = "\n".join(read(n) for n in ("style.css", "panels.css", "responsive.css", "stats.css", "lab.css", "mirror.css", "evolution.css", "study.css"))
     js = "\n\n".join(read(n + ".js") for n in
-                     ("course", "engine", "chronicle", "material", "sampling", "mirror", "adaptive", "metrics", "evolution", "memory", "scene", "icons", "store",
-                      "practice", "reports", "atlas", "mirror-view", "insights", "stats", "route", "app"))
+                     ("course", "engine", "purpose", "protocol", "chronicle", "material", "sampling", "mirror", "adaptive", "metrics", "evolution", "memory", "kinetics", "watch", "fluency",
+                      "learning", "coach", "study", "scene", "icons", "store",
+                      "practice", "reports", "atlas", "mirror-view", "study-view", "insights", "stats", "route", "app"))
     js = "const TaktLexicon=" + read("lexicon.json").strip() + ";\n" + js
     assert "</script" not in js.lower() and "</style" not in css.lower()
     html = read("index.src.html").replace("/*FONT*/", font_css()).replace("/*STYLE*/", css).replace("/*SOURCE*/", js)

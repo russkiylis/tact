@@ -47,6 +47,24 @@ function recallReason(x){
   if(x.ratio!=null)return 'Дольше своего темпа на '+showPct((x.ratio-1)*100);
   return 'Медиана '+showMs(x.ms);
 }
+function coachNotes(){
+  if(!coach)return '';
+  const explanations=Protocol.features;
+  const notes=coach.checks().slice(0,3).map(x=>{
+    const reason=x.strategy==='entry'?showMs(x.gap)+' после отпускания пробела, у остальных '+showMs(x.base):
+      x.strategy==='transfer'?showMs(x.fresh)+' при первой встрече, в повторах '+showMs(x.base):
+      fmt(x.hits)+' из '+fmt(x.n)+(x.control?' · для сравнения '+fmt(x.other)+' из '+fmt(x.control):'');
+    return '<div class="recallItem">'+mono(pretty(x.label))+'<span class="recallReason">'+Protocol.strategies[x.strategy]+
+      (x.type?' · '+Kinetics.names[x.type]:'')+' · '+reason+'</span><span class="memorySource '+x.layer+'">'+Chronicle.layers[x.layer]+'</span></div>';
+  });
+  const flags=generate.priorities().filter(x=>x.features?.length).map(x=>mono(pretty(x.label))+' · '+x.features.map(k=>explanations[k]).join(', '));
+  return '<h3>Контекст и цель</h3><p>'+coach.purpose.title+' · '+(coach.purpose.domain==='flat'?'Равные веса для всех сочетаний.':
+    'Частые сочетания во встроенных примерах получают небольшой приоритет.')+'</p>'+
+    notes.join('')+(flags.length?'<p>Дополнительно учтены '+flags.join(' · ')+'</p>':'')+
+    (coach.trial||coach.held?'<p>'+(coach.trial?'В этом подходе запланировано парное сравнение.':'Идёт повторная проверка в обычном потоке.')+
+      (coach.weekly||coach.trial?.protectDays===7?' Два сочетания оставляем в обычном потоке для проверки через неделю.':'')+
+      ' Подробности появятся после завершения в разделе «Эффект».</p>':'');
+}
 function recallDialog(){
   const p=profile;
   if(!p)return;
@@ -74,7 +92,7 @@ function recallDialog(){
   showModal('Память подстройки','<p>'+configTitle(config)+' · '+config.lang.toUpperCase()+' · Постановка · '+topics[p.technique]+'</p>'+
     levels+'<h3>В ближайших строках</h3>'+(body||'<p>'+status+'</p>')+
     (Adapt.activeIn(config)?'<p>'+note+'В фокусе до четырёх движений. Когда на этом этапе хватает своих замеров, они определяют выбор.</p>':'')+
-    progress+'<details class="memoryNotes"><summary>Что учитывается</summary><p>На общей карте подходов · '+fmt(p.globalSessions)+
+    coachNotes()+progress+'<details class="memoryNotes"><summary>Что учитывается</summary><p>На общей карте подходов · '+fmt(p.globalSessions)+
     '. Для трудностей берём только ту же раскладку и постановку. Срезы и заданные повторы могут предложить разовую проверку. Сходные подходы совпадают по этапу, формату, таймеру и подсказкам.</p>'+
     '<p>Для проверки используем не более одной группы из четырёх. Уже показанный текст не меняется. Возвращаемся к трудным движениям через 1, 3, 7, 14 и 30 дней.</p></details>'+
     '<div class="actions">'+action('settings','Настроить','settings')+action('close','Готово','check','primary')+'</div>');

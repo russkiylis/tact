@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from statistics import median
 import string
+from math import ceil
 
 import takt_mirror
 
@@ -45,6 +46,91 @@ def alphabet(c):
         return "".join(k for k in CHARS if (k.isascii() or lang == "ru") and
                        (lang != "ru" or k not in string.ascii_letters))
     return base
+
+
+STRATEGIES = {"ahead", "contrast", "echo", "entry", "reach", "transfer", "trial", "familiar", "varied"}
+FEATURES = {"cost", "hold", "overlap", "spread", "repair", "neighbor", "row", "order", "back"}
+GOALS = {"auto", "flat", "en", "ru", "terminal", "sql", "cpp", "qml", "work", "custom"}
+
+
+def validate_study(row, number, count):
+    """В старой записи проверки нет. В новой сверяем план с начатыми группами."""
+    x = row["trace"]
+    assigned = []
+    for g in x["groups"]:
+        if "decision" in g:
+            d = g["decision"]
+            if (not g["focus"] or not g.get("layer") or not isinstance(d, dict)
+                    or set(d) != {"profile", "state", "features", "method", "weight", "timing"}
+                    or not 86 <= count(d["profile"]) <= 114 or count(d["state"]) > 5
+                    or not isinstance(d["features"], list) or set(d["features"]) - FEATURES
+                    or len(set(d["features"])) != len(d["features"])
+                    or d["method"] not in (None, "familiar", "varied")
+                    or number(d["weight"]) not in (.88, 1, 1.12) or not 100 <= count(d["timing"]) <= 120):
+                raise ValueError("Некорректные коэффициенты выбора")
+        if "strategy" not in g:
+            continue
+        if not g.get("focus") or not g.get("layer") or g["strategy"] not in STRATEGIES:
+            raise ValueError("Некорректный способ подбора")
+        if g["strategy"] == "trial":
+            assigned.append(g)
+    if "study" not in x:
+        if assigned:
+            raise ValueError("Нет плана сравнения")
+        return
+    s = x["study"]
+    required = {"version", "goal", "mix", "experiments", "hints", "technique", "forecasts"}
+    if (not isinstance(s, dict) or not required.issubset(s) or set(s) - required - {"weights", "trial"}
+            or count(s["version"]) != 1 or s["goal"] not in GOALS or row["config"]["style"] == "free"
+            or not isinstance(s["mix"], list) or len(s["mix"]) != 6 or not any(s["mix"])
+            or any(count(n) > 10 for n in s["mix"]) or type(s["experiments"]) is not bool
+            or type(s["hints"]) is not bool or s["technique"] not in ("new", "habit", "mixed", "unknown")
+            or not isinstance(s["forecasts"], list) or len(s["forecasts"]) > ceil(row["activeMs"] / 5000)):
+        raise ValueError("Некорректное расширение измерений")
+    if "weights" in s and (not isinstance(s["weights"], list) or len(s["weights"]) != 2
+                           or any(number(n) not in (.88, 1, 1.12) for n in s["weights"])):
+        raise ValueError("Неизвестный вес")
+    prev = -1
+    pauses = x["pauses"]
+    for cut in s["forecasts"]:
+        if not isinstance(cut, list) or len(cut) != 6:
+            raise ValueError("Некорректная проверка")
+        seg, t = count(cut[0]), number(cut[1])
+        if (seg > len(pauses) or t <= prev or t > (pauses[seg]["t"] if seg < len(pauses) else row["activeMs"]) + .21
+                or t < (pauses[seg - 1]["t"] if seg else 0) + 69999.79
+                or any(type(m) is not int or not -1 <= m <= 127 for m in cut[2:])):
+            raise ValueError("Проверка вне диапазона")
+        elapsed = t - (pauses[seg - 1]["t"] if seg else 0)
+        if (abs(elapsed - 5000 * round(elapsed / 5000)) > .21 or max(cut[2:]) < 0
+                or any(m >= 0 and elapsed < win - .21 for m, win in zip(cut[2:], (70000, 80000, 90000, 120000)))):
+            raise ValueError("Некорректная сетка проверок")
+        prev = t
+    if "trial" not in s:
+        if assigned:
+            raise ValueError("Показ без назначения")
+        return
+    p = s["trial"]
+    if (not s["experiments"] or not row["config"].get("adapt") or row["config"]["style"] not in ("mix", "words")
+            or not isinstance(p, dict) or set(p) - {"background", "protectDays"} != {"train", "control", "dose", "method", "words", "before", "seen"}
+            or count(p["dose"]) not in (1, 2) or p["method"] not in ("familiar", "varied")
+            or any(not isinstance(k, str) or not 1 <= len(k) <= 2 or set(k) - CHARS or any(ch.isspace() for ch in k)
+                   for k in (p["train"], p["control"])) or len(p["train"]) != len(p["control"])
+            or ("protectDays" in p and (count(p["protectDays"]) != 7 or len(p["train"]) != 2))
+            or set(p["train"]).intersection(p["control"])
+            or not isinstance(p["words"], list) or len(p["words"]) != p["dose"]
+            or any(not isinstance(w, str) or len(w) > 2048 or set(w) - CHARS or p["train"] not in w
+                   or p["control"] in w for w in p["words"])
+            or len(set(p["words"])) != p["dose"] or not isinstance(p["seen"], list) or len(p["seen"]) != p["dose"]
+            or not isinstance(p["before"], list) or len(p["before"]) != 2
+            or len(assigned) > p["dose"] or any(g["focus"] != p["train"] or g["text"] != p["words"][i]
+                   or g["layer"] != "stage" or g["why"] != "проверка" for i, g in enumerate(assigned))):
+        raise ValueError("Неверная пара или доза")
+    for n in p["seen"]:
+        count(n)
+    for b in p["before"] + ([p["background"]] if "background" in p else []):
+        if (not isinstance(b, dict) or set(b) != {"n", "bad", "timed", "ms"} or count(b["timed"]) < 5
+                or b["timed"] + count(b["bad"]) > count(b["n"]) or not number(b["ms"]) > 0):
+            raise ValueError("Нет исходных замеров для сравнения")
 
 
 def validate(row, number, count):
@@ -160,6 +246,7 @@ def validate(row, number, count):
         if (any(counts[key][f] != v[f] for f in ("first", "bad", "presses", "correct"))
                 or mistakes[key] != v["wrong"]):
             raise ValueError("Не сошлись замены")
+    validate_study(row, number, count)
     if "mirrorNotes" in row:
         takt_mirror.validate_notes(row, positions(x))
 
@@ -219,6 +306,17 @@ def summary(row, quantile, detail=False, include_mirrors=True):
     layers = Counter(assigned.values())
     if layers:
         out["memoryLayers"] = dict(layers)
+    strategies = {g["pos"]: g["strategy"] for g in x["groups"] if g.get("strategy")}
+    if strategies:
+        out["strategies"] = dict(Counter(strategies.values()))
+    decisions = {g["pos"]: g["decision"] for g in x["groups"] if "decision" in g}
+    if decisions:
+        out["drivers"] = dict(Counter(k for d in decisions.values() for k in d["features"]))
+    if "study" in x:
+        info = x["study"]
+        out["study"] = dict(goal=info["goal"], mix=info["mix"], experiments=info["experiments"],
+                            predictions=len(info["forecasts"]), weights=info.get("weights"),
+                            planned=info.get("trial") if detail else "trial" in info)
     basis = x.get("basis")
     if isinstance(basis, dict) and "sharedSessions" in basis:
         out["memoryAtStart"] = {k: basis[k] for k in ("sessions", "days", "sharedSessions", "sharedDays",
@@ -244,6 +342,10 @@ def summary(row, quantile, detail=False, include_mirrors=True):
                                focus=p["focus"]))
             if group := assigned.get(p["group"]):
                 misses[-1]["memoryLayer"] = group
+            if strategy := strategies.get(p["group"]):
+                misses[-1]["strategy"] = strategy
+            if choice := decisions.get(p["group"]):
+                misses[-1]["selection"] = choice
         if detail:
             for size in range(2, min(5, j + 1) + 1):
                 span = rows[j - size + 1:j + 1]

@@ -222,11 +222,12 @@ const Adapt = ((T,X,S)=>{
     }
     return text;
   }
-  function trainer(config,rows,rand=Math.random,pin='',profile=null){
+  function trainer(config,rows,rand=Math.random,pin='',profile=null,coach=null){
+    if(!activeIn(config))coach=null;
     const basic=T.generator(config,rand);
     if(pin&&!feasible(config,pin))pin='';
     const sampler=activeIn(config)&&eligible(config)?S.planner(config,profile?.rows||rows.slice().reverse(),rand,
-      {seeded:!!profile,globalCounts:profile?.globalCounts,shared:profile?.sharedMaterial}):null;
+      {seeded:!!profile,globalCounts:profile?.globalCounts,shared:profile?.sharedMaterial,utility:coach?.purpose.score}):null;
     const memory=activeIn(config)?(profile?new Map(profile.basePriorities||profile.priorities):mostRecent(rows)):new Map();
     const borrowed=new Map(profile?.transfers),released=new Set();
     let priorities=[],count=0,due=4,last='',lastUpdate=-1,rotation=0;
@@ -293,7 +294,8 @@ const Adapt = ((T,X,S)=>{
         // Чередуем проверки. Число показов не изменяет замеры и архив.
         ranked.set(label,{...v,score:v.score/(1+(used.get(label)||0))});
       }
-      const sorted=sortCandidates(ranked.values()).filter(x=>feasible(config,x.label)&&
+      coach?.update();
+      const sorted=sortCandidates((coach?coach.rank(ranked):ranked).values()).filter(x=>feasible(config,x.label)&&
         (config.style!=='words'||possibleWords(config,x.label).length));
       if(pin&&feasible(config,pin)&&rotation<6){
         sorted.unshift({label:pin,manual:true,layer:'manual',score:Math.max(1,sorted[0]?.score||0)*1.4});
@@ -301,11 +303,12 @@ const Adapt = ((T,X,S)=>{
       priorities=prioritized(sorted);
     }
     function next(){
-      let focus='',word='',why='',layer='';
+      let focus='',word='',why='',layer='',strategy='',decision=null;
       count++;
-      const offer=count>=due&&(!pin||rotation>=6||!priorities.some(p=>p.manual))?sampler?.offer(recent,last,priorities.length>0):null;
-      if(offer){
-        ({word,focus,why,layer}=offer);last=focus;
+      const open=count>=due&&!rest&&(!pin||rotation>=6||!priorities.some(p=>p.manual));
+      const offer=open?(coach?.offer(count,recent)||sampler?.offer(recent,last,priorities.length>0)):null;
+      if(offer&&(!coach||offer.strategy==='trial'||coach.allow(offer.word))){
+        ({word,focus,why,layer,strategy=''}=offer);last=focus;
         due=count+4;
       }else if(priorities.length&&count>=due){
         // Сильные сигналы встречаются чаще, но одна и та же связка не идёт подряд.
@@ -313,12 +316,16 @@ const Adapt = ((T,X,S)=>{
         const options=willing.filter(r=>willing.length<2||r.label!==last);
         const ordered=options.sort((a,b)=>b.score/(1+(used.get(b.label)||0))-a.score/(1+(used.get(a.label)||0)));
         for(const choice of ordered){
-          word=context(config,choice.label,recent,rand,choice.confusedWith,choice.layer==='shared');
+          if(coach&&!choice.manual){
+            const chosen=coach.context(choice,recent);
+            word=chosen?.word;strategy=chosen?.strategy||'';
+          }else word=context(config,choice.label,recent,rand,choice.confusedWith,choice.layer==='shared');
           if(word){
-            layer=choice.layer||'stage';
+            layer=choice.layer||'stage';decision=choice.decision||null;
             focus=last=choice.label;used.set(focus,(used.get(focus)||0)+1);
             why=choice.manual?'вручную':choice.mirror?'зеркало':choice.review?'проверка':choice.wrong?(choice.confusedWith?'замена':'ошибки'):choice.slow?'задержка':'повтор';
-            due=count+4+Math.floor(rand()*(sampler&&config.style==='mix'?2:3));if(choice.manual)rotation++;break;
+            due=count+4+Math.max(0,Math.floor(rand()*(sampler&&config.style==='mix'?2:3))+(coach?.frequency(choice)||0));
+            if(choice.manual)rotation++;break;
           }
         }
       }
@@ -326,10 +333,10 @@ const Adapt = ((T,X,S)=>{
         word=deferred||basic();deferred='';
         if(lastPicked&&word===recent.at(-1)){deferred=word;word=basic()}
       }
-      sampler?.queued(word);
+      sampler?.queued(word);coach?.note(word,focus,strategy);
       lastPicked=Boolean(focus);
       recent.push(word);if(recent.length>9)recent.shift();
-      return focus?{word,focus,why,layer}:{word,focus};
+      return focus?{word,focus,why,layer,...(strategy?{strategy}:{}),...(decision?{decision}:{})}:{word,focus};
     }
     return {next,refresh,priorities:()=>priorities.slice(),coverage:()=>sampler?.state(),
       feedback:()=>({rest,reason:rest?reason:'',trend})};

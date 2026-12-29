@@ -1,6 +1,6 @@
 /* История только внутри упражнения. Все времена в мс относительно первой попытки.
    Исходная статистика v1 остаётся читаемой без расширения trace. */
-const Chronicle=((T)=>{
+const Chronicle=((T,Protocol)=>{
   const printable=k=>typeof k==='string'&&/^[\x20-\x7eА-Яа-яЁё№\n]$/u.test(k);
   const tag=k=>typeof k==='string'&&k.length>0&&k.length<=40;
   const actionKinds=['shift','caps','erase','repeat','layout','hintOn','hintOff','outside','tab'];
@@ -34,6 +34,8 @@ const Chronicle=((T)=>{
         const g=opt.group;
         const group={pos,text:g.word,focus:g.focus||'',why:g.why||(g.focus?'выбор':'обычная')};
         if(g.focus&&Object.hasOwn(layers,g.layer))group.layer=g.layer;
+        if(group.layer&&Object.hasOwn(Protocol.strategies,g.strategy))group.strategy=g.strategy;
+        if(group.layer&&g.decision)group.decision=g.decision;
         tr.groups.push(group);
       }
       const hit={pos,...this.stamp(at),want:expected,key,code,dt:answer.dt,up:null,
@@ -147,7 +149,7 @@ const Chronicle=((T)=>{
       if(!counts[k]||Object.keys(counts[k]).some(f=>counts[k][f]!==record[f])||
         Object.keys(record.wrong).some(a=>subs[k]?.[a]!==record.wrong[a]))return false;
     }
-    return x.actions.every(e=>actionKinds.includes(e.kind)&&tag(e.code)&&timing(e)&&
+    return Protocol.valid(r,printable)&&x.actions.every(e=>actionKinds.includes(e.kind)&&tag(e.code)&&timing(e)&&
       (e.preMs===undefined||e.kind==='shift'&&e.seg===0&&e.t===0&&e.pos===0&&e.wall===0&&Number.isFinite(e.preMs)&&e.preMs>=0)&&
       (e.key===undefined||printable(e.key))&&(e.want===undefined||printable(e.want)));
   }
@@ -308,5 +310,6 @@ const Chronicle=((T)=>{
     return {bins,covered,partial};
   }
   return {Session,printable,valid,diff,distribution,positions,bursts,details,collect,combine,freshBin,layers};
-})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt);
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./protocol.js'):Protocol);
 if(typeof module!=='undefined'&&module.exports)module.exports=Chronicle;

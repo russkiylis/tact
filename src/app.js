@@ -76,6 +76,16 @@ function blendIntoMix(ref,target=''){
   newSet(next,ref.limitSec,Adapt.feasible(next,target)?target:'');
   if(target)toast(Adapt.feasible(next,target)?[...target].map(viewKey).join(' → ')+' появится внутри обычного набора':'Для этой связки нет подходящего фрагмента. Открыт обычный микс.');
 }
+function goalsDialog(){
+  const comment=active()?' Изменения со следующего подхода.':'';
+  const sliders=Purpose.domains.map((name,i)=>'<label><span>'+Purpose.names[name]+'</span>'+
+    '<input type="range" aria-label="'+Purpose.names[name]+'" data-mix="'+i+'" min="0" max="10" step="1" value="'+prefs.mixWeights[i]+'">'+
+    '<output>'+prefs.mixWeights[i]+'</output></label>').join('');
+  return '<div class="pref"><span><b>Для чего тренируемся</b><small>Учитывать частоту сочетаний во встроенных примерах. На этапе доступны те же клавиши.'+comment+'</small></span>'+
+    selectMenu('goal',Purpose.names,prefs.goal,'Для чего тренируемся')+'</div>'+
+    '<div id="goalTuning"'+(prefs.goal==='custom'?'':' hidden')+'>'+sliders+
+    '<small id="goalHint" aria-live="polite">От 0 до 10. Чем больше число, тем важнее направление. Нужен хотя бы один ненулевой вес.</small></div>';
+}
 function settings(){
   const row=(key,title,tip)=>'<label class="pref"><span><b>'+title+'</b><small>'+tip+'</small></span><input type="checkbox" data-setting="'+key+'"'+(prefs[key]?' checked':'')+'></label>';
   showModal('Настройки',row('hints','Подсказки','Показывать клавиши и нужный палец')+
@@ -84,6 +94,7 @@ function settings(){
     row('trace','Хронология нажатий','Только в упражнении. В JSON можно восстановить набранный текст, включая ошибки и свободный набор.'+(active()?' Изменится со следующего подхода.':''))+
     '<div class="pref"><span><b>Память для подстройки</b><small>Выбирает историю для подбора упражнений. Новый подход всегда начинается с отметки «Новая».</small></span>'+
     selectMenu('memoryFor',{latest:'Последняя серия',...topics},prefs.memoryFor,'Память по постановке')+'</div>'+
+    goalsDialog()+row('experiments','Проверять пользу подстройки','В миксе и словах со включённой хронологией сравнивать два похожих движения. Учитывать результаты в будущих занятиях. Всё хранится в твоих подходах.'+(active()?' Со следующего подхода.':''))+
     '<div class="pref"><b>Размер текста</b><select id="zoom" aria-label="Размер текста">'+[['small','Меньше'],['regular','Обычный'],['large','Крупнее']].map(([k,v])=>'<option value="'+k+'"'+(prefs.size===k?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'+
     '<div class="actions"><button class="btn ghost" data-act="storage">'+icon('folder')+'Сохранение данных</button><button class="btn primary" data-act="close">Готово</button></div>');
 }
@@ -108,6 +119,7 @@ function help(){
     '<p>После промаха просто нажми нужную клавишу. Исправленные символы отмечены янтарным. Удержание клавиши не создаёт повторных попыток.</p>'+
     '<p><b>Дзен</b> продолжается, пока ты сам не закончишь. В остальных режимах тоже можно остановиться раньше. <kbd>Esc</kbd> ставит тренировку на паузу и возвращает к набору. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> завершает её.</p>'+
     '<p><b>Карта → За всё время</b> покажет накопление по дням и подходам. «Повторы» подсветят, где не хватает замеров. В «Статистике» сравни дни и одинаковые переходы в словах и группах.</p>'+
+    '<p><b>Статистика → Навык</b> показывает, где меняется ритм, что происходит до промаха и как движение получается в новых словах. В «Эффекте» можно проверить результат парного сравнения. Выбрать профиль текстов и отключить такие сравнения можно в настройках.</p>'+
     '<p><b>Статистика → Зеркала</b> сравнивает замены после разных клавиш. Например, после S нужна K, но нажалась L. Если помнишь, что произошло, выбери отметку рядом со временем промаха. Это можно сделать после завершения.</p>'+
     '<p>Если сменишь вкладку, включится пауза. Для проверки без подсказок скрой клавиши до первого нажатия. Новые подходы сразу сохраняются с новой постановкой, без подмен пальцев и взгляда вниз. Если что-то было иначе, поменяй только нужное поле. «Всё верно» подтверждает отметки по желанию.</p>'+
     '<p>На кнопке «Маршрут» можно перейти к любому этапу или повторить одинаковый срез без подстройки. ↵ означает Enter. Для отступов используй пробел.</p><p><b>Подстройка</b> использует повторяющиеся промахи и задержки из истории и текущего подхода. До одной группы из четырёх подбирается специально. В этот лимит входят трудные места, редкие переходы и проверка одной пары в другом окружении. Остальные идут обычным порядком. В срезах, парах, своих сериях и свободном наборе подстройка отключена.</p>'+
@@ -115,7 +127,7 @@ function help(){
 }
 function flagPref(key,value){
   prefs[key]=value;savePrefs();appearance();
-  if((key==='trace'||key==='memoryFor')&&screenName==='practice'&&run?.state==='ready')resetPractice();
+  if(['trace','memoryFor','goal','mixWeights','experiments'].includes(key)&&screenName==='practice'&&run?.state==='ready')resetPractice();
   if(key==='hints'&&run&&run.state!=='finished'){
     if(active())run.action(value?'hintOn':'hintOff','ui',performance.now());
     if(!active()&&screenName==='practice')resetPractice();else if(value)run.data.hintsUsed=true;
@@ -187,10 +199,28 @@ document.addEventListener('click',async e=>{
     default:if(!statisticsAction(b))reportAction(b);
   }
 });
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset?.mix!=null)el.nextElementSibling.textContent=el.value;
+});
 document.addEventListener('change',async e=>{
   const el=e.target;
   if(el.dataset.setting)flagPref(el.dataset.setting,el.checked);
   if(el.id==='memoryFor')flagPref('memoryFor',el.value);
+  if(el.id==='goal'){
+    flagPref('goal',el.value);$('goalTuning').hidden=prefs.goal!=='custom';
+  }
+  if(el.dataset.mix!=null){
+    const i=Number(el.dataset.mix),weights=prefs.mixWeights.slice();
+    weights[i]=Number(el.value);
+    if(Purpose.valid(weights)){
+      flagPref('mixWeights',weights);
+      $('goalHint').textContent='От 0 до 10. Чем больше число, тем важнее направление.';
+    }else{
+      el.value=prefs.mixWeights[i];$('goalHint').textContent='Оставь хотя бы одно направление с весом больше нуля.';
+    }
+    el.nextElementSibling.textContent=el.value;
+  }
   if(el.id==='zoom')flagPref('size',el.value);
   if(el.id==='files'&&el.files?.length){
     await importData(el.files);el.value='';hideModal();navigate('history');return;

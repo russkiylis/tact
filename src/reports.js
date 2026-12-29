@@ -151,6 +151,7 @@ function renderReport(fresh=false,retain=false){
     statTile('Медиана',fmt(a.p50),'мс','P90 · '+showMs(a.p90),'pulse')+
     statTile('Активное время',clocks(ms/1000),'','Паузы · '+clocks(pause/1000),'clock')+'</div>'+
     (single?techniquePanel(ref):'')+(single&&ref.trace?'<div class="quickTrace"><button class="link" data-stat="timeline">'+icon('pulse')+'Хронология · '+fmt(s.presses)+'</button>'+(unscored()?'':'<button class="link" data-stat="mistakes">'+icon('aim')+'Ошибки · '+fmt(s.presses-s.correct)+'</button>'+
+      '<button class="link" data-stat="study">Навык</button><button class="link" data-stat="effect">Эффект</button>'+
       '<button class="link" data-stat="mirrors">Зеркала · '+fmt(MirrorView.totals([ref]).allHits)+'</button>')+'<button class="link" data-stat="combos">'+icon('trend')+'Сочетания</button></div>':'')+insight()+
     '<div class="paper statSection"><div class="sectionHead"><div><h2>Клавиши</h2><p>Выбери клавишу для деталей</p></div>'+
     '<div id="metrics" class="segments"></div></div><div id="heatKeys"></div><div id="keyDetail"></div></div>'+

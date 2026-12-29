@@ -1,7 +1,7 @@
 /* Исследование серии. Временная шкала всегда принадлежит одному подходу. */
 const Insights=(()=>{
   const H=Chronicle;
-  const titles={summary:'Обзор',mistakes:'Ошибки',mirrors:'Зеркала',combos:'Сочетания',timeline:'Хронология',rhythm:'Движения',memory:'Память'};
+  const titles={summary:'Обзор',study:'Навык',effect:'Эффект',mistakes:'Ошибки',mirrors:'Зеркала',combos:'Сочетания',timeline:'Хронология',rhythm:'Движения',memory:'Память'};
   const actionNames={shift:'Shift',caps:'Caps Lock',erase:'Backspace',repeat:'Автоповтор',layout:'Чужая раскладка',hintOn:'Показ клавиш',hintOff:'Скрытие клавиш',outside:'Вне ряда',tab:'Tab'};
   let page='summary',series,values,rows=[],current=null,pos=0,sessionId='',detail=null,playback=0,speed=1,playing=false;
   let comboSize=2,word='',filter='',kind='all',sort='priority',offset=0,comboCache=null,cycle=0;
@@ -24,9 +24,9 @@ const Insights=(()=>{
   const goEvent=(r,i,label)=>btn('jump',label,r.sessionId+':'+i);
   function tabs(ref){
     stop();
-    if(['mistakes','mirrors'].includes(page)&&ref.ref.config.style==='free')page='summary';
+    if(['mistakes','mirrors','study','effect'].includes(page)&&ref.ref.config.style==='free')page='summary';
     return '<div class="labTabs" role="group" aria-label="Разделы статистики">'+Object.entries(titles)
-      .filter(([k])=>!['mistakes','mirrors'].includes(k)||ref.ref.config.style!=='free').map(([k,v])=>btn('page',v,k,'aria-pressed="'+(page===k)+'"')).join('')+'</div>';
+      .filter(([k])=>!['mistakes','mirrors','study','effect'].includes(k)||ref.ref.config.style!=='free').map(([k,v])=>btn('page',v,k,'aria-pressed="'+(page===k)+'"')).join('')+'</div>';
   }
   function open(key,r){
     stop();page=key;sessionId=r?.sessionId||'';pos=0;cycle=0;offset=0;word='';filter='';comboCache=null;
@@ -47,6 +47,7 @@ const Insights=(()=>{
     if(page==='combos')combinations();
     if(page==='memory')memoryPane();
     if(page==='rhythm')motions();
+    if(page==='study'||page==='effect')$('lab').innerHTML=StudyView.render(page,series,{head,card,units,table,times,time,goEvent,strip,btn,launch,fraction});
   }
   function stop(){
     clearTimeout(playback);playing=false;
@@ -55,6 +56,7 @@ const Insights=(()=>{
   function click(b,show){
     const key=b.dataset.lab,x=b.dataset.x;
     if(!key)return false;
+    if((page==='study'||page==='effect')&&StudyView.step(key,x))return true;
     if(page==='mirrors'&&MirrorView.step(key,x))return true;
     if(key==='page'){page=x;show();return true}
     if(key==='jump'){
@@ -94,6 +96,7 @@ const Insights=(()=>{
     return true;
   }
   function change(el){
+    if((page==='study'||page==='effect')&&StudyView.select(el))return true;
     if(page==='mirrors'&&MirrorView.select(el))return true;
     if(page==='timeline'&&el.id.startsWith('mirrorNote:')){stop();MirrorView.annotate(el);return true}
     if(el.id==='labSession'){sessionId=rows[+el.value].sessionId;pos=0;mount(series,values)}
@@ -129,6 +132,7 @@ const Insights=(()=>{
     if(!current){$('lab').innerHTML=noTrace();return}
     const tr=current.trace,keys=tr.keys;
     detail=H.details(current);
+    detail.kinetics=Kinetics.inspect(current,detail.list);
     const options=rows.map((r,i)=>dateText(r.startedAt)+' · '+fmt(r.stats.presses)+' наж. · №'+(i+1));
     const controls='<div class="labTools">'+(rows.length>1?selectMenu('labSession',options,String(rows.indexOf(current)),'Подход для просмотра'):'')+
       btn('csv','Выгрузить CSV '+icon('save'))+'<button class="link" data-save="'+current.sessionId+'">JSON '+icon('save')+'</button></div>';
@@ -205,7 +209,21 @@ const Insights=(()=>{
       (context?'<div class="eventText"><code>'+context+'</code><small>'+group+'</small></div>':'')+'</div>'+
       units([['Интервал',times(e.dt)],['Удержание',times(H.diff(e.up,e.t))],['Зазор',times(gap)],
         ['Отпускание',time(e.up)],['С паузами',time(e.wall)],...(p.bad?[['Исправление',times(p.fix)]]:[])])+
-      (values.free?'':MirrorView.timeline(current,detail.list,p,pos));
+      (values.free?'':eventContext(detail.kinetics[e.pos],pos-p.i)+MirrorView.timeline(current,detail.list,p,pos));
+  }
+  function eventContext(v,n){
+    if(!v)return '';
+    const f=Kinetics.fields(v,n),m=f.fingerMove,strategy=v.p.group?.strategy;
+    const labels=f.signs.map(k=>'<span>'+Kinetics.tags[k]+'</span>').join('');
+    const info=v.p.group?.decision;
+    const explanation=info?'<div>При выборе · профиль ×'+fmt(info.profile/100,2)+' · признаки ×'+fmt(info.timing/100,2)+
+      (info.features.length?' ('+info.features.map(k=>Protocol.features[k]).join(', ')+')':'')+
+      (info.method?' · '+Learning.methods[info.method].toLowerCase()+' ×'+fmt(info.weight,2):'')+
+      (info.state?' · '+Fluency.states[info.state][1]:'')+'</div>':'';
+    const pace=f.wpmBefore==null?'':' · '+fmt(f.wpmBefore,1)+' WPM до первой попытки';
+    const route=m?' · '+mono(pretty(m.from+m.to))+' за '+times(m.span)+' · клавиш между ними '+fmt(m.skip)+(m.back?' · возврат':''):'';
+    return '<div class="eventMechanics">'+(labels?'<div>'+labels+'</div>':'')+'По схеме · '+htmlText(v.place.finger||'без привязки')+route+pace+
+      (strategy?' · '+Protocol.strategies[strategy]:'')+explanation+'</div>';
   }
   function play(){
     if(!current)return;
@@ -221,16 +239,20 @@ const Insights=(()=>{
   function exportCSV(r){
     const enc=x=>{const s=String(x??'').replace(/\n/g,'↵');return '"'+(typeof x==='string'&&/^[=+\-@\t\r]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'};
     const lines=[['event','index','position','segment','active_ms','wall_ms','up_active_ms','interval_ms','hold_ms','gap_ms','want','actual','code','shift','caps_lock','attempt','ok','context','focus','reason','shift_side',
-      'mirror_opportunity','mirror_key','mirror_hit','target_mirror_key','target_mirror_hit','mirror_note','memory_layer']];
+      'mirror_opportunity','mirror_key','mirror_hit','target_mirror_key','target_mirror_hit','mirror_note','memory_layer','strategy','error_tags','wpm_before','prior_hold_ms','entry_gap_ms','overlap','previous_target',
+      'next_in_group','finger_id','finger_from','finger_elapsed_ms','other_keys','direction','return_home','selection_profile_pct','selection_features','selection_feature_pct','selection_state','selection_method','selection_weight']];
     const tr=r.trace;
     for(const [i,e] of tr.keys.entries()){
       const p=detail.list[e.pos],prev=tr.keys[i-1],g=p.group;
       const x=values.free||p.i!==i?null:Mirror.trial(detail.list[e.pos-1],p,r.config.lang);
       const own=values.free||p.i!==i?null:Mirror.direct(p,r.config.lang);
+      const v=detail.kinetics[e.pos],f=v?Kinetics.fields(v,i-p.i):null,m=p.i===i?f?.fingerMove:null;
       lines.push(['key',i+1,e.pos+1,e.seg+1,e.t,e.wall,e.up,e.dt,H.diff(e.up,e.t),prev?.seg===e.seg?H.diff(e.t,prev.up):null,
         values.free?null:e.want,e.key,e.code,+e.shift,+e.caps,i-p.i+1,values.free?null:+(e.want===e.key),g?.text,g?.focus,g?.why,e.shiftSide,
         x?+x.eligible:null,x?.eligible?x.mirror:null,x?.eligible?+x.hit:null,
-        own?.mirror,own?+own.hit:null,(x?.hit||own?.hit)?r.mirrorNotes?.[e.pos]:null,g?.layer]);
+        own?.mirror,own?+own.hit:null,(x?.hit||own?.hit)?r.mirrorNotes?.[e.pos]:null,g?.layer,g?.strategy,f?.signs.join('|'),p.i===i?f?.wpmBefore:null,
+        p.i===i?f?.previousHold:null,p.i===i?f?.gap:null,p.i===i?f?.overlap:null,f?.after,f?.next,f?.finger,m?.from,m?.span,m?.skip,m?.dir,m?.back,
+        g?.decision?.profile,g?.decision?.features.join('|'),g?.decision?.timing,g?.decision?.state,g?.decision?.method,g?.decision?.weight]);
     }
     for(const a of tr.actions)lines.push([a.kind,'',a.pos+1,a.seg+1,a.t-(a.preMs||0),a.wall-(a.preMs||0),a.up,null,H.diff(a.up,a.t-(a.preMs||0)),null,a.want,a.key,a.code]);
     for(const p of tr.pauses)lines.push(['pause','',p.pos+1,p.seg+1,p.t,p.wall,null,null,null,null,null,null,null,null,null,null,null,null,null,p.reason]);

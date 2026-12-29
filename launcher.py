@@ -127,7 +127,8 @@ def write_private(path, value):
 
 def settings(value):
     if (not isinstance(value, dict) or set(value) - {"lang", "subset", "style", "groups", "limit", "hints",
-                                                       "sound", "focus", "size", "adaptive", "trace", "memoryFor"}
+                                                       "sound", "focus", "size", "adaptive", "trace", "memoryFor",
+                                                       "goal", "mixWeights", "experiments"}
             or len(json.dumps(value, allow_nan=False)) > 8192):
         raise ValueError
     write_private(SETTINGS, value)

@@ -383,23 +383,51 @@ def series_summary(rows, detail=False):
         yield result
 
 
+def study_reports(records, included, args):
+    """Node нужен только по явному запросу детального движка из браузера."""
+    import subprocess
+    if not included:
+        return 0
+    payload = {"history": [r for r, _ in records if r.get("trace") and r["config"]["style"] != "free"
+                            and r["stop"] != "recovered"],
+               "ids": [r["sessionId"] for r in included], "series": args.series, "details": args.details,
+               "mode": args.flow}
+    try:
+        result = subprocess.run(["node", str(Path(__file__).resolve().with_name("study.cjs"))],
+                                input=json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf8"),
+                                check=False)
+    except FileNotFoundError:
+        print("Для --study нужен Node.js. Обычная сводка работает без него.", file=sys.stderr)
+        return 2
+    return result.returncode
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", nargs="?", type=Path, default=ROOT / "Такт", help="папка с измерениями")
     parser.add_argument("--details", action="store_true", help="пары, тройки, хронология ошибок, зеркальные замены и сочетания до пяти знаков")
     parser.add_argument("--series", action="store_true", help="сгруппировать измерения в сопоставимых условиях")
+    parser.add_argument("--study", action="store_true", help="навык и эффект для завершённых подходов с образцом и хронологией (Node.js)")
+    parser.add_argument("--flow", choices=("plain", "selected", "all"), default="plain",
+                        help="для --study использовать обычные, подобранные или все позиции")
     args = parser.parse_args()
+    if args.flow != "plain" and not args.study:
+        parser.error("--flow используется вместе с --study")
     root = args.folder
     if not root.is_dir():
         parser.error("Укажи папку с JSON или сохрани первый подход через launcher.py")
     records, issues = collect(root)
     included = []
     for r, path in records:
-        if args.series:
+        if args.series or args.study:
             included.append(r)
         else:
             print(json.dumps(dict(source=str(path.relative_to(root)), **analyze(r, args.details)),ensure_ascii=False))
-    if args.series:
+    if args.study:
+        code = study_reports(records, included, args)
+        if code:
+            return code
+    elif args.series:
         for group in series_summary(included, args.details):
             print(json.dumps(group, ensure_ascii=False))
     print(f"Такт · подходов {len(records)}, для сверки {len(issues)}.", file=sys.stderr)

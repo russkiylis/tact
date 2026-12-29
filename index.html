@@ -1257,6 +1257,145 @@ body[data-view=stats] #scene{opacity:.43}
 }
 @media(prefers-reduced-motion:reduce){#atlasCells .cell{transition:none}}
 
+/* Навык и эффект. Состояние и число измерений остаются видны без наведения. */
+#goalTuning{padding:16px;background:var(--soft);border-radius:12px;margin-top:12px}
+#goalTuning label{display:grid;grid-template-columns:minmax(85px,1fr) minmax(60px,1.2fr) 24px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+#goalTuning input{accent-color:var(--mint);width:100%;height:23px;cursor:pointer}
+#goalTuning output{font:600 14px var(--mono);color:var(--mint);text-align:right}
+#goalTuning small{display:block;margin-top:10px;color:var(--dim)}
+#lab .labLine>select,.stFilters select{max-width:100%;min-width:0}
+#lab .labLine+.labLine,.stFilters{margin-top:15px}
+#lab .labCard p{overflow-wrap:anywhere}
+#lab .labNumbers b{overflow-wrap:anywhere}
+#lab .labCard .scroller{overscroll-behavior-x:contain}
+#lab .labCard td .link[aria-pressed="true"]{box-shadow:0 2px var(--mint)}
+#lab .labCard .labLine>h2{min-width:0;overflow-wrap:anywhere}
+#lab .labNote{line-height:1.65;max-width:90ch}
+#lab .studyEmpty{padding:16px 18px;border-radius:10px;background:var(--soft);color:var(--dim);margin:16px 0 0;font-size:14px;line-height:1.65}
+#lab .studyGuide{margin:18px 0 12px;padding:15px 18px;background:#142e34;border-left:3px solid var(--mint);border-radius:2px 12px 12px 2px}
+#lab .studyGuide b{font-weight:650;font-size:16px}
+#lab .studyGuide p{color:#c5dada;margin:6px 0 0}
+#lab .studyMore{text-align:center;padding:5px 0}
+.stTop,.stSections,.studyScope,.studyLegend,.stChips,.stActions,.stFilters,.stSearch{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.stBar{min-width:0;padding:0 0 4px}
+.stTop,.studyScope{justify-content:space-between;gap:9px 14px}
+.stTop>.link{font-size:13px;color:var(--dim)}
+.stTop .glyph{width:15px}
+.stSections{gap:5px}
+.stSections .link,.stChips .link,.stKeyboardRow .link{border:1px solid var(--edge);padding:7px 12px;border-radius:9px;color:var(--dim);font:600 13px/1.45 var(--sans);background:var(--sheet)}
+.stSections .link:hover,.stChips .link:hover{border-color:#5d817d}
+.stSections [aria-pressed=true],.stChips [aria-pressed=true],.stKeyboardRow .link[aria-pressed=true]{background:#1d403d;color:var(--mint);border-color:#3b746d}
+.studyScope{margin-top:12px;font-size:13px}
+.studyScope p.labNote{margin:0;color:var(--dim);font-size:12px}
+.stChips,.stActions{margin:16px 0}
+.stActions{justify-content:space-between}
+.stChips b{font:500 12px var(--mono)}
+.stSearch{gap:8px;min-width:0}
+.stSearch input{min-width:90px;max-width:100%;font:500 14px var(--mono);border-radius:9px;padding:10px 12px;border:1px solid #36475b;background:#0c1624;color:var(--white)}
+.stSearch input::placeholder{color:#94a8c1;font:500 13px var(--sans)}
+.studyTarget{padding-top:20px;border-top:1px solid var(--edge);margin-top:18px;scroll-margin:24px}
+.studyTarget .labLine>h2 .mono{overflow-wrap:anywhere}
+.sc0{--ink:#95a8bf;--key:#202f41}.sc1{--ink:#ff9b8d;--key:#46292c}.sc2{--ink:#f4ca87;--key:#3a2f24}
+.sc3{--ink:#a9ccff;--key:#213753}.sc4{--ink:#76e8c3;--key:#163b38}.sc5{--ink:#ceb0ff;--key:#372c50}
+.studyLegend{margin:16px 0 2px;gap:7px 18px;justify-content:center}
+.skillDot{display:inline-flex;align-items:center;gap:7px;font:580 12px/1.55 var(--sans);color:var(--ink);white-space:nowrap}
+.skillDot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.stKeyboard{width:min(100%,798px);margin:23px auto 0;display:grid;gap:6px;padding:0 4px}
+.stKeyboardRow{display:flex;gap:6px;align-items:stretch;justify-content:center;min-width:0}
+.stKeyboardRow.r1{padding-left:3.5%}.stKeyboardRow.r2{padding-right:4.25%}.stKeyboardRow.r3{padding-right:4%}
+.stKeyboardRow.r4{margin-top:4px}
+.stKey{min-width:0;flex:0 1 6.8%;height:51px;border-radius:9px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);color:var(--ink);background:var(--key);display:flex;flex-direction:column;gap:1px;font:600 17px/1.22 var(--mono)}
+.stKey b{font-weight:600}
+.stKey small{color:inherit;opacity:.89;font:500 11px/1.2 var(--mono)}
+.stKey:disabled{border-color:var(--edge);opacity:.42}
+.stKey[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),0 0 14px #bfe8eb0f}
+.stKey:hover:enabled{border-color:var(--white)}
+.stKey.wide{flex:0 1 29%;height:39px;font-size:12px;flex-direction:row;gap:12px}
+.stKey.wide:last-child:not(:only-child){flex-basis:23%}
+.paceChart,.billChart{margin:22px 0 18px;display:grid;gap:10px;font:500 13px/1.5 var(--mono)}
+.paceLine,.billRow{display:grid;align-items:center;gap:14px;grid-template-columns:73px minmax(40px,1fr) 75px 65px;text-align:right}
+.paceLine b,.billRow strong,.paceLine.axis>span:first-child{text-align:left;font-weight:500}
+.paceLine small,.billRow small{font:500 12px/1.55 var(--mono);color:var(--dim)}
+.paceLine.axis{color:var(--dim);font:600 12px var(--sans)}
+.paceLine.axis>div{display:flex;justify-content:space-between}
+.paceArea{position:relative;height:22px;background:#1c2a3a;border-radius:5px}
+.paceBand,.paceRef,.paceArea em{position:absolute;display:block}
+.paceBand{height:4px;top:9px;min-width:2px;background:#49877e;border-radius:3px}
+.paceRef{width:1px;background:var(--gold);opacity:.62;top:-3px;bottom:-3px}
+.paceArea em{top:5px;width:12px;height:12px;transform:translateX(-50%);background:var(--mint);box-shadow:0 0 0 2px #103536;border-radius:50%}
+.paceLine.light{color:var(--dim)}
+.light .paceBand{background:#45576c}.light .paceArea em{background:#8fa6be;box-shadow:0 0 0 2px #132032}
+.billRow{grid-template-columns:32px minmax(44px,1fr) 88px 60px}
+.billLine{display:flex;overflow:hidden;background:#1c293b;border-radius:5px;height:20px}
+.billLine span{background:var(--ink)}
+.bill-approach{--ink:var(--gold)}.bill-repair{--ink:var(--coral)}.bill-after{--ink:#c6abff}.bill-delay{--ink:#84bdf9}.bill-stall{--ink:#8294ab}
+.stCompare small{display:block;color:var(--dim);font-size:12px;margin-top:3px}
+.stDuo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.stMethod{padding:18px 20px;border-radius:14px;background:var(--soft)}
+.stMethod .labLine h3{margin:0}
+.stMethod dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:13px;margin:14px 0 0;color:var(--dim)}
+.stMethod dd{margin:0;text-align:right;font-family:var(--mono);color:var(--white)}
+.stMethod .meterLine{height:6px;background:#324355;border-radius:8px;margin:12px 0}
+.stMethod .meterLine i{display:block;border-radius:8px;height:6px;background:var(--mint)}
+.stAssign{border-radius:12px;background:var(--soft);padding:12px 16px;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.stAssign .mono{color:var(--white)}
+.eventMechanics{color:var(--dim);font-size:13px;margin:16px 0 2px;line-height:1.7}
+.eventMechanics>div{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.eventMechanics>div>span{font-size:12px;border-radius:6px;padding:4px 9px;background:#3b292f;color:var(--coral)}
+@media(max-width:730px){
+ .stDuo{grid-template-columns:1fr}
+ .stKeyboard,.stKeyboardRow{gap:4px}.stKey{height:42px;font-size:14px;border-radius:7px}.stKey small{font-size:10px}
+ .stSections .link,.stChips .link,.stKeyboardRow .link{font-size:12px;padding:6px 9px}
+ .stFilters>select{flex:1 1 auto}
+ .paceLine,.billRow{gap:8px;font-size:12px}
+ .studyLegend{justify-content:flex-start}
+ .skillDot{gap:5px;font-size:11px}
+ .stMethod{padding:15px}
+ .stSearch{width:100%}.stSearch input{flex:1 1 120px}
+ .stActions .btn{white-space:normal}
+}
+@media(max-width:500px){
+ .stKeyboard,.stKeyboardRow{gap:2px}.stKeyboard{padding:0}
+ .stKey{height:35px;font-size:12px;border-radius:5px;flex-basis:7.05%}.stKey small{font-size:8px;letter-spacing:-.04em}
+ .stKey.wide{height:32px;font-size:10px;gap:5px}.stKey.wide small{font-size:10px}
+ .studyLegend{gap:5px 12px}
+ .paceLine,.billRow{gap:7px;grid-template-columns:46px minmax(24px,1fr) 50px 35px;font-size:10px}
+ .billRow{grid-template-columns:24px minmax(24px,1fr) 67px 43px}
+ .paceLine.axis,.paceLine small,.billRow small{font-size:10px}
+ .stSections{gap:6px}
+ .stTop>.link{font-size:12px}
+ .studyScope p.labNote{font-size:11px}
+ .stSections .link,.stChips .link{padding:6px 8px}
+ .labControls .link{min-width:22px}
+ #goalTuning{padding:12px}
+}
+.studyScope>.link{font-size:12px;color:var(--gold);padding:4px 0}
+#lab .stKeyboardRow.dimRow .stKey{height:28px;font-size:12px}
+#lab .stKeyboardRow.dimRow .stKey small{display:none}
+#lab .stKey small{font-family:var(--mono);color:inherit;font-size:11px}
+@media(max-width:630px){
+ #lab .stKeyboardRow.dimRow .stKey{height:19px;font-size:9px}
+ #lab .stKey:not(.wide) small{font-size:clamp(7px,2vw,10px);letter-spacing:-.08em}
+ .studyScope{gap:6px}
+}
+.stDayBlock{border-radius:12px;background:#101b29;padding:18px;margin:18px 0}
+.stDayBlock h3{margin:0 0 5px}
+.stDays{display:flex;align-items:flex-end;overflow-x:auto;gap:6px;margin:15px 0 6px;padding-bottom:6px}
+.stDay{min-width:62px;max-width:110px;flex:1;text-align:center;font:500 12px var(--mono)}
+.stDay b,.stDay strong,.stDay small{display:block;font:inherit}
+.stDay small{font-size:11px;color:var(--dim);margin-top:3px}
+.stStem{height:48px;margin:6px 0 9px;display:flex;align-items:end;justify-content:center;border-bottom:1px solid #496077}
+.stStem i{width:30%;max-width:24px;border-radius:4px 4px 0 0;background:#86b8ee}
+#stRelated{margin-top:16px;padding-top:14px;border-top:1px solid var(--edge)}
+@media(max-width:480px){.stDayBlock{padding:12px}.stDay{min-width:54px;letter-spacing:-.035em}}
+.stChoices{display:grid;gap:12px;max-width:730px;margin:19px 0 14px}
+.stChoices>div{display:grid;align-items:center;grid-template-columns:minmax(140px,200px) minmax(34px,1fr) 42px;gap:10px;font-size:13px;color:var(--dim)}
+.stChoices b{text-align:right;font:500 13px var(--mono);color:var(--white)}
+.stChoices .meterLine{height:7px;border-radius:10px;background:var(--soft)}
+.stChoices i{display:block;background:var(--mint);height:100%;border-radius:10px}
+.stRisk{display:flex;gap:9px 20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+@media(max-width:480px){.stChoices>div{grid-template-columns:minmax(95px,145px) minmax(20px,1fr) 34px;gap:6px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -1343,7 +1482,7 @@ body[data-view=stats] #scene{opacity:.43}
 <section id="map" hidden></section>
 <section id="history" hidden></section>
 </main>
-<footer><button id="saveInfo" data-act="storage"><i data-icon="drive"></i>Сохранение</button><span>Такт · 2.4</span></footer>
+<footer><button id="saveInfo" data-act="storage"><i data-icon="drive"></i>Сохранение</button><span>Такт · 3.0</span></footer>
 <dialog id="modal" aria-labelledby="dialogHeading">
   <div class="dialogHead"><h2 id="dialogHeading"></h2><button data-act="close" class="icon" aria-label="Закрыть"><i data-icon="x"></i></button></div>
   <div id="dialogBody"></div>
@@ -1857,9 +1996,138 @@ const Takt = ((C) => {
 if(typeof module!=='undefined' && module.exports)module.exports=Takt;
 
 
+/* Полезность считается на встроенных материалах. Ни файлы пользователя,
+   ни текст в других приложениях в словарь не попадают. */
+const Purpose=((T)=>{
+  const names={auto:'По этапу',flat:'Равные веса',en:'Английский',ru:'Русский',terminal:'Linux и терминал',
+    sql:'SQL',cpp:'C++',qml:'Qt и QML',work:'Разработка',custom:'Своя смесь'};
+  const domains=['en','ru','terminal','sql','cpp','qml'],defaults=[3,1,2,2,4,3];
+  const seeds={
+    en:'the path to the other side a day in the life learning to type with both hands on the table',
+    ru:'часть слова остаётся на той же строке просто проверить текст в начале предложения легко',
+    cpp:'std::vector<int> std::size_t const auto& value = values.at(i); if (x && y) return item->size();',
+    qml:'property bool ready: true signal readyChanged() onClicked: model.next() import QtQuick 2.15',
+    terminal:'cd ../src && ls -la | head -n 5 ./build/app --help grep -n word main.cpp ~/work/',
+    sql:'SELECT id, name FROM items WHERE count > 0 ORDER BY name; JOIN orders ON orders.id = items.id'
+  };
+  const cache=new Map();
+  const valid=m=>Array.isArray(m)&&m.length===domains.length&&m.every(n=>Number.isInteger(n)&&n>=0&&n<=10)&&m.some(n=>n>0);
+  const cleanGoal=goal=>typeof goal==='string'&&Object.hasOwn(names,goal)?goal:'auto';
+  function corpus(domain){
+    if(cache.has(domain))return cache.get(domain);
+    const lang=domain==='ru'?'ru':'en';
+    const texts=domain===lang?['words3','patterns','shift','prose','dense'].flatMap(s=>T.course.samples(lang,s)):T.course.samples(lang,domain);
+    const counts=new Map(),peak=Array(6).fill(0);
+    for(const text of [seeds[domain],...texts]){
+      const s=' '+text+' ';
+      for(let i=0;i<s.length;i++)for(let len=1;len<=5&&i+len<=s.length;len++){
+        const label=s.slice(i,i+len);
+        if(!label.trim())continue;
+        const n=(counts.get(label)||0)+1;
+        counts.set(label,n);peak[len]=Math.max(peak[len],n);
+      }
+    }
+    const set={counts,peak};cache.set(domain,set);return set;
+  }
+  function profile(c,goal='auto',weights=defaults){
+    goal=cleanGoal(goal);
+    const domain=goal!=='auto'?goal:c.subset==='extreme'?'work':T.course.isCode(c.subset)?c.subset:c.lang;
+    const blend=domain==='custom'?(valid(weights)?weights:defaults):domain==='work'?[1,0,2,2,4,3]:domains.map(x=>+(x===domain));
+    const active=domains.map((name,i)=>[name,blend[i]]).filter(([,n])=>n>0);
+    const sum=active.reduce((n,[,w])=>n+w,0),scores=new Map();
+    function score(label){
+      if(!sum||!label.trim()||label.length>5)return .5;
+      if(!scores.has(label)){
+        const x=active.reduce((s,[domain,w])=>{
+          const {counts,peak}=corpus(domain);
+          return s+w*Math.log1p(counts.get(label)||0)/Math.log1p(peak[label.length]||1);
+        },0);
+        scores.set(label,x/sum);
+      }
+      return scores.get(label);
+    }
+    const weight=k=>.86+.28*score(k);
+    return {goal,domain,title:names[domain],blend:[...blend],score,weight};
+  }
+  return {domains,defaults,valid,names,cleanGoal,profile,corpus};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt);
+if(typeof module!=='undefined'&&module.exports)module.exports=Purpose;
+
+
+/* Необязательное расширение журнала. Старые документы хранятся без
+   переписывания. Разрешены только числовые оценки и известные режимы. */
+const Protocol=((P)=>{
+  const strategies={ahead:'Следующая буква',contrast:'Другое продолжение',echo:'Предыдущая буква',
+    entry:'Начало слова или группы',reach:'Маршрут пальца',transfer:'Перенос навыка',
+    trial:'Парная проверка',familiar:'Знакомое окружение',varied:'Редкое окружение'};
+  const features={cost:'задержки',hold:'удержание',overlap:'перекрытие',spread:'разброс',repair:'исправление',
+    neighbor:'соседние клавиши',row:'другой ряд',order:'порядок',back:'возврат'};
+  const scalar=x=>Number.isFinite(x)&&x>=0;
+  const nat=x=>Number.isSafeInteger(x)&&x>=0;
+  const object=x=>!!x&&!Array.isArray(x)&&typeof x==='object';
+  const keys=(o,names)=>object(o)&&Object.keys(o).every(k=>names.includes(k));
+  const baseline=b=>keys(b,['n','bad','timed','ms'])&&[b.n,b.bad,b.timed].every(nat)&&
+    b.timed>=5&&b.timed+b.bad<=b.n&&scalar(b.ms)&&b.ms>0;
+  function study(run,prefs,coach){
+    if(!run.trace||run.config.style==='free')return;
+    const s=run.trace.study={version:1,goal:P.cleanGoal(prefs.goal),mix:[...(P.valid(prefs.mixWeights)?prefs.mixWeights:P.defaults)],
+      experiments:!!prefs.experiments,hints:run.hintsUsed,technique:run.technique,forecasts:[]};
+    if(coach?.trial)s.trial=coach.trial;
+    if(coach)s.weights=['familiar','varied'].map(k=>coach.policy[k].weight);
+  }
+  function decision(v){
+    return keys(v,['profile','state','features','method','weight','timing'])&&
+      nat(v.profile)&&v.profile>=86&&v.profile<=114&&nat(v.state)&&v.state<=5&&
+      Array.isArray(v.features)&&v.features.length<=9&&new Set(v.features).size===v.features.length&&
+      v.features.every(k=>typeof k==='string'&&Object.hasOwn(features,k))&&
+      [null,'familiar','varied'].includes(v.method)&&[.88,1,1.12].includes(v.weight)&&
+      nat(v.timing)&&v.timing>=100&&v.timing<=120;
+  }
+  function valid(r,printable){
+    const {study:s,groups,pauses}=r.trace;
+    const runs=groups.filter(g=>g.strategy==='trial');
+    if(!groups.every(g=>!Object.hasOwn(g,'strategy')||g.focus&&g.layer&&
+      typeof g.strategy==='string'&&Object.hasOwn(strategies,g.strategy)))return false;
+    if(groups.some(g=>Object.hasOwn(g,'decision')&&(!g.focus||!g.layer||!decision(g.decision))))return false;
+    if(s===undefined)return !runs.length;
+    if(!keys(s,['version','goal','mix','experiments','hints','technique','forecasts','trial','weights'])||
+      s.version!==1||s.goal!==P.cleanGoal(s.goal)||!P.valid(s.mix)||typeof s.experiments!=='boolean'||
+      typeof s.hints!=='boolean'||!['new','habit','mixed','unknown'].includes(s.technique)||
+      r.config.style==='free'||!Array.isArray(s.forecasts)||s.forecasts.length>Math.ceil(r.activeMs/5000))return false;
+    if(s.weights!==undefined&&(!Array.isArray(s.weights)||s.weights.length!==2||!s.weights.every(x=>[.88,1,1.12].includes(x))))return false;
+    let prev=-1;
+    for(const cut of s.forecasts){
+      if(!Array.isArray(cut)||cut.length!==6)return false;
+      const [seg,t,...masks]=cut;
+      if(!nat(seg)||seg>pauses.length||!scalar(t)||t<=prev||t>(pauses[seg]?.t??r.activeMs)+.21)return false;
+      const elapsed=t-(pauses[seg-1]?.t||0);
+      if(elapsed<69999.79||Math.abs(elapsed-5000*Math.round(elapsed/5000))>.21||
+        !masks.some(m=>m>=0)||!masks.every((m,i)=>Number.isInteger(m)&&m>=-1&&m<=127&&
+          (m<0||elapsed>=([70,80,90,120][i]*1000)-.21)))return false;
+      prev=t;
+    }
+    const x=s.trial;
+    if(x===undefined)return !runs.length;
+    const label=k=>typeof k==='string'&&k.length>=1&&k.length<=2&&!/\s/.test(k)&&[...k].every(printable);
+    return s.experiments&&!!r.config.adapt&&['mix','words'].includes(r.config.style)&&
+      keys(x,['train','control','dose','method','before','words','seen','background','protectDays'])&&label(x.train)&&label(x.control)&&
+      (!Object.hasOwn(x,'protectDays')||x.protectDays===7&&x.train.length===2)&&
+      x.train.length===x.control.length&&![...x.train].some(k=>x.control.includes(k))&&
+      [1,2].includes(x.dose)&&['familiar','varied'].includes(x.method)&&Array.isArray(x.words)&&x.words.length===x.dose&&
+      x.words.every(w=>typeof w==='string'&&w.length<=2048&&[...w].every(printable)&&w.includes(x.train)&&!w.includes(x.control))&&
+      Array.isArray(x.before)&&x.before.length===2&&x.before.every(baseline)&&
+      (x.background===undefined||baseline(x.background))&&new Set(x.words).size===x.dose&&
+      Array.isArray(x.seen)&&x.seen.length===x.dose&&x.seen.every(nat)&&runs.length<=x.dose&&
+      runs.every((g,i)=>g.focus===x.train&&g.text===x.words[i]&&g.layer==='stage'&&g.why==='проверка');
+  }
+  return {strategies,features,decision,valid,study};
+})(typeof module!=='undefined'&&module.exports?require('./purpose.js'):Purpose);
+if(typeof module!=='undefined'&&module.exports)module.exports=Protocol;
+
+
 /* История только внутри упражнения. Все времена в мс относительно первой попытки.
    Исходная статистика v1 остаётся читаемой без расширения trace. */
-const Chronicle=((T)=>{
+const Chronicle=((T,Protocol)=>{
   const printable=k=>typeof k==='string'&&/^[\x20-\x7eА-Яа-яЁё№\n]$/u.test(k);
   const tag=k=>typeof k==='string'&&k.length>0&&k.length<=40;
   const actionKinds=['shift','caps','erase','repeat','layout','hintOn','hintOff','outside','tab'];
@@ -1893,6 +2161,8 @@ const Chronicle=((T)=>{
         const g=opt.group;
         const group={pos,text:g.word,focus:g.focus||'',why:g.why||(g.focus?'выбор':'обычная')};
         if(g.focus&&Object.hasOwn(layers,g.layer))group.layer=g.layer;
+        if(group.layer&&Object.hasOwn(Protocol.strategies,g.strategy))group.strategy=g.strategy;
+        if(group.layer&&g.decision)group.decision=g.decision;
         tr.groups.push(group);
       }
       const hit={pos,...this.stamp(at),want:expected,key,code,dt:answer.dt,up:null,
@@ -2006,7 +2276,7 @@ const Chronicle=((T)=>{
       if(!counts[k]||Object.keys(counts[k]).some(f=>counts[k][f]!==record[f])||
         Object.keys(record.wrong).some(a=>subs[k]?.[a]!==record.wrong[a]))return false;
     }
-    return x.actions.every(e=>actionKinds.includes(e.kind)&&tag(e.code)&&timing(e)&&
+    return Protocol.valid(r,printable)&&x.actions.every(e=>actionKinds.includes(e.kind)&&tag(e.code)&&timing(e)&&
       (e.preMs===undefined||e.kind==='shift'&&e.seg===0&&e.t===0&&e.pos===0&&e.wall===0&&Number.isFinite(e.preMs)&&e.preMs>=0)&&
       (e.key===undefined||printable(e.key))&&(e.want===undefined||printable(e.want)));
   }
@@ -2167,7 +2437,8 @@ const Chronicle=((T)=>{
     return {bins,covered,partial};
   }
   return {Session,printable,valid,diff,distribution,positions,bursts,details,collect,combine,freshBin,layers};
-})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt);
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./protocol.js'):Protocol);
 if(typeof module!=='undefined'&&module.exports)module.exports=Chronicle;
 
 
@@ -2292,7 +2563,7 @@ const Sampling=((T,B)=>{
     }
     return s;
   }
-  function planner(c,rows,rand,{seeded=true,globalCounts=null,shared=null}={}){
+  function planner(c,rows,rand,{seeded=true,globalCounts=null,shared=null,utility=null}={}){
     const pool=labels(c),keys=[...pool.keys()],letters=T.chars(c.lang,c.subset);
     const lexical=c.style==='words'||T.course.material(c.subset);
     const mix=c.style==='mix'&&!lexical&&c.subset!=='switch'&&B.dictionary(c).size>=4;
@@ -2320,7 +2591,7 @@ const Sampling=((T,B)=>{
       // Из уже редких в этом упражнении раньше показываем те, которых
       // ещё не хватает даже с учётом всех остальных режимов этой раскладки.
       const bonus=globalCounts&&!review&&globalN(p)+(pending.get(p)||0)<T.MIN_N?T.MIN_N:0;
-      return bonus+(round%3===0?left:T.MIN_N+1-left);
+      return bonus+(round%3===0?left:T.MIN_N+1-left)+(utility?.(p)??.5)*.7;
     };
     const pick=list=>list[Math.floor(rand()*list.length)];
     function reserve(text,amount){
@@ -2867,11 +3138,12 @@ const Adapt = ((T,X,S)=>{
     }
     return text;
   }
-  function trainer(config,rows,rand=Math.random,pin='',profile=null){
+  function trainer(config,rows,rand=Math.random,pin='',profile=null,coach=null){
+    if(!activeIn(config))coach=null;
     const basic=T.generator(config,rand);
     if(pin&&!feasible(config,pin))pin='';
     const sampler=activeIn(config)&&eligible(config)?S.planner(config,profile?.rows||rows.slice().reverse(),rand,
-      {seeded:!!profile,globalCounts:profile?.globalCounts,shared:profile?.sharedMaterial}):null;
+      {seeded:!!profile,globalCounts:profile?.globalCounts,shared:profile?.sharedMaterial,utility:coach?.purpose.score}):null;
     const memory=activeIn(config)?(profile?new Map(profile.basePriorities||profile.priorities):mostRecent(rows)):new Map();
     const borrowed=new Map(profile?.transfers),released=new Set();
     let priorities=[],count=0,due=4,last='',lastUpdate=-1,rotation=0;
@@ -2938,7 +3210,8 @@ const Adapt = ((T,X,S)=>{
         // Чередуем проверки. Число показов не изменяет замеры и архив.
         ranked.set(label,{...v,score:v.score/(1+(used.get(label)||0))});
       }
-      const sorted=sortCandidates(ranked.values()).filter(x=>feasible(config,x.label)&&
+      coach?.update();
+      const sorted=sortCandidates((coach?coach.rank(ranked):ranked).values()).filter(x=>feasible(config,x.label)&&
         (config.style!=='words'||possibleWords(config,x.label).length));
       if(pin&&feasible(config,pin)&&rotation<6){
         sorted.unshift({label:pin,manual:true,layer:'manual',score:Math.max(1,sorted[0]?.score||0)*1.4});
@@ -2946,11 +3219,12 @@ const Adapt = ((T,X,S)=>{
       priorities=prioritized(sorted);
     }
     function next(){
-      let focus='',word='',why='',layer='';
+      let focus='',word='',why='',layer='',strategy='',decision=null;
       count++;
-      const offer=count>=due&&(!pin||rotation>=6||!priorities.some(p=>p.manual))?sampler?.offer(recent,last,priorities.length>0):null;
-      if(offer){
-        ({word,focus,why,layer}=offer);last=focus;
+      const open=count>=due&&!rest&&(!pin||rotation>=6||!priorities.some(p=>p.manual));
+      const offer=open?(coach?.offer(count,recent)||sampler?.offer(recent,last,priorities.length>0)):null;
+      if(offer&&(!coach||offer.strategy==='trial'||coach.allow(offer.word))){
+        ({word,focus,why,layer,strategy=''}=offer);last=focus;
         due=count+4;
       }else if(priorities.length&&count>=due){
         // Сильные сигналы встречаются чаще, но одна и та же связка не идёт подряд.
@@ -2958,12 +3232,16 @@ const Adapt = ((T,X,S)=>{
         const options=willing.filter(r=>willing.length<2||r.label!==last);
         const ordered=options.sort((a,b)=>b.score/(1+(used.get(b.label)||0))-a.score/(1+(used.get(a.label)||0)));
         for(const choice of ordered){
-          word=context(config,choice.label,recent,rand,choice.confusedWith,choice.layer==='shared');
+          if(coach&&!choice.manual){
+            const chosen=coach.context(choice,recent);
+            word=chosen?.word;strategy=chosen?.strategy||'';
+          }else word=context(config,choice.label,recent,rand,choice.confusedWith,choice.layer==='shared');
           if(word){
-            layer=choice.layer||'stage';
+            layer=choice.layer||'stage';decision=choice.decision||null;
             focus=last=choice.label;used.set(focus,(used.get(focus)||0)+1);
             why=choice.manual?'вручную':choice.mirror?'зеркало':choice.review?'проверка':choice.wrong?(choice.confusedWith?'замена':'ошибки'):choice.slow?'задержка':'повтор';
-            due=count+4+Math.floor(rand()*(sampler&&config.style==='mix'?2:3));if(choice.manual)rotation++;break;
+            due=count+4+Math.max(0,Math.floor(rand()*(sampler&&config.style==='mix'?2:3))+(coach?.frequency(choice)||0));
+            if(choice.manual)rotation++;break;
           }
         }
       }
@@ -2971,10 +3249,10 @@ const Adapt = ((T,X,S)=>{
         word=deferred||basic();deferred='';
         if(lastPicked&&word===recent.at(-1)){deferred=word;word=basic()}
       }
-      sampler?.queued(word);
+      sampler?.queued(word);coach?.note(word,focus,strategy);
       lastPicked=Boolean(focus);
       recent.push(word);if(recent.length>9)recent.shift();
-      return focus?{word,focus,why,layer}:{word,focus};
+      return focus?{word,focus,why,layer,...(strategy?{strategy}:{}),...(decision?{decision}:{})}:{word,focus};
     }
     return {next,refresh,priorities:()=>priorities.slice(),coverage:()=>sampler?.state(),
       feedback:()=>({rest,reason:rest?reason:'',trend})};
@@ -3538,7 +3816,11 @@ const Recall=((T,A,H,M,X,B)=>{
     const transfers=inherit(local,shared,checks);
     const context=other.filter(r=>r.config.style==='mix'&&today-dayNumber(r.startedAt)<28);
     const sharedMaterial=c.style==='mix'&&B.eligible(c)?contexts(context):B.empty();
-    return {...local,today,technique,limit,globalCounts,globalSessions:unique.size,
+    // Даже короткий подход может содержать повторное целевое упражнение.
+    // Для проверки таких вмешательств оставляем ссылки на журнал отдельно
+    // от отобранных выше источников трудностей.
+    const archive=[...unique.values()].filter(r=>r.trace);
+    return {...local,today,technique,limit,globalCounts,globalSessions:unique.size,archive,
       shared,checks:fixed.length,transfers,sharedMaterial,
       stagePriorities:local.priorities,priorities:new Map([...transfers,...local.priorities])};
   }
@@ -3614,6 +3896,1241 @@ const Recall=((T,A,H,M,X,B)=>{
    typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror,
    typeof module!=='undefined'&&module.exports?require('./material.js'):Material);
 if(typeof module!=='undefined'&&module.exports)module.exports=Recall;
+
+
+/* Измерения из журнала нажатий. Единица анализа — позиция образца,
+   а не число повторных попыток на ней. Движения пальцев только по схеме. */
+const Kinetics=((T,H,X,B)=>{
+  const tags={ahead:'Следующий знак',echo:'Предыдущий знак',neighbor:'Соседняя клавиша',
+    mirror:'Зеркало',row:'Другой ряд того же пальца',back:'При возврате',order:'Порядок букв',
+    shift:'Регистр или Shift',unknown:'Без совпадений'};
+  const directions={same:'Та же клавиша',up:'Вверх',down:'Вниз',side:'Вбок',diagonal:'По диагонали'};
+  const names={words:'Слова',groups:'Группы',pairs:'Пары',prose:'Текст',code:'Код',other:'Другой материал'};
+  const offsets=[-1,-.25,0,.5],memo={en:new Map(),ru:new Map()};
+  const valid=r=>!!r?.trace&&r.config.style!=='free'&&r.stop!=='recovered';
+  const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+  const mid=(a,q=.5)=>T.quantile(a.filter(Number.isFinite),q);
+  const mad=(a,m=mid(a))=>m==null?null:mid(a.filter(Number.isFinite).map(x=>Math.abs(x-m)));
+  const pct=(a,b)=>b?100*a/b:null;
+  function place(k,lang){
+    const cache=memo[lang];
+    if(!cache.has(k)){
+      const p=T.course.locate(k,lang);
+      cache.set(k,{...p,x:p.col+offsets[p.row],hand:p.id<4?'left':p.id<8?'right':null});
+    }
+    return cache.get(k);
+  }
+  function near(a,b){
+    if(a.row==null||b.row==null||a.key===b.key)return false;
+    const vertical=Math.abs(a.row-b.row);
+    return vertical===0?Math.abs(a.x-b.x)===1:vertical===1&&Math.abs(a.x-b.x)<=.8;
+  }
+  function direction(a,b){
+    if(a.key===b.key)return 'same';
+    if(a.row===b.row)return 'side';
+    if(Math.abs(a.x-b.x)>.59)return 'diagonal';
+    return a.row>b.row?'up':'down';
+  }
+  function material(c,word){
+    if(T.course.isCode(c.subset))return 'code';
+    if(T.course.material(c.subset))return 'prose';
+    return B.kind(c,word)||'other';
+  }
+  const physical=e=>e&&e.code!=='virtual'&&e.code!=='Unidentified'&&!e.code.startsWith('Numpad');
+  const printed=k=>!!k&&!/\s/.test(k);
+  function mistakes(seq,j,e,lang){
+    const v=seq[j],out=[];
+    if(e.key===v.want)return out;
+    if(v.next&&v.next===e.key)out.push('ahead');
+    if(v.prev&&v.prev===e.key)out.push('echo');
+    if(physical(e)){
+      const a=v.place,b=place(e.key,lang);
+      if(near(a,b))out.push('neighbor');
+      if(a.row!=null&&b.row!=null){
+        if(a.key===b.key)out.push('shift');
+        if(a.id===b.id&&a.row!==b.row)out.push('row');
+        if(v.back)out.push('back');
+        if(X.match([seq[j-1]?.p,{...v.p,e}],1,lang))out.push('mirror');
+      }
+    }
+    if(v.order&&e===v.p.e)out.push('order');
+    return out.length?out:['unknown'];
+  }
+  function inspect(r,points=null){
+    if(!r.trace||r.config.style==='free')return [];
+    const list=points||H.positions(r),{lang}=r.config,seq=[],fingers=[],clock=[];
+    let last=null,group=null,word='',type='';
+    for(const p of list){
+      const e=p.e,k=e.want,q=place(k,lang),gapless=!!last&&last.p.end.seg===e.seg&&e.dt!=null;
+      if(!gapless||e.dt>T.STALL){clock.length=0;fingers.length=0}
+      if(group!==p.group){group=p.group;word=group?.text||'';type=material(r.config,word)}
+      const inside=!!group&&e.pos<group.pos+word.length;
+      const clean=gapless&&!p.bad&&!last.bad&&e.dt<=T.STALL;
+      const gap=clean&&last.p.e.up!=null?T.round(e.t-last.p.e.up):null;
+      const start=printed(k)&&(!last||!gapless||!printed(last.want)||group?.pos===e.pos);
+      const prev=gapless&&last.seg===e.seg&&last.p.group===group&&inside&&printed(last.want)&&printed(k)?last.want:null;
+      // Последние 10 завершённых интервалов до текущего нажатия. При ошибке
+      // её собственное время исправления попадёт лишь в будущие окна.
+      const elapsed=clock.length===11?clock[10]-clock[0]:0;
+      const pace=elapsed>0?120000/elapsed:null;
+      const v={r,p,i:seq.length,t:e.t,seg:e.seg,want:k,key:e.key,place:q,bad:p.bad,errors:p.errors,
+        selected:!!p.focus,word:inside?word:'',type:inside?type:'other',start,prev,next:null,
+        after:gapless?last.want:null,dt:gapless?e.dt:null,clean,gap,overlap:gap==null?null:gap<0,
+        hold:e.up==null?null:T.round(e.up-e.t),priorHold:gap==null?null:T.round(last.p.e.up-last.p.e.t),
+        fix:p.fix,pace,order:false,back:false,move:null,labels:[],attempts:[]};
+      if(prev)last.next=k;
+      // Даже если подход оборвался на текущем промахе, продолжение
+      // уже было видно на экране. За границу группы не заглядываем.
+      const next=inside?word[e.pos-group.pos+1]:null;
+      if(printed(k)&&printed(next))v.next=next;
+      if(q.row!=null&&physical(e)){
+        const a=fingers[q.id];
+        if(a&&e.t-a.t<=T.STALL){
+          const skip=seq.length-a.i-1;
+          v.back=a.place.row!==2&&q.row===2;
+          v.move={from:a.want,to:k,id:q.id,span:T.round(e.t-a.t),skip,dir:direction(a.place,q),
+            back:v.back,route:a.p.group===group&&skip<=3?group?.text.slice(a.p.e.pos-group.pos,e.pos-group.pos+1):null,
+            selected:a.selected||v.selected||skip>0&&seq.slice(a.i+1).some(x=>x.selected),fromPos:a.p.e.pos};
+        }
+        fingers[q.id]=p.bad?null:v;
+      }
+      // После ошибки физическая позиция обеих рук неизвестна.
+      if(p.bad||!physical(e))fingers.length=0;
+      if(p.end.seg!==e.seg||p.end.t-e.t>T.STALL)clock.length=0;
+      if(p.end.key===k){clock.push(p.end.t);if(clock.length>11)clock.shift()}
+      seq.push(v);last=v;
+    }
+    for(let j=0;j<seq.length;j++){
+      const v=seq[j],b=seq[j+1];
+      // Режим требует исправления. Смотрим на две первые попытки, даже
+      // когда между ними были повторные нажатия на одной позиции.
+      if(v.bad&&v.next&&b?.bad&&v.seg===b.seg&&v.key===b.want&&b.key===v.want)v.order=b.order=true;
+      if(!v.bad)continue;
+      for(let n=0;n<v.errors;n++){
+        const e=r.trace.keys[v.p.i+n];
+        v.attempts.push(mistakes(seq,j,e,lang));
+      }
+      v.labels=v.attempts[0]||[];
+    }
+    return seq;
+  }
+  const eligible=(v,mode='plain')=>mode==='all'||v.selected===(mode==='selected');
+  function split(items,get){
+    const map=new Map();
+    for(const v of items){
+      const k=get(v);if(k==null)continue;
+      if(!map.has(k))map.set(k,[]);map.get(k).push(v);
+    }
+    return map;
+  }
+  function describe(items){
+    const valid=items.filter(v=>v.clean),gaps=valid.filter(v=>v.gap!=null),dts=valid.map(v=>v.dt);
+    const failed=items.filter(v=>v.bad);
+    return {n:items.length,bad:failed.length,errors:failed.reduce((s,v)=>s+v.errors,0),timed:valid.length,
+      median:mid(dts),p90:mid(dts,.9),mad:mad(dts),hold:mid(valid.map(v=>v.hold)),
+      before:mid(gaps.map(v=>v.priorHold)),gap:mid(gaps.map(v=>v.gap)),gapN:gaps.length,
+      overlap:gaps.filter(v=>v.overlap).length,fix:mid(failed.map(v=>v.fix)),stalls:items.filter(v=>v.dt>T.STALL).length};
+  }
+  // Событие A→S сравнивается по следующему символу при том же требуемом A.
+  // Пробел на конце группы не является контрольной буквой.
+  function contrasts(items,by='next'){
+    const pools=split(items.filter(x=>printed(x.want)&&printed(x[by])),v=>v.want+'\0'+v.type);
+    const out=[];
+    for(const pool of pools.values()){
+      const counts=new Map(),miss=new Map(),matched=new Map();
+      for(const v of pool){
+        const x=v[by];
+        counts.set(x,(counts.get(x)||0)+1);
+        if(!v.bad)continue;
+        miss.set(v.key,(miss.get(v.key)||0)+1);
+        if(x===v.key)matched.set(x,(matched.get(x)||0)+1);
+      }
+      for(const [key,hits] of matched){
+        const {want,type}=pool[0],n=counts.get(key),control=pool.length-n,other=miss.get(key)-hits;
+        const delta=control?hits/n-other/control:null;
+        out.push({key,want,type,n,hits,other,control,delta,by,label:by==='next'?want+key:key+want,
+          ready:n>=8&&control>=8&&hits>=2&&delta>=.04});
+      }
+    }
+    return out.sort((a,b)=>+b.ready-+a.ready||b.hits-a.hits||b.delta-a.delta);
+  }
+  function paths(items,mode='plain'){
+    const moves=items.filter(x=>x.move&&(mode==='all'||x.move.selected===(mode==='selected')));
+    const out=[];
+    for(const [k,row] of split(moves,v=>v.move.from+v.move.to)){
+      const m=row[0].move;
+      const summary=a=>({n:a.length,bad:a.filter(v=>v.bad).length,span:mid(a.filter(v=>!v.bad).map(v=>v.move.span))});
+      const routes=[...split(row,v=>v.move.route).entries()].map(([label,a])=>({label,...summary(a)}))
+        .sort((a,b)=>b.bad-a.bad||b.n-a.n);
+      out.push({label:k,from:m.from,to:m.to,id:m.id,dir:m.dir,back:m.back,...summary(row),routes,
+        skip:mid(row.map(v=>v.move.skip)),direct:summary(row.filter(v=>!v.move.skip)),
+        spaced:summary(row.filter(v=>v.move.skip)),late:summary(row.filter(v=>v.move.skip>=2))});
+    }
+    return out.sort((a,b)=>b.bad-a.bad||b.n-a.n);
+  }
+  function bands(items,width=5){
+    const available=items.filter(v=>printed(v.want)&&Number.isFinite(v.pace)&&v.pace>0);
+    const list=[...split(available,v=>Math.min(150,Math.floor(v.pace/width)*width))].map(([from,p])=>{
+      const bad=p.filter(v=>v.bad).length,n=p.length;
+      const rate=(n-bad)/n,z=1.96,den=1+z*z/n,center=(rate+z*z/(2*n))/den;
+      const d=z*Math.sqrt(rate*(1-rate)/n+z*z/(4*n*n))/den;
+      return {from,to:from>=150?null:from+width,n,bad,accuracy:rate*100,low:(center-d)*100,high:(center+d)*100};
+    }).sort((a,b)=>a.from-b.from);
+    const enough=list.filter(b=>b.n>=30),ranges=[];
+    for(const b of enough.filter(b=>b.accuracy>=95)){
+      const end=ranges.at(-1);
+      if(end&&end.to===b.from){end.to=b.to;end.n+=b.n}
+      else ranges.push({from:b.from,to:b.to,n:b.n});
+    }
+    ranges.sort((a,b)=>b.n-a.n);
+    return {list,count:available.length,reference:ranges[0]||null};
+  }
+  // Непересекающиеся отрезки: вход в цель, исправление на ней и
+  // замедленные следующие входы. Счёт ведётся один раз на временной оси.
+  function ledger(seq,mode='plain',details=false){
+    const buckets=new Map(),events=[];
+    let missing=0,unfinished=0,interruptions=0;
+    const fresh=k=>({key:k,approach:0,repair:0,after:0,delay:0,stall:0,total:0,bad:0,first:0});
+    function take(k){if(!buckets.has(k))buckets.set(k,fresh(k));return buckets.get(k)}
+    for(const list of seq){
+      const clean=list.filter(v=>v.clean&&!v.selected),flat=new Map();
+      const cls=v=>!printed(v.want)?'separator':v.start?'start':'inside';
+      const type=v=>cls(v)+':'+v.type;
+      for(const f of [cls,type])for(const [k,a] of split(clean,f))if(a.length>=12)flat.set(k,mid(a.map(v=>v.dt)));
+      let echo=null;
+      for(const v of list){
+        if(!eligible(v,mode)){echo=null;continue}
+        const item=take(v.want);
+        item.first++;
+        if(v.bad)item.bad++;
+        if(v.dt==null)echo=null;
+        const baseline=flat.get(type(v))??flat.get(cls(v));
+        const log=(dest,kind,amount)=>{
+          if(!(amount>0))return;
+          dest[kind]+=amount;dest.total+=amount;
+          if(details)events.push({id:v.r.sessionId,pos:v.p.e.pos,i:v.p.i,source:dest.key,kind,ms:T.round(amount)});
+        };
+        if(v.dt!=null&&baseline==null)missing++;
+        if(v.dt!=null&&baseline!=null){
+          const extra=Math.max(0,v.dt-baseline);
+          if(v.dt>T.STALL){log(item,'stall',extra);interruptions++;echo=null}
+          else if(v.bad)log(item,'approach',extra);
+          else if(echo&&echo.seg===v.seg&&v.i-echo.i<=3&&extra>0)log(take(echo.want),'after',extra);
+          else{log(item,'delay',extra);echo=null}
+        }
+        if(v.bad){
+          if(v.fix!=null)log(item,'repair',v.fix);
+          else unfinished++;
+          echo=v.fix!=null?v:null;
+        }else if(echo&&(v.i-echo.i>=3||baseline==null))echo=null;
+      }
+    }
+    const total=fresh('');
+    const rows=[...buckets.values()].sort((a,b)=>b.total-a.total);
+    for(const item of rows)for(const k of Object.keys(total))if(k!=='key'){
+      total[k]+=item[k];item[k]=T.round(item[k]);
+    }
+    for(const k of Object.keys(total))if(k!=='key')total[k]=T.round(total[k]);
+    return {rows,total,missing,unfinished,interruptions,...(details?{events}:{})};
+  }
+  const fields=(v,n=0)=>({signs:v.attempts[n]||[],wpmBefore:v.pace==null?null:T.round(v.pace),
+    previousHold:v.priorHold,gap:v.gap,overlap:v.overlap,after:v.after,next:v.next,
+    finger:v.place.id??null,fingerMove:v.move});
+  return {inspect,valid,place,near,direction,printed,material,eligible,describe,split,contrasts,paths,bands,ledger,
+    mean,mid,mad,pct,tags,directions,names,fields};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./chronicle.js'):Chronicle,
+   typeof module!=='undefined'&&module.exports?require('./mirror.js'):Mirror,
+   typeof module!=='undefined'&&module.exports?require('./material.js'):Material);
+if(typeof module!=='undefined'&&module.exports)module.exports=Kinetics;
+
+
+/* Теневое наблюдение. Ни один прогноз не управляет лентой.
+   Срез [t-w,t) сравниваем с предшествующей минутой. Клавишу, отпущенную
+   в будущем, нельзя использовать как уже измеренное удержание. */
+const Watch=((K,H,T)=>{
+  const windows=[10,20,30,60],step=5000;
+  const factors=['Разброс ритма','Удержание','Перекрытия','Ускорение','Исправление','Соседние замены','Асимметрия рук'];
+  const pop=m=>m<0?0:m.toString(2).split('1').length-1;
+  const alerts=mask=>factors.filter((_,i)=>mask>=0&&(mask&(1<<i)));
+  function slice(a,from,to){
+    function lower(t){
+      let l=0,h=a.length;
+      while(l<h){const m=(l+h)>>1;if(a[m].t<t)l=m+1;else h=m}
+      return l;
+    }
+    return a.slice(lower(from),lower(to));
+  }
+  function measure(a,at){
+    const clean=a.filter(v=>v.clean&&!v.start&&K.printed(v.want)),letters=a.filter(v=>K.printed(v.want));
+    const d=clean.map(v=>v.dt),typ=K.mid(d);
+    const holds=letters.filter(v=>v.p.e.up!=null&&v.p.e.up<at&&!v.bad).map(v=>v.hold);
+    const overlap=clean.filter(v=>v.gap!=null&&v.p.e.t-v.gap<at);
+    const fixes=a.filter(v=>v.bad&&v.fix!=null&&v.p.end.t<at).map(v=>v.fix);
+    const hand=side=>clean.filter(v=>v.place.hand===side).map(v=>v.dt);
+    const l=hand('left'),r=hand('right'),right=K.mid(r);
+    return {n:letters.length,m:d.length,median:typ,jitter:typ>0?K.mad(d,typ)/typ:null,
+      hold:holds.length>=6?K.mid(holds):null,overlap:overlap.length>=6?overlap.filter(v=>v.overlap).length/overlap.length:null,
+      fix:fixes.length>=2?K.mid(fixes):null,near:letters.filter(v=>v.labels.includes('neighbor')).length,
+      balance:l.length>=4&&r.length>=4&&right>0?K.mid(l)/right:null};
+  }
+  function compare(a,b){
+    if(a.n<8||a.m<5||b.n<24||b.m<14||!(b.median>0))return -1;
+    const moved=(v,u,f)=>v>0&&u>0&&(v/u>=f||u/v>=f);
+    return [a.jitter!=null&&b.jitter!=null&&a.jitter>b.jitter*1.4+.04,
+      moved(a.hold,b.hold,1.3),
+      a.overlap!=null&&b.overlap!=null&&a.overlap-b.overlap>=.12,
+      a.median>0&&a.median<b.median*.8,a.fix>0&&b.fix>0&&a.fix>b.fix*1.4,
+      a.near>=2&&a.near/a.n-b.near/b.n>=.04,moved(a.balance,b.balance,1.6)]
+      .reduce((m,on,i)=>on?m|(1<<i):m,0);
+  }
+  function point(seq,at,sec,start,full=false){
+    const left=at-sec*1000;
+    if(left<start+60000)return full?null:-1;
+    const now=measure(slice(seq,left,at),at),base=measure(slice(seq,left-60000,left),left);
+    const mask=compare(now,base);
+    return full?{now,base,mask}:mask;
+  }
+  function bounds(r,seg,end=r.activeMs){
+    return [seg===0?0:r.trace.pauses[seg-1]?.t??end,r.trace.pauses[seg]?.t??end];
+  }
+  function sample(seq,seg,at,start){
+    return [seg,T.round(at),...windows.map(sec=>point(seq,at,sec,start))];
+  }
+  function stream(r){
+    let segment=-1,next=0;
+    return end=>{
+      if(!r.trace?.study||!r.trace.keys.length||r.config.style==='free')return;
+      const seg=r.stats.breaks,start=bounds(r,seg,end)[0];
+      if(segment!==seg){segment=seg;next=start+70000}
+      if(end<next)return;
+      // Ограничиваем работу при долгом простое. Пропуск останется пропуском.
+      if(end-next>60000)next+=Math.floor((end-next)/step)*step;
+      const trace=r.trace;
+      let j=trace.keys.length-1;
+      while(j>=0&&trace.keys[j].seg===seg&&trace.keys[j].t>=next-121000)j--;
+      const prev=trace.keys[j];
+      const first=Math.max(0,(prev?.pos??1)-1),limit=trace.keys.at(-1).pos-first+1;
+      const seq=K.inspect(r,H.positions(r,limit)).filter(v=>v.seg===seg);
+      while(next<=end){
+        const row=sample(seq,seg,next,start);
+        if(row.slice(2).some(m=>m>=0))trace.study.forecasts.push(row);
+        next+=step;
+      }
+    };
+  }
+  function replay(r,seq){
+    const rows=[];
+    for(const [seg,list] of K.split(seq,v=>v.seg)){
+      const [start,end]=bounds(r,seg);
+      // Проходим только по сетке рядом с событиями, даже в повреждённо длинной записи.
+      const ticks=new Set();
+      for(const v of list){
+        const t=start+(Math.floor((v.t-start)/step)+1)*step;
+        for(let i=0;i<12;i++){
+          const at=t+i*step;
+          if(at>end)break;
+          if(at>=start+70000)ticks.add(at);
+        }
+      }
+      for(const at of ticks){
+        const row=sample(list,seg,at,start);
+        if(row.slice(2).some(m=>m>=0))rows.push(row);
+      }
+    }
+    return rows;
+  }
+  function audit(rows,seqs=rows.map(r=>K.inspect(r)),source='auto'){
+    const empty=()=>({n:0,yes:0,hit:0,miss:0,quiet:0,falseAlarm:0,censored:0,replay:0,live:0});
+    const checks=windows.map(empty),combined=empty(),episodes=[],marks=[];
+    function score(s,m,outcome,live){
+      if(m<0)return;
+      if(outcome===null){s.censored++;return}
+      s.n++;s[live?'live':'replay']++;
+      const call=pop(m)>=2;
+      if(call)s.yes++;
+      s[call?(outcome?'hit':'falseAlarm'):(outcome?'miss':'quiet')]++;
+    }
+    for(const [i,r] of rows.entries()){
+      if(!K.valid(r))continue;
+      const seq=seqs[i],parts=K.split(seq,v=>v.seg);
+      const bursts=H.bursts(seq.map(v=>v.p));
+      const live=Array.isArray(r.trace.study?.forecasts);
+      if(source==='live'&&!live||source==='replay'&&live)continue;
+      const points=live?r.trace.study.forecasts:replay(r,seq);
+      const starts=new Map();
+      for(const b of bursts){
+        const seg=b.items[0].e.seg,start=bounds(r,seg)[0],items=parts.get(seg);
+        if(!starts.has(seg))starts.set(seg,[]);
+        starts.get(seg).push(b.at);
+        episodes.push({id:r.sessionId,i:b.i,t:b.at,n:b.items.length,live,
+          before:windows.map(sec=>point(items,b.at,sec,start,true))});
+      }
+      for(const [seg,at,...mask] of points){
+        const end=bounds(r,seg)[1];
+        const started=(starts.get(seg)||[]).some(t=>t>=at&&t<at+step);
+        // Ошибка у правого края может оказаться началом ещё не завершившейся
+        // серии. Для отрицательного ответа ей тоже даём полные пять секунд.
+        const open=at+2*step>end&&!started&&slice(parts.get(seg)||[],at,at+step).some(v=>v.bad&&v.t+step>end);
+        const result=at+step>end||open?null:started;
+        for(const [j,x] of mask.entries())score(checks[j],x,result,live);
+        const best=mask.reduce((a,b)=>a<0||pop(b)>pop(a)?b:a,-1);
+        score(combined,best,result,live);
+        if(pop(best)>=2)marks.push({id:r.sessionId,seg,at,live,mask,result});
+      }
+    }
+    return {windows,combined,checks,episodes,marks};
+  }
+  return {windows,factors,pop,alerts,measure,compare,point,stream,replay,audit};
+})(typeof module!=='undefined'&&module.exports?require('./kinetics.js'):Kinetics,
+   typeof module!=='undefined'&&module.exports?require('./chronicle.js'):Chronicle,
+   typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt);
+if(typeof module!=='undefined'&&module.exports)module.exports=Watch;
+
+
+/* История слов и карта движений. Знакомство считается в момент показа
+   уже набранной цели. Чужое будущее не превращает первую встречу в повтор. */
+const Fluency=((T,K,M)=>{
+  const states=[
+    ['few','Мало данных'],['hard','Повторяется трудность'],['variable','Нестабильно'],
+    ['familiar','Знакомый контекст'],['steady','В разных условиях'],['retained','После перерыва']
+  ];
+  const hits=a=>a.reduce((s,v)=>s+(v.bad?1:0),0);
+  function unique(rows){
+    const d=new Map();
+    for(const r of rows){
+      const prev=d.get(r.sessionId);
+      if(!prev||(r.updatedAt||r.endedAt)>(prev.updatedAt||prev.endedAt))d.set(r.sessionId,r);
+    }
+    return [...d.values()].sort((a,b)=>a.startedAt.localeCompare(b.startedAt)||a.sessionId.localeCompare(b.sessionId));
+  }
+  function units(r,seq,visits=new Map()){
+    const day=M.dayKey(r.startedAt),start=Date.parse(r.startedAt),all=[];
+    const tokens=T.course.material(r.config.subset);
+    const last=r.trace.keys.at(-1);
+    const type=k=>!K.printed(k)?0:/[0-9a-z_а-яё]/iu.test(k)?1:2;
+    const byType=new Map(),byZone=new Map();
+    for(const v of seq){
+      v.day=day;v.zone=!K.printed(v.want)?'space':v.start?'start':'body';
+      v.phase=v.t<(r.activeMs||last?.t)/2?'begin':'end';
+      if(!v.clean||v.selected)continue;
+      for(const [map,key] of [[byZone,v.zone],[byType,v.type+v.zone]]){
+        if(!map.has(key))map.set(key,[]);
+        map.get(key).push(v.dt);
+      }
+    }
+    for(const map of [byZone,byType])for(const [k,a] of map)map.set(k,a.length>=12?K.mid(a):null);
+    for(const v of seq){
+      v.ref=byType.get(v.type+v.zone)||byZone.get(v.zone)||null;
+      v.ratio=v.ref&&v.clean?v.dt/v.ref:null;
+    }
+    let from=0;
+    while(from<seq.length){
+      const a=seq[from],g=a.p.group;
+      if(!g||!a.word||!K.printed(a.want)){from++;continue}
+      let to=from+1;
+      while(to<seq.length&&seq[to].p.group===g&&seq[to].word&&K.printed(seq[to].want)&&
+        (!tokens||type(seq[to].want)===type(a.want)))to++;
+      const offset=a.p.e.pos-g.pos;
+      let end=offset;
+      while(end<g.text.length&&K.printed(g.text[end])&&(!tokens||type(g.text[end])===type(a.want)))end++;
+      const token=g.text.slice(offset,end),key=token;
+      const prev=visits.get(key),items=seq.slice(from,to),z=items.at(-1);
+      const complete=to-from===token.length&&z.p.end.key===z.want&&a.seg===z.p.end.seg&&
+        (offset===0||!K.printed(g.text[offset-1])||tokens&&type(g.text[offset-1])!==type(a.want));
+      const seen=prev?.count||0,at=start+a.p.e.wall;
+      const unit={token,type:a.type,day,at,seen,prior:prev?.last??null,gapDays:prev?(Date.parse(day)-Date.parse(prev.day))/86400000:null,
+        selected:a.selected,complete,n:items.length,bad:hits(items),id:r.sessionId,pos:a.p.e.pos,i:a.p.i,
+        duration:complete?T.round(z.p.end.t-a.t):null,ms:complete?K.mid(items.slice(1).filter(x=>x.clean).map(x=>x.dt)):null};
+      for(const v of items){
+        v.token=token;v.offset=v.i-a.i;v.seen=seen;v.novel=!seen;v.complete=complete;v.priorAt=unit.prior;
+      }
+      all.push(unit);
+      if(complete)visits.set(key,{count:seen+1,day,last:at});
+      // В длинном задании генератор выбирает целую строку, иногда несколько
+      // строк кода. У неё своя история поверх истории отдельных лексем.
+      if(tokens&&offset===0&&token.length!==g.text.length){
+        const tail=seq[from+g.text.length-1];
+        if(tail?.p.group===g&&tail.p.end.key===tail.want&&tail.p.end.seg===a.seg)
+          visits.set(g.text,{count:(visits.get(g.text)?.count||0)+1,day,last:at});
+      }
+      from=to;
+    }
+    return all;
+  }
+  // Для давних подходов достаточно последнего момента и числа встреч
+  // каждого слова. Полные списки событий не удерживаем в кэше.
+  const past=new WeakMap();
+  function remember(r,visits){
+    if(!past.has(r)){
+      const once=new Map();
+      units(r,K.inspect(r),once);
+      past.set(r,once);
+    }
+    for(const [key,v] of past.get(r))visits.set(key,{...v,count:(visits.get(key)?.count||0)+v.count});
+    return visits;
+  }
+  function data(rows,history=rows,mode='plain'){
+    const shown=unique(rows).filter(K.valid),ids=new Set(shown.map(r=>r.sessionId));
+    const visits=new Map(),seqs=[],words=[],sessions=[],latest=shown.at(-1);
+    const ref=shown[0],usable=r=>!!latest&&K.valid(r)&&r.config.lang===ref.config.lang&&r.technique===ref.technique&&
+      (r.startedAt<latest.startedAt||r.startedAt===latest.startedAt&&r.sessionId<=latest.sessionId);
+    const records=unique(history.concat(shown)).filter(usable);
+    for(const r of records){
+      if(!ids.has(r.sessionId)){remember(r,visits);continue}
+      const seq=K.inspect(r),groups=units(r,seq,visits);
+      seqs.push(seq);sessions.push(r);
+      for(const g of groups)if(K.eligible(g,mode))words.push(g);
+    }
+    return {sessions,seqs,words,visits,mode,items:seqs.flat().filter(v=>K.eligible(v,mode)),
+      total:rows.length,traced:seqs.length,known:records.length};
+  }
+  function lexicon(units){
+    const out=[];
+    for(const [token,rows] of K.split(units.filter(x=>x.complete),v=>v.token)){
+      const a=rows[0],b=rows.at(-1);
+      const days=K.split(rows,v=>v.day);
+      out.push({token,type:b.type,shown:rows.length,visits:b.seen+1,days:days.size,
+        first:a.seen===0?a:null,earliest:a,last:b,initial:K.mid(rows.filter(v=>!v.seen).map(v=>v.ms)),
+        recent:K.mid(rows.slice(-3).map(v=>v.ms)),bad:rows.filter(v=>v.bad).length,
+        later:rows.find(v=>v.gapDays>=1)||null,rows});
+    }
+    return out.sort((a,b)=>b.shown-a.shown||b.bad-a.bad||b.last.at-a.last.at);
+  }
+  function movement(v,width,seq){
+    const i=v.i;
+    if(i+1<width)return null;
+    if(width===1)return {...v,label:v.want,source:v,ms:v.clean?v.dt:null};
+    const a=seq[i-width+1];
+    if(a.seg!==v.seg)return null;
+    let label='',clean=true,base=0;
+    for(let j=i-width+1;j<=i;j++){
+      const b=seq[j];
+      if(b.selected!==v.selected)return null;
+      if(b.bad||j>i-width+1&&!b.clean)clean=false;
+      if(j>i-width+1)base=b.ref&&base!=null?base+b.ref:null;
+      label+=b.want;
+    }
+    const ms=clean?T.round(v.t-a.t):null;
+    return {label,source:v,day:v.day,phase:v.phase,r:v.r,token:v.token,type:v.type,novel:v.novel,ms,
+      ratio:ms!=null&&base?ms/base:null,bad:v.bad,selected:v.selected,
+      prev:a.prev,next:v.next,seen:v.seen,complete:v.complete};
+  }
+  function collect(d,width=1,filter=''){
+    const map=new Map();
+    if(!Number.isInteger(width)||width<1||width>5)return map;
+    for(const seq of d.seqs)for(const v of seq){
+      if(!K.eligible(v,d.mode)||filter&&filter.at(-1)!==v.want)continue;
+      const x=movement(v,width,seq);
+      if(!x||!x.label.trim()&&x.label.length>1||filter&&filter!==x.label)continue;
+      if(!map.has(x.label))map.set(x.label,[]);
+      map.get(x.label).push(x);
+    }
+    return map;
+  }
+  function mini(a){
+    const ms=a.map(v=>v.ms).filter(Number.isFinite);
+    return {n:a.length,bad:hits(a),timed:ms.length,ms:K.mid(ms),p90:K.mid(ms,.9)};
+  }
+  function grade(label,arr){
+    const raw=mini(arr),{n,bad,timed,ms,p90}=raw,threshold=label.length===1?8:5;
+    const dt=arr.map(x=>x.ms).filter(Number.isFinite);
+    const rel=arr.map(x=>x.ratio).filter(Number.isFinite);
+    const ratio=K.mid(rel.map(v=>v*100)),noise=K.mad(dt,ms);
+    const contexts=new Set(arr.filter(v=>v.complete&&v.token).map(v=>v.token));
+    const starts=mini(arr.filter(v=>v.phase==='begin')),ends=mini(arr.filter(v=>v.phase==='end'));
+    const hidden=mini(arr.filter(v=>!v.r.hintsUsed)),visible=mini(arr.filter(v=>v.r.hintsUsed));
+    const fresh=mini(arr.filter(v=>v.novel&&v.complete)),seen=mini(arr.filter(v=>v.seen>0&&v.complete));
+    const days=[...K.split(arr,v=>v.day)].map(([day,a],i)=>({day,...mini(a),ordinary:a.every(v=>!v.selected)}));
+    const neighbours=new Set(arr.map(v=>(v.prev||' ')+(v.next||' ')));
+    const checks=arr.every(v=>!v.selected)&&arr.every(v=>!['probe','pairs','exact'].includes(v.r.config.style));
+    const troublesome=bad>=2&&bad/n>=.075||rel.length>=threshold&&ratio>125;
+    const stable=n>=threshold&&timed>=threshold&&ms>0&&bad/n<=.05&&noise/ms<=.35&&p90/ms<=1.90;
+    const variety=contexts.size>=3&&neighbours.size>=2;
+    const ok=v=>v.n>=3&&v.bad/v.n<=.1;
+    const across=ok(starts)&&ok(ends);
+    const last=days.at(-1);
+    const breakDays=last&&days.length>1?(Date.parse(last.day)-Date.parse(days.at(-2).day))/86400000:0;
+    const prior=days.length>1?mini(arr.filter(v=>v.day!==last.day)):null;
+    const kept=breakDays>=3&&ok(last)&&last.timed>=3&&prior.timed>=3&&ok(prior)&&last.ms<=prior.ms*1.2;
+    let state=0;
+    if(n>=threshold){
+      if(troublesome)state=1;
+      else if(timed>=threshold){
+        if(!stable)state=2;
+        else if(!checks||!variety||!across||!ok(fresh))state=3;
+        else state=kept&&ok(hidden)?5:4;
+      }
+    }
+    return {label,...raw,state,ratio,mad:noise,contexts:contexts.size,neighbours:neighbours.size,
+      checks,stable,variety,across,hidden,visible,starts,ends,fresh,seen,days,breakDays,prior};
+  }
+  function grades(d,width=1,filter=''){
+    return [...collect(d,width,filter)].map(([label,v])=>grade(label,v));
+  }
+  // Различаем начало слова, работу внутри него, отдельные пары и группы.
+  function entries(items){
+    const out=[];
+    for(const [type,a] of K.split(items.filter(v=>v.start&&v.after===' '),v=>v.type)){
+      for(const [key,v] of K.split(a,x=>x.want)){
+        const other=a.filter(x=>x.want!==key),here=K.describe(v),base=K.describe(other);
+        const gap=here.gap!=null&&base.gap!=null?here.gap-base.gap:null;
+        out.push({type,key,here,base,gap});
+      }
+    }
+    return out.sort((a,b)=>(b.gap||0)-(a.gap||0));
+  }
+  return {unique,units,remember,data,lexicon,states,mini,movement,grade,collect,grades,entries};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./kinetics.js'):Kinetics,
+   typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics);
+if(typeof module!=='undefined'&&module.exports)module.exports=Fluency;
+
+
+/* Проверка пользы подбора. Назначение фиксируется до первого нажатия.
+   Ответы берём только из обычного материала. Пропущенный день не равен нулю. */
+const Learning=((T,K,F,M,A)=>{
+  const methods={familiar:'Знакомое окружение',varied:'Редкое окружение'};
+  const windows={next:'Ближайшая встреча',later:'Через 2–5 минут',tomorrow:'На следующий день',week:'Через 7 дней',novel:'В новых словах'};
+  const date=t=>Math.round(Date.parse(M.dayKey(t)+'T00:00:00Z')/86400000);
+  const profile=r=>JSON.stringify([r.config.lang,r.config.subset,r.config.style,r.config.groups,r.technique,r.limitSec,r.hintsUsed]);
+  const marked=(word,label)=>word.includes(label);
+  const keyset=a=>new Set([...a]);
+  // Целевой показ происходит в слове или в целой строке текста.
+  // Пары и случайные группы не могут служить для него ни фоном, ни проверкой.
+  const natural=v=>['words','prose','code'].includes(v.type)&&v.complete&&v.source.offset>=v.label.length-1;
+  function observed(rows){
+    const valid=rows.filter(r=>K.valid(r)&&r.stats.first>=10&&r.activeMs>=5000);
+    return F.data(valid,valid);
+  }
+  function summary(items){
+    const n=items.length,bad=items.filter(v=>v.bad).length;
+    const ms=items.map(v=>v.ms).filter(Number.isFinite);
+    return {n,bad,timed:ms.length,ms:K.mid(ms)};
+  }
+  const outside=(v,arms)=>!v.selected&&!v.start&&K.printed(v.want)&&v.complete&&
+    ['words','code','prose'].includes(v.type)&&!arms.some(k=>k.includes(v.want));
+  function background(items){
+    return summary(items.map(v=>({bad:v.bad,ms:v.clean?v.dt:null})));
+  }
+  function pool(data,c,visits,priorities){
+    const choices=[];
+    const vocabulary=T.words(c.lang,c.subset);
+    if(!['mix','words'].includes(c.style)||!data.items.length)return choices;
+    for(const n of [1,2])for(const [key,entries] of F.collect(data,n)){
+      const arr=entries.filter(natural);
+      if(/\s/.test(key)||arr.length<(n===1?10:7)||!A.feasible(c,key))continue;
+      const m=summary(arr),p=priorities?.get(key);
+      const ratios=arr.filter(v=>v.ratio!=null).map(v=>v.ratio*100);
+      const f=K.mid(ratios);
+      if(m.timed<5||!(m.ms>0)||f==null||!((m.bad>=2&&m.bad/m.n>=.05)||f>120||p?.score>0))continue;
+      const options=vocabulary.filter(w=>w.length>key.length&&marked(w,key));
+      if(options.length<2)continue;
+      choices.push({key,options,weight:p?.score||0,baseline:m,ratio:f,rate:m.bad/m.n});
+    }
+    return choices.sort((a,b)=>b.weight-a.weight).slice(0,32);
+  }
+  function candidates(c,items,visits,avoided=new Set()){
+    const pairs=[],allWords=T.words(c.lang,c.subset);
+    const available=word=>![...avoided].some(k=>marked(word,k));
+    const bank=allWords.filter(available);
+    for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+      const a=items[i],b=items[j];
+      if(a.key.length!==b.key.length||avoided.has(a.key)||avoided.has(b.key)||
+        [...a.key].some(k=>keyset(b.key).has(k)))continue;
+      const diff=Math.abs(a.rate-b.rate),tempo=Math.max(a.ratio,b.ratio)/Math.max(1,Math.min(a.ratio,b.ratio));
+      const support=Math.max(a.baseline.n,b.baseline.n)/Math.min(a.baseline.n,b.baseline.n);
+      if(diff>.08||tempo>1.4||support>4)continue;
+      const room=bank.filter(w=>!w.includes(a.key)&&!w.includes(b.key)).length;
+      if(room<Math.max(2,allWords.length*.25))continue;
+      const words=(x,y)=>x.options.filter(w=>!marked(w,y.key)&&available(w));
+      const choices=[words(a,b),words(b,a)];
+      if(choices.some(x=>x.length<2||!x.some(w=>visits.has(w))||
+        new Set(x.map(w=>visits.get(w)?.count||0)).size<2))continue;
+      pairs.push({a,b,choices,room:room/allWords.length,dist:diff*5+tempo-1+Math.log(support)*.18});
+    }
+    return pairs.sort((a,b)=>a.dist-b.dist);
+  }
+  function assign(c,data,visits,priorities,rand=Math.random,avoided=new Set()){
+    const matches=candidates(c,pool(data,c,visits,priorities),visits,avoided);
+    if(!matches.length)return null;
+    const best=matches[Math.floor(rand()*Math.min(3,matches.length))];
+    const reverse=rand()<.5,a=reverse?best.b:best.a,b=reverse?best.a:best.b;
+    const method=rand()<.5?'familiar':'varied';
+    // Две вставки допустимы, только когда у обеих сторон есть выбор
+    // между двумя более знакомыми и двумя менее знакомыми примерами.
+    const maxDose=best.choices.every(words=>{
+      const counts=words.map(w=>visits.get(w)?.count||0).sort((a,b)=>a-b);
+      return counts.length>=4&&counts[1]<counts.at(-2);
+    })?2:1;
+    const dose=rand()<.5?1:maxDose;
+    const bank=best.choices[+reverse].map(word=>({word,n:visits.get(word)?.count||0,tie:rand()}));
+    bank.sort((x,y)=>(method==='familiar'?y.n-x.n:x.n-y.n)||x.tie-y.tie);
+    // До недели защищаем не более одной пары переходов в этих условиях.
+    // Не ограничиваем на неделю целые буквы, частые ошибки и узкий словарь.
+    const weekly=!avoided.size&&a.key.length===2&&Math.max(a.rate,b.rate)<=.15&&best.room>=.6;
+    const rest=background(data.items.filter(v=>outside(v,[a.key,b.key])));
+    return {train:a.key,control:b.key,method,dose,words:bank.slice(0,dose).map(x=>x.word),
+      ...(weekly?{protectDays:7}:{}),
+      ...(rest.timed>=5&&rest.ms>0?{background:rest}:{}),
+      before:[a.baseline,b.baseline],seen:bank.slice(0,dose).map(x=>x.n)};
+  }
+  function metric(before,after){
+    if(!before?.n||!after?.n)return null;
+    return {accuracy:100*(before.bad/before.n-after.bad/after.n),
+      pace:before.ms>0&&after.ms!=null?100*(1-after.ms/before.ms):null};
+  }
+  function compare(trial,pair){
+    const [a,b]=trial.before.map((v,i)=>metric(v,pair[i]));
+    if(!a||!b)return null;
+    return {accuracy:a.accuracy-b.accuracy,pace:a.pace==null||b.pace==null?null:a.pace-b.pace};
+  }
+  // Для годовой истории разбираем первичные события по одному подходу.
+  // Сохраняем только необходимые движения, короткую сводку показа и фон.
+  function exposure(r,seq){
+    const trial=r.trace.study?.trial;
+    if(!trial)return null;
+    const targets=r.trace.groups.filter(g=>g.strategy==='trial'),last=targets.at(-1);
+    const starts=targets.map(g=>seq[g.pos]?.t),start=starts[0];
+    const end=last?seq[last.pos+last.text.length-1]?.p.end.t:null;
+    const finished=targets.filter(g=>{
+      const stop=seq[g.pos+g.text.length-1];
+      return stop?.p.end.key===g.text.at(-1)&&seq[g.pos]?.seg===stop.p.end.seg;
+    }).length;
+    const arms=[trial.train,trial.control];
+    const others=seq.filter(v=>!v.selected&&K.printed(v.want)&&!arms.some(k=>k.includes(v.want)));
+    const other=list=>({n:list.length,bad:list.filter(v=>v.bad).length,ms:K.mid(list.filter(v=>v.clean).map(v=>v.dt))});
+    const before=other(others.filter(v=>v.t<start)),after=other(others.filter(v=>end!=null&&v.t>end));
+    return {starts,delivered:targets.length,finished,end,before,after};
+  }
+  function sampleIndex(all,plans,bySeries,days){
+    const indexed=new Map(),needed=new Map(),books=new Map();
+    const family=r=>r.config.lang+'/'+r.technique;
+    for(const plan of plans){
+      const {train,control,background}=plan.trace.study.trial;
+      const day=days.get(plan),name=family(plan);
+      if(!books.has(name))books.set(name,{visits:new Map(),to:day+7});
+      else books.get(name).to=day+7;
+      for(const r of bySeries.get(profile(plan))){
+        if(r!==plan&&![1,7].includes(days.get(r)-day))continue;
+        if(!needed.has(r))needed.set(r,{keys:new Set(),rest:false});
+        const job=needed.get(r);
+        job.keys.add(train).add(control);
+        if(r!==plan&&background)job.rest=true;
+      }
+    }
+    for(const r of all){
+      const book=books.get(family(r));
+      if(!book||days.get(r)>book.to)continue;
+      const job=needed.get(r);
+      if(!job){F.remember(r,book.visits);continue}
+      const seq=K.inspect(r),byKey=new Map(),rest=[];
+      F.units(r,seq,book.visits);
+      for(const v of seq){
+        if(v.selected||!v.complete)continue;
+        const pos=v.p.e.pos;
+        if(job.rest&&outside(v,[]))rest.push({pos,want:v.want,bad:v.bad,ms:v.clean?v.dt:null});
+        for(const k of [1,2]){
+          const label=k===1?v.want:v.prev&&v.prev+v.want;
+          if(!label||!job.keys.has(label))continue;
+          const x=F.movement(v,k,seq);
+          if(!x||!natural(x))continue;
+          if(!byKey.has(label))byKey.set(label,[]);
+          byKey.get(label).push({bad:x.bad,ms:x.ms,novel:x.novel,t:v.t,pos});
+        }
+      }
+      indexed.set(r,{byKey,rest,shown:exposure(r,seq)});
+    }
+    return indexed;
+  }
+  // При оценке различия используем фиксированные окна и одну пару на подход.
+  // Результат в новых словах означает первое появление целиком, а не первое за день.
+  function evaluate(rows,selected=rows){
+    const ids=new Set(selected.map(r=>r.sessionId));
+    const all=F.unique(rows).filter(r=>K.valid(r)&&r.config.style!=='free');
+    const plans=all.filter(r=>ids.has(r.sessionId)&&r.trace.study?.trial);
+    if(!plans.length)return [];
+    const bySeries=K.split(all,profile),days=new Map(all.map(r=>[r,date(r.startedAt)]));
+    const index=sampleIndex(all,plans,bySeries,days);
+    return plans.map(r=>{
+      const trial=r.trace.study.trial,arms=[trial.train,trial.control],day=days.get(r);
+      const {starts,delivered,finished,end,before,after}=index.get(r).shown;
+      const start=starts[0];
+      const same=bySeries.get(profile(r));
+      const current=r.trace.study;
+      const changed=current.technique!==r.technique||current.hints!==r.hintsUsed||r.trace.actions.some(x=>x.kind==='hintOn'||x.kind==='hintOff');
+      const contaminated=r.trace.groups.some(g=>g.focus&&g.strategy!=='trial'&&arms.some(label=>marked(g.text,label)));
+      const ok=!changed&&!contaminated&&start!=null&&finished===trial.dose;
+      const status=changed?'Условия изменены':contaminated?'Дополнительный подбор':finished!==trial.dose?'Часть показов пропущена':'Показы завершены';
+      const follow={},controls={};
+      const extra=all.find(q=>q.startedAt>r.startedAt&&q.config.lang===r.config.lang&&days.get(q)<=day+7&&
+        q.trace.groups.some(g=>g.focus&&arms.some(k=>marked(g.text,k))));
+      for(const name of Object.keys(windows)){
+        const delay=name==='week'?7:name==='tomorrow'?1:0;
+        const validFollow=q=>!q.trace.actions.some(x=>x.kind==='hintOn'||x.kind==='hintOff');
+        const future=delay?same.filter(q=>days.get(q)===day+delay&&validFollow(q)):[r];
+        // Обрываем обе шкалы на первой дополнительной вставке с любой
+        // из двух целей. Поздняя вставка не отменяет уже полное окно.
+        const firstTarget=delay&&extra&&days.get(extra)<=day+delay?extra:null;
+        const stopAt=firstTarget?firstTarget.trace.groups.find(g=>g.focus&&arms.some(k=>marked(g.text,k))).pos:null;
+        const beforeStop=(q,v)=>!firstTarget||q.startedAt<firstTarget.startedAt||q===firstTarget&&v.pos<stopAt;
+        if(delay&&trial.background){
+          const compareOther=summary(future.flatMap(q=>index.get(q).rest.filter(v=>
+            !arms.some(k=>k.includes(v.want))&&beforeStop(q,v))));
+          const enough=[trial.background,compareOther].every(v=>v.n>=30&&v.timed>=20);
+          controls[name]={sample:compareOther,change:enough?metric(trial.background,compareOther):null};
+        }
+        const pair=arms.map(label=>{
+          const list=[];
+          for(const q of future){
+            const match=index.get(q).byKey.get(label)||[];
+            if(firstTarget&&q.startedAt>firstTarget.startedAt)break;
+            for(const v of match){
+              if(q===firstTarget&&v.pos>=stopAt)break;
+              if(!delay&&(v.t<=end||end==null))continue;
+              if(name==='later'&&(v.t-end<120000||v.t-end>=300000))continue;
+              if(name==='novel'&&!v.novel)continue;
+              list.push(v);
+              if(name==='next'||list.length===20)break;
+            }
+            if(list.length>=20||name==='next'&&list.length)break;
+          }
+          return summary(list);
+        });
+        const mixed=!!firstTarget&&pair.some(v=>v.n<5||v.timed<4);
+        follow[name]={pair,mixed,delta:ok&&!mixed?compare(trial,pair):null};
+      }
+      const side={before,after,background:trial.background||null,controls};
+      return {id:r.sessionId,started:r.startedAt,method:trial.method,dose:trial.dose,train:trial.train,control:trial.control,
+        protectDays:trial.protectDays??1,extraAt:extra?.startedAt??null,
+        words:trial.words,baseline:trial.before,seen:trial.seen,day:M.dayKey(r.startedAt),starts,delivered,finished,status,ok,follow,side};
+    });
+  }
+  // Редкие эксперименты, пропущенные дни и цензурированные окна не меняют
+  // веса. Долговременная оценка строится только на последующих днях.
+  function effect(records,method,dose=null){
+    const unique=new Map(records.map((r,i)=>[r.id??i,r]));
+    const eligible=[...unique.values()].filter(v=>v.ok&&v.method===method&&(!dose||v.dose===dose));
+    const events=[];
+    for(const r of eligible){
+      const follow=[r.follow.week,r.follow.tomorrow].find(v=>v.delta&&v.pair.every(x=>x.n>=5&&x.timed>=4));
+      if(!follow||!Number.isFinite(follow.delta.pace))continue;
+      const side=r.side?.controls?.[follow===r.follow.week?'week':'tomorrow']?.change;
+      events.push({day:r.day,a:follow.delta.accuracy,p:follow.delta.pace,
+        spill:side?side.accuracy<=-2||side.pace<=-10:null});
+    }
+    const n=events.length,days=new Set(events.map(v=>v.day)).size;
+    const acc=K.mid(events.map(v=>v.a)),pace=K.mid(events.map(v=>v.p));
+    const up=events.filter(v=>v.a>=0&&v.p>=-2&&(v.a>=2||v.p>=5)).length;
+    const down=events.filter(v=>v.a<=0&&v.p<=2&&(v.a<=-2||v.p<=-5)).length;
+    const enough=n>=8&&days>=3,better=up>=n*.7&&acc>=0&&pace>=-2,worse=down>=n*.7&&acc<=0&&pace<=2;
+    const observed=events.filter(v=>v.spill!=null).length,spill=events.filter(v=>v.spill).length;
+    // Устойчивое ухудшение фона запрещает усиливать метод, но само по себе
+    // не доказывает, что виновата именно вставка.
+    const hold=observed>=4&&spill>=observed*.5;
+    const weight=!enough?1:better&&!hold?1.12:worse?.88:1;
+    return {n,days,acc,pace,up,down,weight,enough,observed,spill,hold};
+  }
+  function policy(records){
+    return Object.fromEntries(Object.keys(methods).map(name=>{
+      const total=effect(records,name),one=effect(records,name,1),two=effect(records,name,2);
+      const limit=one.enough&&two.enough?(two.weight>one.weight?3:one.weight>two.weight?1:2):2;
+      return [name,{...total,one,two,limit}];
+    }));
+  }
+  return {methods,windows,profile,observed,pool,candidates,assign,summary,compare,evaluate,effect,policy};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./kinetics.js'):Kinetics,
+   typeof module!=='undefined'&&module.exports?require('./fluency.js'):Fluency,
+   typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics,
+   typeof module!=='undefined'&&module.exports?require('./adaptive.js'):Adapt);
+if(typeof module!=='undefined'&&module.exports)module.exports=Learning;
+
+
+/* Связь измерений с генератором. Планирование не меняет ни одного
+   уже начатого примера. Особые проверки используют общий бюджет вставок. */
+const Coach=((T,H,K,F,P,L,A,R)=>{
+  const cache=new WeakMap();
+  const simple=v=>K.printed(v.want);
+  const eligible=(c,label)=>A.feasible(c,label)&&(c.style!=='words'||A.possibleWords(c,label).length);
+  const day=r=>R.dayNumber(r.startedAt);
+  function signals(c,d,layer,scale=1){
+    const list=d.items.filter(simple),out=[],parts=new Map(),states=new Map();
+    function keep(strategy,label,score,extra={}){
+      if(!eligible(c,label)||!(score>0))return;
+      if((extra.type==='groups'&&c.style==='words')||
+        (extra.type==='words'&&(c.style==='groups'||c.subset==='switch')))return;
+      if(extra.type==='words'&&!A.possibleWords(c,label).length)return;
+      out.push({strategy,label,score:score*scale,layer,...extra});
+    }
+    for(const by of ['next','prev'])for(const v of K.contrasts(list,by)){
+      if(v.ready)keep(by==='next'?'ahead':'echo',v.label,1.1+Math.min(.9,5*v.delta),{target:v.want,type:v.type,hits:v.hits,n:v.n,control:v.control,other:v.other});
+    }
+    for(const {key,type,here:a,base:b,gap} of F.entries(list)){
+      if(type==='pairs'||a.gapN<6||b.gapN<12||!(b.gap>0)||gap<100||a.gap<b.gap*1.35)continue;
+      keep('entry',' '+key,.6+Math.min(1,gap/b.gap),{type,n:a.gapN,gap:a.gap,base:b.gap,target:key});
+    }
+    for(const v of K.paths(list)){
+      if(v.n<5||v.bad<2||v.bad/v.n<.10)continue;
+      const routes=v.routes.filter(g=>g.bad&&g.n>=2);
+      for(const pair of routes.slice(0,2))keep('reach',pair.label,.9+v.bad/v.n,
+        {target:v.to,hits:pair.bad,n:pair.n,from:v.from,to:v.to});
+    }
+    // Не штрафуем индивидуальную манеру удержания. Особенность времени
+    // усиливает только существующее затруднение на том же движении.
+    const cost=K.ledger(d.seqs);
+    const amounts=cost.rows.filter(v=>K.printed(v.key)&&v.first>=8);
+    const typical=K.mid(amounts.map(v=>(v.repair+v.approach+v.after+v.delay)/v.first));
+    const base=K.describe(list.filter(v=>!v.start));
+    for(const [k,values] of K.split(list,v=>v.want)){
+      if(values.length<8)continue;
+      const x=K.describe(values.filter(v=>!v.start)),y=cost.rows.find(v=>v.key===k);
+      const signs=[];
+      if(y&&typical>0&&(y.repair+y.approach+y.after+y.delay)/y.first>=1.35*typical)signs.push('cost');
+      if(x.timed>=8&&base.hold>0&&x.hold>=base.hold*1.35)signs.push('hold');
+      if(x.gapN>=8&&base.gapN>=20&&x.overlap/x.gapN>base.overlap/base.gapN+.15)signs.push('overlap');
+      if(x.timed>=8&&x.median>0&&x.mad/x.median>.4&&x.p90>1.9*x.median)signs.push('spread');
+      if(x.fix>0&&x.bad>=3&&base.fix>0&&x.fix>base.fix*1.4)signs.push('repair');
+      for(const key of ['neighbor','row','order','back']){
+        const n=values.filter(v=>v.labels.includes(key)).length;
+        if(n>=3&&n/values.length>=.05)signs.push(key);
+      }
+      if(signs.length)parts.set(k,{signs,layer,factor:1+scale*Math.min(.2,.065*signs.length)});
+    }
+    // При разрыве между знакомыми и впервые увиденными словами/группами
+    // предлагаем знакомое движение в другом, по возможности новом слове.
+    // Новый этап не наследует высокую оценку из прежних упражнений.
+    // Дополнительный вес влияет только на уже существующий приоритет.
+    const pairs=F.collect(d,2);
+    if(layer!=='shared')for(const map of [F.collect(d,1),pairs]){
+      for(const [label,arr] of map)if(arr.length>=(label.length===1?8:5))
+        states.set(label,F.grade(label,arr).state);
+    }
+    for(const [label,arr] of pairs){
+      if(/\s/.test(label)||arr.length<10)continue;
+      for(const [type,part] of K.split(arr.filter(v=>v.complete),x=>x.type)){
+        const fresh=F.mini(part.filter(v=>v.novel)),known=F.mini(part.filter(v=>v.seen>0));
+        if(fresh.timed<5||known.timed<5||!(known.ms>0))continue;
+        if(fresh.ms>known.ms*1.3||fresh.bad/fresh.n-known.bad/known.n>=.1)
+          keep('transfer',label,.6+Math.min(.75,Math.max(0,fresh.ms/known.ms-1)),{type,n:fresh.n,fresh:fresh.ms,base:known.ms});
+      }
+    }
+    return {out,parts,states};
+  }
+  function model(c,p){
+    if(cache.has(p))return cache.get(p);
+    const cutoff=p.today-27;
+    const archive=F.unique(p.archive||p.rows.concat(p.shared.rows)).filter(K.valid);
+    const history=archive.filter(r=>r.technique===p.technique);
+    const exact=p.rows.filter(r=>K.valid(r)&&day(r)>=cutoff).slice(-6);
+    const local=F.data(exact,history);
+    const here=signals(c,local,'stage'),other=[];
+    const visits=new Map();
+    for(const r of history)F.remember(r,visits);
+    const recent=p.shared.rows.filter(r=>K.valid(r)&&day(r)>=cutoff);
+    for(const rows of K.split(recent,L.profile).values()){
+      const d=F.data(rows.slice(-6),history);
+      other.push(signals(c,d,'shared',.6));
+    }
+    const seen=new Set(here.out.map(v=>v.label));
+    const pool=[...here.out];
+    for(const shared of other.reverse()){
+      for(const x of shared.out){
+        if(seen.has(x.label)||p.records.get(x.label)?.last)continue;
+        pool.push(x);seen.add(x.label);
+      }
+      for(const [label,item] of shared.parts)if(!here.parts.has(label)&&!p.records.get(label)?.last)here.parts.set(label,item);
+    }
+    // Смена техники не даёт замер для зачёта. Дополнительный показ
+    // любой цели в другом режиме прерывает проверку эффекта.
+    const reports=L.evaluate(archive,p.rows);
+    const pending=reports.filter(r=>r.ok&&!r.extraAt&&p.today-R.dayNumber(r.started)<=r.protectDays).reverse();
+    const saved={pool,parts:here.parts,states:here.states,visits,local,policy:L.policy(reports),history,pending};
+    cache.set(p,saved);return saved;
+  }
+  function matched(c,label,visits,allow=()=>true){
+    const options=T.words(c.lang,c.subset).filter(w=>w.length>label.length&&allow(w));
+    let best=null,high=-Infinity;
+    for(const a of options.filter(w=>w.includes(label))){
+      const i=a.indexOf(label);
+      for(const b of options){
+        if(b.length!==a.length||b.includes(label)||b[i]!==a[i]||b.slice(0,i)!==a.slice(0,i))continue;
+        const score=10*i+Math.min(4,visits.get(a)?.count||0)+Math.min(4,visits.get(b)?.count||0);
+        if(score>high){high=score;best=[a,b]}
+      }
+    }
+    return best;
+  }
+  function make(c,p,prefs,run,pin='',rand=Math.random){
+    if(!A.activeIn(c)||!A.eligible(c))return null;
+    const purpose=P.profile(c,prefs.goal,prefs.mixWeights),base=model(c,p);
+    const policy=prefs.experiments?base.policy:L.policy([]);
+    const control=prefs.experiments&&run.trace&&!pin&&p.technique===run.technique;
+    const held=control?base.pending.find(r=>p.today-R.dayNumber(r.started)<=1):null;
+    const weekly=control?base.pending.find(r=>r.protectDays===7):null;
+    const avoid=new Set();
+    function protect(x){if(x){avoid.add(x.train);avoid.add(x.control)}}
+    protect(weekly);protect(held);
+    // Следующее сравнение может идти параллельно недельному. Проверяем
+    // целиком и специально предлагаемые слова, и сами цели следующей пары.
+    const trial=control&&!held?L.assign(c,base.local,base.visits,p.priorities,rand,avoid):null;
+    protect(trial);
+    const allow=word=>![...avoid].some(k=>word.includes(k));
+    const queued=new Map(),usage=new Map(),retired=new Set();
+    let special=base.pool,extra=base.parts,states=base.states,last=0,doses=0,nextTrial=4,pair=null;
+    function update(){
+      if(!run.trace||run.stats.first<16||last===run.stats.presses)return;
+      last=run.stats.presses;
+      const seq=K.inspect(run,H.positions(run,540));
+      const words=F.units(run,seq,new Map(base.visits));
+      const items=seq.filter(v=>!v.selected),live=signals(c,{items,seqs:[seq],words,mode:'plain'},'live');
+      const suspects=new Set(live.out.map(x=>x.label));
+      special=[...live.out];
+      for(const x of base.pool){
+        if(suspects.has(x.label)||retired.has(x.label))continue;
+        const n=items.filter(v=>x.strategy==='entry'?v.start&&v.want===x.target&&v.type===x.type:
+          x.strategy==='ahead'?v.want===x.target&&v.next===x.label[1]&&v.type===x.type:
+          x.strategy==='echo'?v.want===x.target&&v.prev===x.label[0]&&v.type===x.type:
+          x.strategy==='reach'?v.move?.route===x.label:v.prev+v.want===x.label).length;
+        if(n>=8)retired.add(x.label);else special.push({...x,score:x.score*(1-n/10)});
+      }
+      extra=new Map(base.parts);states=new Map(base.states);
+      for(const [label,part] of live.parts)extra.set(label,part);
+      for(const [label,state] of live.states){
+        states.set(label,state);
+        if(state>=4&&label.length===1&&!live.parts.has(label))extra.delete(label);
+      }
+    }
+    function method(label){
+      if(c.style==='groups'||c.subset==='switch'||!A.possibleWords(c,label).length)return null;
+      if(special.some(x=>x.strategy==='transfer'&&x.label===label))return 'varied';
+      const n=usage.get('method:'+label)||0;
+      const share=policy.familiar.weight/(policy.familiar.weight+policy.varied.weight);
+      return Math.round((n+1)*share)>Math.round(n*share)?'familiar':'varied';
+    }
+    function rank(rows){
+      const out=new Map();
+      for(const [key,v] of rows){
+        if(!allow(key))continue;
+        const add=extra.get(key.trim().at(-1)),how=method(key);
+        const bonus=how?policy[how].weight:1,state=states.get(key)??0;
+        const skill=[1,1.08,1.04,1,.93,.88][state];
+        const factors=add?.signs||[],weight=purpose.weight(key);
+        const score=v.score*weight*(add?.factor||1)*bonus*skill;
+        const decision={profile:Math.round(100*weight),state,features:factors,method:how,weight:bonus,
+          timing:Math.round(100*(add?.factor||1))};
+        out.set(key,{...v,score,features:factors,method:how,decision});
+      }
+      return out;
+    }
+    function prefer(options,how){
+      if(!how||!options.length)return null;
+      const rated=options.map(w=>({w,n:(base.visits.get(w)?.count||0)+(queued.get(w)||0),salt:rand()}));
+      rated.sort((a,b)=>(how==='familiar'?b.n-a.n:a.n-b.n)||a.salt-b.salt);
+      return rated[0].w;
+    }
+    function context(choice,recent){
+      const label=choice.label;
+      const options=A.possibleWords(c,label).filter(w=>!recent.includes(w)&&allow(w));
+      const added=T.course.additions(c.lang,c.subset);
+      const newRow=choice.layer==='shared'?options.filter(w=>[...added].some(k=>w.includes(k))):[];
+      const contrast=options.filter(w=>choice.confusedWith&&w.includes(choice.confusedWith));
+      const word=prefer(newRow.length?newRow:contrast.length&&rand()<.45?contrast:options,choice.method);
+      if(word)return {word,strategy:choice.method};
+      for(let tries=0;tries<4;tries++){
+        const fallback=A.context(c,label,recent,rand,choice.confusedWith,choice.layer==='shared');
+        if(fallback&&allow(fallback))return {word:fallback};
+      }
+      return null;
+    }
+    function checks(){
+      return special.filter(x=>allow(x.label)&&(usage.get(x.strategy+x.label)||0)<2)
+        .sort((a,b)=>b.score*purpose.weight(b.label)-a.score*purpose.weight(a.label));
+    }
+    function offer(index,recent){
+      if(trial&&doses<trial.dose&&index>=nextTrial){
+        const word=trial.words[doses++];
+        nextTrial=index+8;
+        return {word,focus:trial.train,why:'проверка',strategy:'trial',layer:'stage'};
+      }
+      if(pair){
+        const offer=pair;pair=null;
+        if(!recent.slice(-2).includes(offer.word)&&allow(offer.word))return offer;
+      }
+      if(index<(usage.get('checkAfter')||8))return null;
+      for(const x of checks()){
+        const id=x.strategy+x.label;
+        const matches=x.strategy==='ahead'&&x.type==='words'&&c.style!=='groups'&&c.subset!=='switch'?
+          matched(c,x.label,base.visits,allow):null;
+        let word=matches?.[0];
+        if(!word){
+          const cfg=x.type==='groups'?{...c,style:'groups'}:x.type==='words'?{...c,style:'words'}:c;
+          const choices=A.possibleWords(cfg,x.label).filter(w=>allow(w)&&!recent.includes(w));
+          word=prefer(choices,'varied')||A.context(cfg,x.label,recent,rand);
+          if(word&&x.type==='groups'&&K.material(c,word)!=='groups')continue;
+        }
+        if(!word||!allow(word)||recent.slice(-2).includes(word))continue;
+        if(matches)pair={word:matches[1],focus:x.target,layer:x.layer,why:'контекст',strategy:'contrast'};
+        usage.set(id,(usage.get(id)||0)+1);usage.set('checkAfter',index+(pair?16:12));
+        return {word,focus:x.label,layer:x.layer,why:'контекст',strategy:x.strategy};
+      }
+      return null;
+    }
+    function note(word,focus,strategy){
+      queued.set(word,(queued.get(word)||0)+1);
+      if(strategy==='familiar'||strategy==='varied')usage.set('method:'+focus,(usage.get('method:'+focus)||0)+1);
+    }
+    // После измеренного эффекта распределение двух способов меняется
+    // внутри общего лимита. Нейтральное состояние сохраняет чередование.
+    function frequency(choice){
+      if(!choice?.method)return 0;
+      const {weight,limit}=policy[choice.method];
+      return weight<1||limit===1?1:weight>1&&limit===3?-1:0;
+    }
+    return {purpose,trial,held:held||weekly||null,weekly,policy,allow,update,rank,context,checks,offer,note,frequency};
+  }
+  return {make,model,signals,matched};
+})(typeof module!=='undefined'&&module.exports?require('./engine.js'):Takt,
+   typeof module!=='undefined'&&module.exports?require('./chronicle.js'):Chronicle,
+   typeof module!=='undefined'&&module.exports?require('./kinetics.js'):Kinetics,
+   typeof module!=='undefined'&&module.exports?require('./fluency.js'):Fluency,
+   typeof module!=='undefined'&&module.exports?require('./purpose.js'):Purpose,
+   typeof module!=='undefined'&&module.exports?require('./learning.js'):Learning,
+   typeof module!=='undefined'&&module.exports?require('./adaptive.js'):Adapt,
+   typeof module!=='undefined'&&module.exports?require('./memory.js'):Recall);
+if(typeof module!=='undefined'&&module.exports)module.exports=Coach;
+
+
+/* Сводка и выгрузка одних и тех же измерений для страницы и CLI.
+   За границы выбранной серии выходим только за предысторией слов
+   и последующими контрольными наблюдениями для назначенных сравнений. */
+const Study=((K,F,W,L,M)=>{
+  const modes={plain:'Обычные',selected:'Подобранные',all:'Вместе'};
+  const prices={approach:'До промаха',repair:'Исправление',after:'Следом',delay:'Без промаха',stall:'Остановки'};
+  const cost=(row,stalls=true)=>row.total-(stalls?0:row.stall);
+  function subset(d,mode){
+    if(mode===d.mode)return d;
+    return {...d,mode,items:d.seqs.flat().filter(v=>K.eligible(v,mode)),words:d.words.filter(v=>K.eligible(v,mode))};
+  }
+  function events(d){
+    const list=[];
+    for(const v of d.items)for(const [attempt,labels] of v.attempts.entries()){
+      const i=v.p.i+attempt,e=v.r.trace.keys[i],p=v.r.trace.keys[i-1];
+      const prev=p?.seg===e.seg?p:null,hold=e.up==null?null:e.up-e.t;
+      list.push({id:v.r.sessionId,i,t:e.t,pos:e.pos,attempt:attempt+1,labels,want:v.want,key:e.key,
+        prev:v.prev,next:v.next,token:v.token||null,type:v.type,selected:v.selected,ms:e.dt,fix:v.fix,
+        hold:hold==null?null:+hold.toFixed(1),previousHold:prev?.up==null?null:+(prev.up-prev.t).toFixed(1),
+        gap:prev?.up==null?null:+(e.t-prev.up).toFixed(1),pace:v.pace,move:v.move});
+    }
+    return list;
+  }
+  // Например, на A в flash и flags до этой буквы совпадают и длина,
+  // и уже напечатанная часть. Показаны наблюдаемые контрасты, без попарного
+  // размножения одного и того же контрольного слова.
+  function alternatives(items,by='next'){
+    const source=items.filter(v=>v.token&&v.complete&&K.printed(v[by])&&v.offset!=null&&
+      (by==='next'?v.offset<v.token.length-1:v.offset>0));
+    const groups=K.split(source,v=>JSON.stringify([v.type,v.token.length,v.offset,
+      by==='next'?v.token.slice(0,v.offset+1):v.token.slice(v.offset)]));
+    const out=[];
+    for(const seq of groups.values()){
+      const keys=new Set(seq.filter(v=>v.bad&&v.key===v[by]).map(v=>v.key));
+      for(const key of keys){
+        const a=seq.filter(v=>v[by]===key),b=seq.filter(v=>v[by]!==key);
+        if(!b.length)continue;
+        const miss=list=>list.filter(v=>v.bad&&v.key===key).length,examples=list=>[...new Set(list.map(v=>v.token))];
+        const hits=miss(a),other=miss(b);
+        out.push({key,want:a[0].want,by,offset:a[0].offset,type:a[0].type,with:examples(a),without:examples(b),
+          n:a.length,control:b.length,hits,other,delta:hits/a.length-other/b.length,
+          median:K.describe(a).median,controlMedian:K.describe(b).median});
+      }
+    }
+    return out.sort((a,b)=>b.hits-a.hits||b.n-a.n);
+  }
+  function timing(items,by=v=>v.want){
+    return [...K.split(items,by)].map(([label,a])=>({label,...K.describe(a)})).sort((a,b)=>b.n-a.n);
+  }
+  function tempo(items,key='all',material='all',seen='all'){
+    return K.bands(items.filter(v=>(material==='all'||material===v.type)&&
+      (seen==='all'||v.complete&&(seen==='fresh'?v.novel:v.seen>0))&&
+      (key==='all'||key==='side:'+v.place.hand||key==='finger:'+v.place.id||
+       key==='key:'+v.want||v.after!=null&&key==='pair:'+v.after+v.want)));
+  }
+  function contexts(entries){
+    const rows=[];
+    for(const [type,v] of K.split(entries,e=>e.type)){
+      const complete=v.filter(w=>w.complete);
+      rows.push({type,all:F.mini(v),fresh:F.mini(complete.filter(w=>w.novel)),known:F.mini(complete.filter(w=>w.seen>0))});
+    }
+    return rows;
+  }
+  function slices(d,key){
+    const a=F.collect(d,key.length,key).get(key)||[];
+    const first=a.filter(v=>v.source.offset===key.length-1&&v.token?.startsWith(key));
+    return {all:contexts(a),prefix:contexts(first)};
+  }
+  function related(d,history,label){
+    const last=d.sessions.at(-1),result=[];
+    if(!last||!label.length||label.length>5)return result;
+    const rows=F.unique(history).filter(r=>K.valid(r)&&r.config.lang===last.config.lang&&r.technique===last.technique&&
+      r.startedAt<=last.startedAt&&M.signature(r)!==M.signature(last));
+    for(const group of M.series(rows)){
+      const a=[];
+      for(const r of group.rows){
+        const seq=K.inspect(r);
+        for(const v of seq){
+          if(!K.eligible(v,d.mode)||v.want!==label.at(-1))continue;
+          const item=F.movement(v,label.length,seq);
+          if(item?.label===label)a.push({ms:item.ms,bad:item.bad});
+        }
+      }
+      if(a.length)result.push({ref:group.ref,...F.mini(a)});
+    }
+    return result.sort((a,b)=>b.n-a.n);
+  }
+  function findings(d,history,details=false){
+    const items=d.items,focus=v=>v.place.id??null;
+    const lexicon=F.lexicon(d.words).map(({rows,...entry})=>details?{...entry,rows}:entry);
+    const before=group=>[...K.split(items,group)].map(([key,v])=>({key,...K.bands(v)})).filter(v=>v.count);
+    const byPair=v=>v.after==null?null:v.after+v.want;
+    const counts=Object.fromEntries(Object.keys(K.tags).map(k=>[k,0]));
+    const misses=events(d);
+    for(const x of misses)for(const k of x.labels)counts[k]++;
+    const studyRecords=L.evaluate(history,d.sessions);
+    const report={version:1,mode:d.mode,total:d.total,traced:d.traced,history:d.known,
+      ids:d.sessions.map(r=>r.sessionId),conditions:d.sessions.map(r=>({id:r.sessionId,startedAt:r.startedAt,
+        stage:r.config.subset,style:r.config.style,lang:r.config.lang,hints:r.hintsUsed,limit:r.limitSec,
+        technique:r.technique,assumed:r.assumed||[],goal:r.trace.study?.goal||null,weights:r.trace.study?.weights||null})),
+      measurements:K.describe(items),selection:d.sessions.flatMap(r=>r.trace.groups.filter(g=>g.focus).map(g=>({
+        id:r.sessionId,pos:g.pos,label:g.focus,layer:g.layer,why:g.why,strategy:g.strategy,decision:g.decision}))),
+      mistakes:{counts,attempts:misses,following:K.contrasts(items),previous:K.contrasts(items,'prev'),
+        matched:{following:alternatives(items),previous:alternatives(items,'prev')}},
+      timing:{keys:timing(items),pairs:timing(items,byPair),fingers:timing(items,focus),entries:F.entries(items)},
+      paths:K.paths(items,d.mode),tempo:{all:K.bands(items),hand:before(v=>v.place.hand),finger:before(focus),
+        type:before(v=>v.type),familiarity:before(v=>v.complete?v.novel?'new':'known':null),
+        keys:before(v=>v.want),pairs:before(byPair)},
+      skill:[1,2,3,4,5].map(size=>({size,items:F.grades(d,size).filter(v=>details||size<3||v.n>=5)})),
+      stateNames:F.states.map(v=>v[1]),lexicon,ledger:K.ledger(d.seqs,d.mode,details),
+      forecast:{scope:'wholeSessions',live:W.audit(d.sessions,d.seqs,'live'),replay:W.audit(d.sessions,d.seqs,'replay')},
+      experiments:{scope:'wholeSessions',records:studyRecords,policy:L.policy(studyRecords)}};
+    if(details)report.positions=items.map(v=>({id:v.r.sessionId,i:v.p.i,pos:v.p.e.pos,t:v.t,seg:v.seg,want:v.want,
+      key:v.key,attempts:v.attempts,selected:v.selected,strategy:v.p.group?.strategy||null,token:v.token||null,
+      type:v.type,seen:v.seen??null,complete:v.complete??null,priorAt:v.priorAt??null,clean:v.clean,
+      dt:v.dt,hold:v.hold,fix:v.fix,...K.fields(v)}));
+    return report;
+  }
+  function reports(selected,history,group=true,details=false){
+    const rows=F.unique(selected).filter(K.valid);
+    const sections=group?M.series(rows).map(s=>s.rows):rows.map(r=>[r]);
+    return sections.map(a=>findings(F.data(a,history),history,details));
+  }
+  return {modes,prices,cost,subset,events,alternatives,timing,tempo,contexts,slices,related,findings,reports};
+})(typeof module!=='undefined'&&module.exports?require('./kinetics.js'):Kinetics,
+   typeof module!=='undefined'&&module.exports?require('./fluency.js'):Fluency,
+   typeof module!=='undefined'&&module.exports?require('./watch.js'):Watch,
+   typeof module!=='undefined'&&module.exports?require('./learning.js'):Learning,
+   typeof module!=='undefined'&&module.exports?require('./metrics.js'):Metrics);
+if(typeof module!=='undefined'&&module.exports)module.exports=Study;
 
 
 // Панорама рисуется один раз при изменении размеров. Во время набора нет цикла отрисовки.
@@ -4022,11 +5539,13 @@ async function importData(files){
 }
 
 
-const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'new'};
+const defaults={lang:'en',subset:'home',style:'mix',groups:[],limit:0,hints:true,sound:false,focus:false,size:'regular',adaptive:true,trace:true,memoryFor:'new',goal:'auto',mixWeights:Purpose.defaults.slice(),experiments:true};
 function checkedPrefs(source){
   const p={...defaults};
   if(!source||typeof source!=='object')return p;
   for(const k of Object.keys(p))if(typeof source[k]===typeof p[k])p[k]=source[k];
+  p.goal=Purpose.cleanGoal(p.goal);
+  p.mixWeights=Purpose.valid(p.mixWeights)?p.mixWeights.slice():Purpose.defaults.slice();
   if(!['en','ru'].includes(p.lang)||!(Object.hasOwn(Takt.subsets,p.subset)||Course.deck(p.subset))||
     !Object.hasOwn(Takt.formats,p.style)||![0,30,60,180,300].includes(p.limit)||!Array.isArray(p.groups)||
     p.groups.some(g=>typeof g!=='string')||p.groups.join(' ')!==Takt.parseGroups(p.groups.join(' '),p.lang).join(' ')||
@@ -4039,7 +5558,7 @@ let screenName='practice',run,generate,queue=[],starts=[],cursor=0,failed=new Se
 let nodes=[],keyNodes=new Map(),statusText='',errorShown=false,waitDraft=0,intervalTimer=null;
 const downTimes=new Map(),shiftSides=new Set();
 let audioCtx=null;
-let focusedWord=false,profile=null,lastBurst=-1,recentMistakes=[];
+let focusedWord=false,profile=null,coach=null,monitor=null,lastBurst=-1,recentMistakes=[];
 const active=()=>run?.state==='running'||run?.state==='paused';
 const freeMode=()=>run?.data.config.style==='free';
 function savePrefs(){local.set('settings',prefs);if(localServer&&dbReady)writePrefs(prefs)}
@@ -4080,7 +5599,10 @@ function resetPractice(pin=''){
   const rows=allSessions(),seed=rows.find(r=>Recall.compatible(r,config,prefs.hints,prefs.limit,r.technique)&&Recall.dayNumber(r.startedAt)<=Recall.dayNumber(Date.now()));
   const technique=Object.hasOwn(topics,prefs.memoryFor)?prefs.memoryFor:seed?.technique||run.data.technique;
   profile=getRecall(config,prefs.hints,prefs.limit,technique);
-  generate=Adapt.trainer(config,[],Math.random,pin,profile);
+  coach=Coach.make(config,profile,prefs,run.data,pin);
+  Protocol.study(run.data,prefs,coach);
+  monitor=run.data.trace?.study?Watch.stream(run.data):null;
+  generate=Adapt.trainer(config,[],Math.random,pin,profile,coach);
   generate.refresh(run.data.stats);
   if(run.data.trace)run.data.trace.basis=Adapt.activeIn(config)?Recall.basis(profile,generate.priorities()):
     {technique,sessions:0,days:0,mirrorPairs:[],mirrorKeys:[],priorities:[]};
@@ -4253,12 +5775,12 @@ function displayHUD(t=performance.now()){
 function tick(){
   const t=performance.now();
   if(run.expired(t))return finishSession('timer',t);
-  displayHUD(t);
+  monitor?.(run.elapsed(t));displayHUD(t);
 }
 function pauseSession(reason='Таймер и замеры остановлены'){
   if(run.state!=='running')return;
   const t=performance.now();if(run.expired(t))return finishSession('timer',t);
-  run.pause(t,reason);recentMistakes=[];$('pauseText').textContent=reason;
+  monitor?.(run.elapsed(t));run.pause(t,reason);recentMistakes=[];$('pauseText').textContent=reason;
   downTimes.clear();shiftSides.clear();keyNodes.forEach(el=>el.classList.remove('pressed','miss'));
   $('interval').textContent='—';displayHUD(t);updateState();writeDraft();
 }
@@ -4279,6 +5801,7 @@ function scheduleDraft(){
 }
 async function finishSession(stop='manual',t=performance.now()){
   if(!active())return;
+  monitor?.(run.elapsed(t));
   const data=run.finish(t,stop);
   clearTimeout(waitDraft);waitDraft=0;updateState();$('recovery').hidden=true;
   const saved=saveLocal(data);
@@ -4546,6 +6069,7 @@ function renderReport(fresh=false,retain=false){
     statTile('Медиана',fmt(a.p50),'мс','P90 · '+showMs(a.p90),'pulse')+
     statTile('Активное время',clocks(ms/1000),'','Паузы · '+clocks(pause/1000),'clock')+'</div>'+
     (single?techniquePanel(ref):'')+(single&&ref.trace?'<div class="quickTrace"><button class="link" data-stat="timeline">'+icon('pulse')+'Хронология · '+fmt(s.presses)+'</button>'+(unscored()?'':'<button class="link" data-stat="mistakes">'+icon('aim')+'Ошибки · '+fmt(s.presses-s.correct)+'</button>'+
+      '<button class="link" data-stat="study">Навык</button><button class="link" data-stat="effect">Эффект</button>'+
       '<button class="link" data-stat="mirrors">Зеркала · '+fmt(MirrorView.totals([ref]).allHits)+'</button>')+'<button class="link" data-stat="combos">'+icon('trend')+'Сочетания</button></div>':'')+insight()+
     '<div class="paper statSection"><div class="sectionHead"><div><h2>Клавиши</h2><p>Выбери клавишу для деталей</p></div>'+
     '<div id="metrics" class="segments"></div></div><div id="heatKeys"></div><div id="keyDetail"></div></div>'+
@@ -5183,10 +6707,519 @@ const MirrorView=(()=>{
 })();
 
 
+/* Разбор по уровням. В браузере храним только выбранную серию.
+   Переход к первичному событию открывает уже существующую хронологию. */
+const StudyView=((K,F,W,L,S)=>{
+  const sections={map:'Карта',mistake:'Замены',touch:'Касания',fingers:'Пальцы',tempo:'Темп',words:'Слова',time:'Время',watch:'Серии'};
+  const fresh=()=>({tab:'map',mode:'plain',width:1,selected:'',find:'',order:'important',tag:'all',where:'next',material:'all',
+    finger:'all',route:'',pace:'all',type:'all',familiar:'all',query:'',token:'',prefix:'',position:'first',
+    stalls:'with',watch:'live',episode:0,record:0,limit:12,shift:false});
+  let s=fresh(),series=null,archiveRows=null,raw=null,d=null,cache={},currentPage='';
+  let head,card,units,table,times,time,goEvent,strip,btn,launch,fraction;
+  const note=x=>'<p class="labNote">'+x+'</p>';
+  const empty=x=>'<p class="studyEmpty">'+x+'</p>';
+  const prompt=(title,html)=>'<details><summary>'+title+'</summary>'+html+'</details>';
+  const mark=(x,cls='mint')=>'<span class="'+cls+'">'+x+'</span>';
+  const label=k=>mono(pretty(k));
+  const monoText=k=>mono(htmlText(k));
+  const accuracy=v=>v?.n?showPct(100-100*v.bad/v.n):'—';
+  const delta=(n,unit='',positive=true)=>n==null?'—':mark((n>0?'+':'')+fmt(n,1)+unit,!n?'':(n>0)===positive?'mint':'coral');
+  const seconds=ms=>ms==null?'—':fmt(ms/1000,2)+' с';
+  const date=t=>t==null?'—':dateText(new Date(t).toISOString());
+  const stat=(n,m)=>fraction(n,m)+' · '+showPct(K.pct(n,m));
+  const item=(x,k)=>btn('stItem',label(x),x,'aria-pressed="'+(x===k)+'"');
+  const points=(id)=>d.sessions.find(r=>r.sessionId===id);
+  const event=(id,i,t)=>goEvent(points(id),i,time(t));
+  const guide=(name,text)=>'<div class="studyGuide"><b>'+name+'</b><p>'+text+'</p></div>';
+  const more=(n,total)=>total<=n?'':'<div class="studyMore">'+btn('stMore','Ещё · '+fmt(total-n))+'</div>';
+  const level=v=>'<span class="skillDot sc'+v.state+'">'+F.states[v.state][1]+'</span>';
+  const legend=()=>'<div class="studyLegend">'+F.states.map((_,state)=>level({state})).join('')+'</div>';
+  const modes=(entries,other='Все типы')=>({all:other,...Object.fromEntries([...new Set(entries.map(x=>x.type))].map(k=>[k,K.names[k]]))});
+  const tab=(name,options)=>strip('st:'+name,options,s[name]);
+  const nav=(name,options,title)=>{
+    if(!Object.hasOwn(options,s[name]))s[name]=Object.keys(options)[0];
+    return '<select id="st-'+name+'" data-study="'+name+'" aria-label="'+htmlText(title)+'">'+
+      Object.entries(options).map(([k,v])=>'<option value="'+htmlText(k)+'"'+(k===s[name]?' selected':'')+'>'+htmlText(v)+'</option>').join('')+'</select>';
+  };
+  const input=(key,tip,max)=>'<div class="stSearch"><input id="st-'+key+'" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+max+
+    '" value="'+htmlText(s[key])+'" placeholder="'+htmlText(tip)+'" aria-label="'+htmlText(tip)+'">'+btn('stFind','Найти',key)+(s[key]?btn('stClear','Сбросить',key):'')+'</div>';
+  const direction=v=>K.directions[v.dir]+(v.back?' · возврат':'');
+  const fingers=()=>({all:'Все пальцы',...Object.fromEntries(d.items.filter(v=>v.place.row!=null).map(v=>['f'+v.place.id,v.place.finger]))});
+  const quickRows=(items)=>table(['Условия','Встречи','Промахи','Точность','Чистые','Медиана','P90'],items.filter(([,v])=>v.n)
+    .map(([k,v])=>[k,fmt(v.n),fmt(v.bad),accuracy(v),fmt(v.timed),times(v.ms),times(v.p90)]));
+  function conditions(){
+    const hidden=raw.items.length-d.items.length;
+    const lost=hidden?raw.items.reduce((a,v)=>a+v.errors,0)-d.items.reduce((a,v)=>a+v.errors,0):0;
+    const reveal=lost&&s.tab!=='watch'?btn('st:mode','Показать все · скрыто промахов '+fmt(lost),'all'):'';
+    return '<div class="studyScope">'+(s.tab!=='watch'?tab('mode',S.modes):mark('Все позиции'))+
+      note('Подходы с записью · '+fraction(d.traced,d.total)+' · позиций '+fmt(s.tab==='watch'?raw.items.length:d.items.length)+
+        (s.tab==='watch'?' · все группы':s.mode==='plain'?' · без специальных вставок':s.mode==='selected'?' · только подбор':' · все группы'))+reveal+'</div>';
+  }
+  function skillGrid(grades,active){
+    const map=new Map(grades.map(v=>[v.label,v])),c=series.ref.config;
+    const shiftAvailable=grades.some(v=>K.place(v.label,c.lang).shift);
+    const rows=(s.shift&&shiftAvailable?Course.raised:Course.rows)[c.lang];
+    const pick=(k,span=false)=>{
+      const v=map.get(k),has=!!v;
+      const name=k===' '?'Пробел':k==='\n'?'Enter':k.toUpperCase();
+      const descr=htmlText(name+' · '+(has?F.states[v.state][1]+' · встреч '+v.n:'в этой серии нет измерений'));
+      return '<button class="stKey sc'+(v?.state??0)+(span?' wide':'')+'" '+(has?'data-lab="stItem" data-x="'+htmlText(k)+'"':'disabled')+
+        ' aria-label="'+descr+'" title="'+descr+'" aria-pressed="'+(active===k)+'"><b>'+htmlText(name)+'</b><small>'+(has?v.n>=1000&&!span?fmt(v.n/1000,1)+'к':fmt(v.n):'·')+'</small></button>';
+    };
+    const keys=rows.map((row,i)=>'<div class="stKeyboardRow r'+i+([...row].some(k=>map.has(k))?'':' dimRow')+'">'+[...row].map(k=>pick(k)).join('')+'</div>').join('');
+    return '<div class="stKeyboard">'+keys+'<div class="stKeyboardRow r4">'+
+      (shiftAvailable?btn('stShift','Shift','','aria-pressed="'+s.shift+'"'):'')+pick(' ',true)+(map.has('\n')?pick('\n',true):'')+'</div></div>'+legend();
+  }
+  function dayPath(v){
+    const days=v.days;
+    if(days.length<2)return '';
+    const peak=Math.max(1,...days.map(x=>x.ms||0));
+    const marks=days.map(x=>{
+      const clean=x.ms!=null;
+      const title=x.day+' · '+accuracy(x)+' · '+times(x.ms)+' · встреч '+fmt(x.n);
+      return '<div class="stDay" title="'+title+'"><strong>'+fmt(x.ms)+'</strong>'+
+        '<div class="stStem"><i style="height:'+(clean?Math.max(2,100*x.ms/peak):0).toFixed(1)+'%"></i></div>'+
+        '<b class="'+(x.n<3?'':x.bad/x.n>.05?'warn':'mint')+'">'+accuracy(x)+'</b><small>'+x.day.slice(8)+'.'+x.day.slice(5,7)+'</small></div>';
+    });
+    const recent=days.at(-1),base=v.prior;
+    const earlier=base&&base.timed>=3&&recent.timed>=3&&base.ms>0?
+      '<p class="labNote">Последний день к предыдущим встречам · точность '+delta(100*(base.bad/base.n-recent.bad/recent.n),' п. п.')+
+      ' · время '+delta(recent.ms-base.ms,' мс',false)+'.</p>':'';
+    return '<div class="stDayBlock"><h3>Дни с измерениями</h3>'+note('Высота — медиана в мс. Под ней — точность первой попытки.')+
+      '<div class="stDays" tabindex="0" aria-label="От ранних замеров к последним">'+marks.join('')+'</div>'+earlier+'</div>';
+  }
+  function otherSeries(v){
+    if(s.related!==v.label)return btn('stRelated','Сравнить другие условия',v.label);
+    const groups=cache.related??=new Map();
+    if(!groups.has(v.label))groups.set(v.label,S.related(d,archiveRows,v.label));
+    const rows=groups.get(v.label);
+    return '<div id="stRelated"><h3>То же движение в других условиях</h3>'+
+      (rows.length?table(['Этап','Формат','Время','Схема','Авто','Позиций','Точность','Медиана','P90'],rows.map(({ref:r,...a})=>[
+        htmlText(configTitle(r.config)),Takt.formats[r.config.style],r.limitSec?fmt(r.limitSec)+' с':'Дзен',r.hintsUsed?'Да':'Нет',
+        Adapt.activeIn(r.config)?'Да':'Нет',fmt(a.n),accuracy(a),times(a.ms),times(a.p90)])):empty('Сопоставимых движений в других условиях пока нет.'))+
+      note('Другие серии той же раскладки и постановки до последнего выбранного подхода включительно. Их показатели не добавляются к результату текущего этапа.')+'</div>';
+  }
+  function movementInfo(v){
+    const statements=[
+      'Чтобы оценить движение, нужно '+(v.label.length===1?'8':'5')+' встреч. Для оценки ритма нужны и чистые интервалы.',
+      'Есть повторные промахи или движение заметно медленнее твоего обычного ритма в сходных условиях.',
+      'Пока меняется точность или разброс времени слишком велик. Сопоставь начало и конец.',
+      'Ритм ровный. Ещё нужны обычные встречи в нескольких окружениях и проверка на новых словах.',
+      'Устойчиво в разных окружениях и в обеих половинах подхода. Следующий вопрос — сохранится ли после перерыва.',
+      'После перерыва от трёх дней точность и время сохранились. Есть и успешные встречи без подсказок.'
+    ];
+    const slices=S.slices(d,v.label);
+    const context=slices.all.flatMap(g=>[[K.names[g.type]+' · впервые',g.fresh],[K.names[g.type]+' · повтор',g.known]]);
+    const day=v.days.at(-1);
+    const detail=prompt('Условия и история по дням',quickRows([['Первая половина',v.starts],['Вторая половина',v.ends],['Со схемой',v.visible],
+      ['Без схемы',v.hidden],...context])+quickRows(v.days.map(x=>[x.day,x]))+
+      note('Новый контекст определяется по первым полным словам или группам той же раскладки и постановки во всей доступной хронологии.'));
+    return '<div class="studyTarget" id="stTarget">'+head(label(v.label),level(v))+
+      '<p>'+statements[v.state]+'</p>'+
+      units([['Точность',accuracy(v),fmt(v.bad)+' промахов из '+fmt(v.n)],['Медиана',times(v.ms),fmt(v.timed)+' чистых'],
+        ['P90',times(v.p90),'9 из 10 не дольше'],['Разброс MAD',times(v.mad),'типичное отклонение'],
+        ['Окружения',fmt(v.contexts),fmt(v.neighbours)+' вариантов рядом'],['Перерыв',v.days.length>1?fmt(v.breakDays)+' дн.':'—',day.day]])+
+      dayPath(v)+'<div class="stActions">'+btn('detailCombo','К интервалам',v.label)+launch(v.label)+'</div>'+otherSeries(v)+detail+'</div>';
+  }
+  function map(){
+    const w=s.width;
+    const grades=cache['g'+w]??=F.grades(d,w);
+    const match=s.find.toLocaleLowerCase('ru').replaceAll('␣',' ');
+    const list=grades.filter(v=>!s.find||v.label.toLocaleLowerCase('ru').includes(match));
+    const rank=v=>[5,0,1,2,3,4][v.state];
+    list.sort((a,b)=>s.order==='bad'?b.bad-a.bad||b.n-a.n:s.order==='count'?b.n-a.n:s.order==='rare'?a.n-b.n:
+      s.order==='spread'?b.mad-a.mad:rank(a)-rank(b)||b.bad-a.bad||b.n-a.n);
+    const active=list.find(v=>v.label===s.selected)||list.find(v=>!v.label.includes(' ')&&(!v.label.includes('\n'))&&(w>1||
+      !!K.place(v.label,series.ref.config.lang).shift===s.shift))||list[0];
+    const overview=head('Как закрепляется движение',tab('width',{1:'Клавиша',2:'2',3:'3',4:'4',5:'5'}))+
+      note('Выбери знак или длину сочетания. Цвет показывает состояние, число на клавише — количество встреч.')+
+      (w===1&&grades.length?skillGrid(grades,active?.label):'')+
+      (s.mode!=='plain'?note('Специально подобранные встречи сами по себе не подтверждают перенос навыка.'):'');
+    const controls='<div class="labLine">'+input('find','Знак или связка',5)+nav('order',
+      {important:'Сначала трудные',bad:'По промахам',count:'Частые',rare:'Редкие',spread:'По разбросу'},'Порядок движений')+'</div>';
+    return card(overview+(active?movementInfo(active):empty('Здесь пока нет таких измерений.')),'studyMap')+
+      card(head('Все движения · '+fmt(list.length))+controls+
+        (list.length?table(['Движение','Состояние','Встречи','Точность','Медиана','P90','MAD','Контексты'],
+          list.slice(0,s.limit).map(v=>[item(v.label,active.label),level(v),fmt(v.n),accuracy(v),times(v.ms),times(v.p90),times(v.mad),fmt(v.contexts)]))+
+          more(s.limit,list.length):empty('Проверь фильтр и выбранную длину.'))+
+        note('У сочетаний промах относится к последнему знаку. Время от первой до последней клавиши считается на всей чистой связке. Для одного знака измеряется вход с предыдущей клавиши.')+
+        prompt('Как читать цвета','<p>Одна удачная серия ещё не даёт высшую отметку. Оцениваем точность первой попытки, медиану, разброс MAD, длинные интервалы P90 и разнообразие окружений. Проверяем начало и конец подхода, новые слова и сохранение через несколько дней.</p>'+
+          '<p>Границы подобраны для тренажёра. Это ориентир по наблюдаемым нажатиям. Состояние можно перепроверить в обычном тексте.</p>'));
+  }
+  function mistake(){
+    const events=cache.events??=S.events(d),n=events.length;
+    if(!n)return card(head('Замены')+empty('В выбранных позициях нет зарегистрированных промахов.'));
+    const tags=Object.entries(K.tags).map(([k,text])=>[k,text,events.filter(e=>e.labels.includes(k)).length]).filter(r=>r[2]);
+    if(!tags.some(a=>a[0]===s.tag))s.tag='all';
+    const display=events.filter(e=>s.tag==='all'||e.labels.includes(s.tag));
+    const chips='<div class="stChips">'+[['all','Все',n],...tags].map(([k,text,count])=>btn('st:tag',text+' <b>'+fmt(count)+'</b>',k,'aria-pressed="'+(s.tag===k)+'"')).join('')+'</div>';
+    const next=s.where==='next';
+    const compare=K.contrasts(d.items,s.where),v=compare[0];
+    const side=next?'перед':'после',matched=S.alternatives(d.items,s.where);
+    const examples=a=>a.slice(0,2).map(k=>btn('stExample',monoText(k.length>25?k.slice(0,22)+'…':k),k)).join(' · ')+(a.length>2?' ещё '+(a.length-2):'');
+    const similar=matched.length?card(head(next?'Одинаковое начало':'Одинаковый конец')+
+      '<p>Длина, позиция и '+(next?'часть до нужной буквы':'часть после нужной буквы')+' совпадают. Сравниваем одну и ту же замену в одном виде материала.</p>'+
+      table(['Замена','Совпадение','Подмена','Сравнение','Подмена','Разница'],matched.slice(0,s.limit).map(a=>[
+        label(a.want+a.key),examples(a.with),stat(a.hits,a.n),examples(a.without),stat(a.other,a.control),delta(100*a.delta,' п. п.',false)]))+
+      more(s.limit,matched.length)+note('Считаются все совпавшие слова и группы в строке, в том числе свёрнутые. Нажми на пример, чтобы открыть историю. На малом числе встреч результат может быть случайным.')):'';
+    return card(head('Когда меняется вероятность замены',tab('where',{next:'Следующая',prev:'Предыдущая'}))+
+      (v?guide(mono(safeKey(v.key))+' вместо '+mono(safeKey(v.want)),K.names[v.type]+' · '+side+' '+mono(safeKey(v.key))+' — '+stat(v.hits,v.n)+
+          ', '+(next?'перед другой буквой':'после другой буквы')+' — '+stat(v.other,v.control)+'. '+(v.ready?'Хватает для пробного сравнения.':'Пока наблюдаем.'))+
+        table(['Нужно → нажато','Материал',next?'Перед ней':'После неё','В другом случае','Разница','Для проверки'],
+          compare.slice(0,s.limit).map(x=>[label(x.want+x.key),K.names[x.type],stat(x.hits,x.n),stat(x.other,x.control),
+            delta(x.delta==null?null:100*x.delta,' п. п.',false),x.ready?mark('Да'):'—']))+more(s.limit,compare.length):
+        empty('Совпадений в первых попытках пока нет.'))+
+      note('Сравниваем один и тот же требуемый знак внутри материала одного типа. Считаем первую попытку. Края без соседней буквы в сравнение не входят.'))+similar+
+      card(head('Все попытки с промахом · '+fmt(n))+chips+
+        note('Один промах может совпасть с несколькими признаками. Совпадение с соседней или следующей клавишей не объясняет причину само по себе.')+
+        table(['К событию','Задание','Нужно → нажато','Попытка','Признаки','Исправление'],display.slice(0,s.limit).map(x=>[
+          event(x.id,x.i,x.t),monoText(x.token?.slice(0,26)||'—'),label(x.want+x.key),fmt(x.attempt),x.labels.map(k=>K.tags[k]).join(' · '),times(x.fix)]))+
+        more(s.limit,display.length));
+  }
+  function touch(){
+    const menu=nav('material',modes(d.items),'Тип материала');
+    const a=d.items.filter(v=>s.material==='all'||v.type===s.material);
+    const entries=F.entries(a).sort((a,b)=>+(b.here.gapN>=6)-+(a.here.gapN>=6)||(b.gap||0)-(a.gap||0));
+    const v=entries.find(x=>x.here.gapN>=6&&x.base.gapN>=12);
+    const top=v?guide('Вход на '+mono(safeKey(v.key)),K.names[v.type]+' · после отпускания пробела до '+mono(safeKey(v.key))+
+        ' проходит '+times(v.here.gap)+'. До других начальных букв — '+times(v.base.gap)+'. Разница '+delta(v.gap,' мс',false)+'.'):'';
+    const inside=S.timing(a.filter(v=>!v.start&&K.printed(v.want)));
+    return card(head('Вход после пробела',menu)+top+
+      (entries.length?table(['Первая','Материал','Чистые¹','Весь вход','Удержание ␣','Зазор','Другие буквы','Разница'],entries.slice(0,s.limit).map(x=>[
+        label(' '+x.key),K.names[x.type],fraction(x.here.gapN,x.here.n),times(x.here.median),times(x.here.before),times(x.here.gap),times(x.base.gap),delta(x.gap,' мс',false)]))+
+        more(s.limit,entries.length):empty('Для замера нужен чистый переход с пробела на начало следующей группы.'))+
+      note('¹ В числителе — чистые входы с известным отпусканием пробела. Отрицательный зазор означает, что следующая клавиша нажата до отпускания предыдущей. Медианы измерены по отдельности, складывать их нельзя.'))+
+      card(head('Внутри слова или группы')+
+        (inside.length?table(['Клавиша','Встречи','Точность','Вход','Удержание','Зазор','Перекрытия','Исправление','MAD'],inside.slice(0,s.limit).map(x=>[
+          btn('stOpen',label(x.label),x.label),fmt(x.n),accuracy(x),times(x.median),times(x.hold),times(x.gap),stat(x.overlap,x.gapN),times(x.fix),times(x.mad)]))+
+          more(s.limit,inside.length):empty('В этой выборке пока нет внутренних переходов.'))+
+        note('Здесь вход — время между нажатиями, удержание — от нажатия до отпускания самой клавиши. Исправление отсчитываем от промаха до правильного нажатия на этой позиции. Неизвестные отпускания пропускаем.'));
+  }
+  function fingersView(){
+    const choice=nav('finger',fingers(),'Какой палец по схеме');
+    const pool=d.items.filter(v=>s.finger==='all'||'f'+v.place.id===s.finger);
+    const paths=K.paths(pool,s.mode),chosen=paths.find(x=>x.label===s.route)||paths.find(x=>x.back)||paths[0];
+    const valid=pool.filter(v=>v.move&&K.eligible(v.move,s.mode));
+    const line=(v,selected=false)=>btn('stRoute',label(v.label),v.label,'aria-pressed="'+selected+'"');
+    const tags=['same','side','up','down','diagonal'].map(k=>[K.directions[k],valid.filter(v=>v.move.dir===k)]);
+    const returns=valid.filter(v=>v.move.back);
+    const breakdown=tags.concat([['Из них возврат',returns]]).filter(([,xs])=>xs.length);
+    const movements=breakdown.length?table(['Направление','Маршруты','Промахи','Точность','Между ними','Время'],breakdown.map(([k,xs])=>[
+      k,fmt(xs.length),fmt(xs.filter(v=>v.bad).length),accuracy(K.describe(xs)),fmt(K.mid(xs.map(v=>v.move.skip)),1),
+      times(K.mid(xs.filter(v=>!v.bad).map(v=>v.move.span)))])):'';
+    const events=valid.filter(v=>v.move.from+v.move.to===chosen?.label);
+    const row=(name,z)=>[name,fmt(z.n),fmt(z.bad),accuracy(z),times(z.span)];
+    const detail=chosen?'<div class="studyTarget" id="stPath">'+head(label(chosen.label),K.place(chosen.from,series.ref.config.lang).finger)+
+      '<p>'+direction(chosen)+' · встреч '+fmt(chosen.n)+'. Считаем время между двумя задачами этого пальца, включая работу других пальцев.</p>'+
+      table(['Между нажатиями','Встречи','Промахи','Точность','Медиана'],[row('Подряд',chosen.direct),row('Есть другие клавиши',chosen.spaced),row('Из них через 2 и более',chosen.late)])+
+      (chosen.routes.length?'<div class="stChips">'+chosen.routes.slice(0,10).map(v=>btn('stOpen',label(v.label)+' · '+fmt(v.n),v.label)).join(''):'')+
+      prompt('Открыть примеры',table(['К событию','Путь внутри группы','Между ними','Время','Нажато'],events.slice(0,s.limit).map(v=>[
+        event(v.r.sessionId,v.p.i,v.t),v.move.route?label(v.move.route):'—',fmt(v.move.skip),times(v.move.span),mark(mono(safeKey(v.key)),v.bad?'coral':'mint')]))+
+        more(s.limit,events.length))+'</div>':'';
+    return card(head('Куда возвращается палец',choice)+
+      '<p>У каждой клавиши свой палец по стандартной схеме. Прослеживаем его предыдущую цель, даже если между ними успела поработать другая рука. Фактическая постановка программно не видна.</p>'+
+      (chosen?movements+detail:empty('Для этого пальца нет двух подходящих нажатий подряд в его собственной истории.')))+
+      (paths.length?card(head('Маршруты · '+fmt(paths.length))+
+       table(['Откуда → куда','Направление','Встречи','Промахи','Подряд','С другими','Время'],paths.slice(0,s.limit).map(v=>[
+         line(v,v===chosen),direction(v),fmt(v.n),stat(v.bad,v.n),fmt(v.direct.n),fmt(v.spaced.n),times(v.span)]))+more(s.limit,paths.length)+
+       note('Первый промах закрывает маршрут. После него, долгой остановки или паузы отсчёт начинается заново. Возврат означает движение с другого ряда на домашний.')):'');
+  }
+  const band=v=>v.to==null?fmt(v.from)+'+':fmt(v.from)+'–'+fmt(v.to);
+  function tempoView(){
+    const opts={all:'Обе руки','side:left':'Левая рука','side:right':'Правая рука'};
+    for(const [k,v] of Object.entries(fingers()))if(k!=='all')opts['finger:'+k.slice(1)]=v;
+    for(const [k] of K.split(d.items.filter(v=>K.printed(v.want)),v=>v.want))opts['key:'+k]='Клавиша '+viewKey(k);
+    for(const [k] of K.split(d.items.filter(v=>v.after!=null&&K.printed(v.want)),v=>v.after+v.want))opts['pair:'+k]=viewKey(k[0])+' → '+viewKey(k[1]);
+    const controls='<div class="stFilters">'+nav('pace',opts,'Рука, палец, знак или пара')+nav('type',modes(d.items),'Материал')+
+      nav('familiar',{all:'Любая встреча',fresh:'Впервые',known:'Встречалось раньше'},'Знакомство')+'</div>';
+    const {list,count,reference:best}=S.tempo(d.items,s.pace,s.type,s.familiar);
+    const cutoff=Math.max(0,Math.min(85,...list.filter(v=>v.n>=30).map(v=>Math.floor((v.low-2)/5)*5)));
+    const percent=n=>Math.max(0,Math.min(100,100*(n-cutoff)/(100-cutoff)));
+    const x=(n)=>percent(n).toFixed(3)+'%';
+    const bar=v=>'<div class="paceLine'+(v.n<30?' light':'')+'"><b>'+band(v)+'</b>'+
+      '<div class="paceArea"><i class="paceRef" style="left:'+x(95)+'"></i><i class="paceBand" style="left:'+x(v.low)+';right:calc(100% - '+x(v.high)+')"></i>'+
+      '<em style="left:'+x(v.accuracy)+'"></em></div><span>'+showPct(v.accuracy)+'</span><small>'+fmt(v.n)+'</small></div>';
+    const graph='<div class="paceChart"><div class="paceLine axis"><span>WPM</span><div><span>'+cutoff+'%</span><span>100%</span></div><span>Точно</span><span>Знаков</span></div>'+
+      list.map(bar).join('')+'</div>';
+    const evidence=best?guide(band(best)+' WPM','Чаще всего точность от 95% встречалась в этом диапазоне. В нём '+fmt(best.n)+' наблюдений. Это описание твоих подходов без ограничения скорости.'):
+      empty('Устойчивый диапазон пока не виден. Для него нужно от 30 позиций в полосе и от 95% попаданий с первого раза.');
+    return card(head('Скорость перед нажатием')+controls+
+      (count?evidence+graph+note('Точка — точность. Черта — ориентировочный 95% интервал Уилсона. Вертикаль отмечает 95% точности. Бледные строки — меньше 30 знаков, край шкалы обрезан для них.'):
+        empty('Пока нет непрерывных отрезков из десяти завершённых интервалов перед такими нажатиями.'))+
+      prompt('Точные значения и способ расчёта',
+        (count?table(['WPM','Позиций','Промахи','Точность','Нижняя граница','Верхняя'],list.map(v=>[band(v),fmt(v.n),fmt(v.bad),
+          showPct(v.accuracy),showPct(v.low),showPct(v.high)])):'')+
+        '<p>Берём время последних десяти завершённых интервалов до этой позиции. Текущий промах и его исправление в собственный темп не входят. После паузы или долгой остановки набираем окно заново. Один WPM соответствует пяти знакам в минуту.</p>'+
+        '<p>Считаем непустые знаки и показываем самый наполненный непрерывный диапазон с точностью от 95%. Окна пересекаются, поэтому границы приблизительны. Связь с темпом сама по себе не означает, что причиной ошибки стала скорость.</p>'));
+  }
+  function wordsView(){
+    const words=cache.words??=F.lexicon(d.words);
+    const needle=s.query.toLocaleLowerCase('ru');
+    const matches=words.filter(v=>v.token.toLocaleLowerCase('ru').includes(needle));
+    const current=matches.find(v=>v.token===s.token)||matches[0],summary=d.words.filter(v=>v.complete);
+    const fresh=summary.filter(v=>!v.seen),known=summary.filter(v=>v.seen);
+    const moment=(name,a)=>[name,fmt(a.length),showPct(K.pct(a.filter(v=>!v.bad).length,a.length)),times(K.mid(a.map(v=>v.ms)))];
+    const labelWord=k=>monoText(k.length>32?k.slice(0,30)+'…':k);
+    const prefix=s.prefix||current?.token.slice(0,3)||'';
+    const data=prefix?S.slices(d,prefix):{all:[],prefix:[]};
+    const tableRows=(s.position==='first'?data.prefix:data.all).flatMap(g=>[[K.names[g.type]+' · впервые',g.fresh],[K.names[g.type]+' · повтор',g.known]]).filter(([,v])=>v.n);
+    const body=!words.length?empty('Для сравнения нужно хотя бы одно завершённое слово или группа.'):
+      table(['Встреча','Слов и групп','Целиком без ошибок','Медиана внутри'],[moment('Впервые',fresh),moment('Повтор',known),moment('После смены дня',known.filter(v=>v.gapDays>=1))])+
+      note('Первая встреча считается по завершённым словам во всей доступной хронологии этой раскладки и постановки. В коде имена и знаки разделены. Специальные вставки учитываются как знакомство.');
+    const history=current?'<div class="studyTarget" id="stWord">'+head(labelWord(current.token),K.names[current.type])+
+      units([['В выборке',fmt(current.shown),fmt(current.days)+' дн.'],['К последней встрече',fmt(current.visits),'с учётом истории'],
+        ['Самая первая',times(current.initial),current.first?date(current.first.at):'вне выборки'],['Последние три',times(current.recent),date(current.last.at)],
+        ['В другой день',times(current.later?.ms),current.later?date(current.later.at):'пока нет встречи']])+
+      prompt('Встречи по порядку',table(['К событию','Дата','До этого','С прошлого раза','Промахи','Внутри','Всё слово'],current.rows.slice(-s.limit).map(v=>[
+        event(v.id,v.i,points(v.id).trace.keys[v.i].t),date(v.at),fmt(v.seen),v.prior==null?'—':v.gapDays?fmt(v.gapDays)+' дн.':seconds(v.at-v.prior),
+        fmt(v.bad),times(v.ms),times(v.duration)]))+more(s.limit,current.rows.length))+'</div>':'';
+    const byWord=current?table(['Слово или группа','Встречи','Дней','С ошибкой','Впервые','Последние три'],
+      matches.slice(0,s.limit).map(v=>[btn('stWord',labelWord(v.token),v.token,'aria-pressed="'+(v===current)+'"'),fmt(v.shown),fmt(v.days),
+        fmt(v.bad),times(v.initial),times(v.recent)]))+more(s.limit,matches.length):empty('Совпадений в выбранном материале нет.');
+    return card(head('Знакомые и новые слова')+body)+
+      card(head('Одна связка в разных условиях',tab('position',{first:'В начале',all:'Где угодно'}))+
+        '<div class="labLine">'+input('prefix','Связка до пяти знаков',5)+(prefix?label(prefix):'')+'</div>'+
+        (tableRows.length?quickRows(tableRows):empty('Нет таких полных примеров. Выбери другое сочетание или положение.'))+
+        note('Сравниваем одно и то же движение. Промах относится к последнему знаку. Поиск чувствителен к регистру.'))+
+      card(head('Словарь · '+fmt(matches.length),input('query','Найти по части слова',60))+history+byWord+
+        note('Для каждого слова берём медиану чистых интервалов внутри, без входа с пробела. При повторе — медиану последних трёх доступных встреч. Длительность всего слова включает исправления.'));
+  }
+  function costView(){
+    const ledger=cache.cost??=K.ledger(d.seqs,d.mode,true);
+    const include=s.stalls==='with',val=v=>S.cost(v,include),total=ledger.total,all=val(total);
+    const rows=ledger.rows.filter(v=>val(v)>0).sort((a,b)=>val(b)-val(a));
+    const top=rows.slice(0,5),keys=Object.keys(S.prices).filter(k=>include||k!=='stall');
+    const legend='<div class="studyLegend">'+keys.map(k=>'<span class="skillDot bill-'+k+'">'+S.prices[k]+'</span>').join('')+'</div>';
+    const display=top.map(v=>'<div class="billRow"><strong>'+mono(safeKey(v.key))+'</strong><div class="billLine">'+
+      keys.map(k=>v[k]?'<span class="bill-'+k+'" title="'+S.prices[k]+' · '+seconds(v[k])+'" style="width:'+(100*v[k]/val(top[0])).toFixed(4)+'%"></span>':'').join('')+
+      '</div><b>'+seconds(val(v))+'</b><small>'+showPct(K.pct(val(v),all))+'</small></div>').join('');
+    const events=ledger.events.filter(x=>include||x.kind!=='stall').sort((a,b)=>b.ms-a.ms);
+    return card(head('Где добавляется время',tab('stalls',{with:'Все интервалы',without:'Без остановок'}))+
+      units([['Сверх медианы',seconds(all),'оценка по позициям'],['Исправление',seconds(total.repair),'измерено напрямую'],
+        ['Первые пять',showPct(K.pct(top.reduce((n,v)=>n+val(v),0),all)),'доля времени сверх базы'],['Остановки',fmt(ledger.interruptions),'дольше '+seconds(Takt.STALL)]])+
+      (top.length?'<div class="billChart">'+display+'</div>'+legend:empty('Пока нет измеримых задержек в этой выборке.'))+
+      note('Один и тот же отрезок попадает только в одну статью. Это оценка превышения обычного ритма. Ускорения не вычитаются, поэтому итог нельзя считать обещанной экономией.')+
+      prompt('Откуда берутся числа','<p>База — медиана минимум 12 чистых обычных интервалов того же подхода и типа входа. Отдельно считаются начало, середина и разделители. По возможности учитываем вид материала.</p>'+
+        '<p>У промаха отдельно считаем лишнее время до него и полное время исправления. До трёх замедленных входов сразу следом относим к исходному знаку. Остановка обрывает цепочку. Совпадение во времени не устанавливает причину.</p>'+
+        note('Без базы · '+fmt(ledger.missing)+'. Без замера исправления · '+fmt(ledger.unfinished)+'.')))+
+      (rows.length?card(head('Разбивка по клавишам')+table(['Клавиша','Встречи',...keys.map(k=>S.prices[k]),'Всего','На позицию'],
+        rows.slice(0,s.limit).map(v=>[btn('stOpen',label(v.key),v.key),fmt(v.first),...keys.map(k=>seconds(v[k])),seconds(val(v)),times(val(v)/v.first)]))+
+        more(s.limit,rows.length)+prompt('Самые длинные эпизоды',table(['К событию','Отнесено к','Статья','Время'],events.slice(0,s.limit).map(x=>{
+          return [event(x.id,x.i,points(x.id).trace.keys[x.i].t),label(x.source),S.prices[x.kind],times(x.ms)];
+        }))+more(s.limit,events.length))):'');
+  }
+  function watchView(){
+    const w=cache[s.watch]??=W.audit(raw.sessions,raw.seqs,s.watch),a=w.combined;
+    const line=(name,c)=>[name,fmt(c.n),fmt(c.hit),fmt(c.falseAlarm),fmt(c.miss),fmt(c.quiet),showPct(K.pct(c.hit,c.yes)),fmt(c.censored)];
+    const board=head('Можно ли заметить серию заранее',tab('watch',{live:'Во время набора',replay:'Пересчёт архива'}))+
+      '<p>'+(s.watch==='live'?'Сигналы из новых записей, сохранённые во время набора.':'Проверка правила на старых подходах без сохранённых прогнозов. Результат получен задним числом.')+
+      ' Наблюдение не меняет упражнения.</p>';
+    const reports=a.n?units([['Проверок',fmt(a.n),'по 5 с впереди'],['Сигналов',fmt(a.yes),'две и более перемены'],
+      ['Подтвердилось',fraction(a.hit,a.yes),showPct(K.pct(a.hit,a.yes))+' от сигналов'],['Ложных',fmt(a.falseAlarm),'без начала серии'],
+      ['Пропущено',fmt(a.miss),'в проверенных окнах']])+
+      table(['Перед прогнозом','Окон','Верно','Ложный','Пропуск','Тихо','Из сигналов','Обрыв'],
+        w.checks.map((x,i)=>line(w.windows[i]+' с',x)).concat([line('Любое окно',a)])):
+      empty('Для прогноза нужны минимум 70 секунд непрерывной истории и полные 5 секунд проверки. Если замеров мало, окно пропускаем.');
+    const id=Math.min(s.episode,w.episodes.length-1),e=w.episodes[id];
+    const signals=w.marks.filter(v=>v.result!=null);
+    const rate=a.n?'<div class="stRisk">'+
+      '<span>Доля окон с началом серии · '+showPct(K.pct(a.hit+a.miss,a.n))+'</span>'+
+      '<span>После сигнала · '+showPct(K.pct(a.hit,a.yes))+'</span>'+
+      '<span>Без сигнала · '+showPct(K.pct(a.miss,a.n-a.yes))+'</span>'+
+      '<span>Замечено из доступных серий · '+stat(a.hit,a.hit+a.miss)+'</span></div>':'';
+    const details=signals.length?prompt('К чему относились сигналы',table(['Подход','Время','Серия в следующие 5 с','Признаки'],
+      signals.slice(0,s.limit).map(v=>[date(points(v.id).startedAt),time(v.at),v.result?mark('Да'):'Нет',
+        [...new Set(v.mask.flatMap(W.alerts))].join(' · ')]))+more(s.limit,signals.length)):'';
+    const methodology=prompt('Как устроена проверка','<p>Серия — минимум три позиции с промахом за пять секунд. Пересекающиеся серии объединяем. Каждые пять секунд сравниваем недавний отрезок с предыдущей минутой того же подхода. Если изменились сразу два признака в одном окне, отмечаем сигнал.</p>'+
+      '<p>Попадание засчитывается, если в следующие пять секунд началась серия. Окна без достаточной истории, после паузы и без полного продолжения не дают ложных тревог. Четыре окна видят один и тот же ход набора, складывать их нельзя.</p>');
+    if(!e)return card(board+reports+rate+details+methodology)+card(empty('В выбранных подходах нет отмеченных серий этого типа записи.'));
+    const data=v=>[showPct(v.jitter==null?null:100*v.jitter),times(v.hold),showPct(v.overlap==null?null:100*v.overlap),
+      times(v.median),times(v.fix),stat(v.near,v.n),fmt(v.balance,2)];
+    const obs=e.before.map(v=>v&&v.mask>=0?[data(v.now),data(v.base)]:null);
+    const changes=table(['Признак',...w.windows.map(k=>k+' с')],W.factors.map((k,i)=>[k,...obs.map((v,j)=>
+      v?'<div class="stCompare">'+mark(v[0][i],e.before[j].mask&(1<<i)?'warn':'')+'<small>'+v[1][i]+'</small></div>':'—')]));
+    return card(board+reports+rate+details+methodology)+card(head('Перед первой ошибкой в серии',event(e.id,e.i,e.t))+
+      '<div class="stChips">'+w.episodes.slice(0,Math.max(s.limit,id+1)).map((v,i)=>btn('stEpisode','№ '+(i+1)+' · '+fmt(v.n)+' поз.',String(i),'aria-pressed="'+(i===id)+'"')).join('')+'</div>'+
+        more(s.limit,w.episodes.length)+note(date(points(e.id).startedAt)+' · позиций с промахом '+fmt(e.n)+'. Сверху — перед серией, ниже — в предыдущую минуту. Янтарным выделены изменения по правилу.')+
+        (obs.some(Boolean)?changes:empty('До первой ошибки не набрана минута для сравнения.'))+
+        note('Данные этого разбора привязаны к началу серии после факта. Момент реального прогноза мог отличаться. Асимметрия — отношение левой медианы к правой, разброс — MAD к медиане.'));
+  }
+  function choicesView(){
+    const groups=[];
+    for(const seq of raw.seqs)for(const v of seq){
+      const r=v.r;
+      const g=v.p.group;if(!g?.focus||g.pos!==v.p.e.pos)continue;
+      groups.push({r,g,v});
+    }
+    if(!groups.length)return '';
+    const labels=x=>x.g.strategy?Protocol.strategies[x.g.strategy]:x.g.why;
+    const sources=[...K.split(groups,labels)].sort((a,b)=>b[1].length-a[1].length);
+    const line=sources.map(([name,a])=>'<div><span>'+name+'</span><div class="meterLine"><i style="width:'+
+      (100*a.length/sources[0][1].length).toFixed(2)+'%"></i></div><b>'+fmt(a.length)+'</b></div>').join('');
+    const selected=groups.filter(v=>v.g.decision||v.g.strategy);
+    const evidence=selected.length?prompt('Почему была выбрана конкретная группа',table(['К событию','Движение','Подбор','Измерения','Профиль','Признаки','Метод'],
+      selected.slice().reverse().slice(0,s.limit).map(x=>{
+        const k=x.g.decision;
+        return [event(x.r.sessionId,x.v.p.i,x.v.t),label(x.g.focus),labels(x),
+          k?.features.length?k.features.map(name=>Protocol.features[name]).join(' · '):'—',
+          k?'×'+fmt(k.profile/100,2):'—',k?'×'+fmt(k.timing/100,2):'—',k?.method?'×'+fmt(k.weight,2):'—'];
+      }))+more(s.limit,selected.length)+note('Коэффициенты относятся к моменту выбора. В строках для покрытия карты, ручного выбора и парного сравнения общей оценки может не быть.')):'';
+    return card(head('Что попало в тренировку',fmt(groups.length)+' из '+fmt(raw.sessions.reduce((sum,r)=>sum+r.trace.groups.length,0))+' групп')+
+      '<div class="stChoices">'+line+'</div>'+note('Считаем только начатые вставки. Количество показов само по себе не говорит, помогли ли они.')+evidence);
+  }
+  function effect(){
+    const records=cache.trials??=L.evaluate(archiveRows,raw.sessions).reverse();
+    const policy=L.policy(records);
+    const counts=raw.sessions.filter(r=>r.trace.study);
+    const recent=counts.at(-1)?.trace.study;
+    const mode=recent?Purpose.profile(series.ref.config,recent.goal,recent.mix).title:'—';
+    const yes=records.filter(v=>v.ok).length;
+    const panel=card(head('Что даёт дополнительная практика',action('settings','Настроить','settings'))+
+      '<p>До старта «Такт» ищет два движения с похожей точностью, ритмом и числом встреч. Случайно выбирает одно для дополнительного показа. Второе остаётся в обычных заданиях. Сравниваем изменения обоих.</p>'+
+      units([['Новых записей',fraction(counts.length,raw.total),'с условиями до начала'],['Сравнений',fmt(records.length),'назначено заранее'],
+        ['Выполнено',fmt(yes),'без смены условий'],['Профиль',mode,'в последней новой записи']])+
+      (!records.length?empty(!counts.length?'В этих подходах ещё не было заранее назначенных сравнений. Восстановить их задним числом нельзя.':
+        !recent.experiments?'В последней записи проверки были отключены. Их можно включить в настройках.':
+        'Сопоставимых назначений пока нет. Нужны микс или слова, подстройка, хронология и достаточно обычных встреч в сходных условиях.'):'')+
+      note('По умолчанию парная проверка включена. Один или два показа входят в общий лимит подстройки. Короткий подход можно остановить как обычно.'));
+    const strategies=Object.entries(policy).map(([method,v])=>
+      '<div class="stMethod"><div class="labLine"><h3>'+L.methods[method]+'</h3><b class="mono">'+mark('×'+fmt(v.weight,2),v.weight===1?'':v.weight<1?'warn':'mint')+'</b></div>'+
+      '<p>'+(v.enough?v.hold&&v.weight===1?'Есть ухудшение на остальных знаках':v.weight>1?'Дополнительный приоритет':v.weight<1?'Сниженный приоритет':'Результат неоднороден':'Пока обычный приоритет')+'</p>'+
+      '<div class="meterLine"><i style="width:'+Math.min(100,v.n/8*100)+'%"></i></div>'+
+      note('Сравнений · '+fmt(v.n)+' (нужно 8). Дней · '+fmt(v.days)+' (нужно 3).')+
+      '<dl><dt>Улучшение / ухудшение</dt><dd>'+fraction(v.up,v.down)+'</dd><dt>Точность</dt><dd>'+delta(v.acc,' п. п.')+
+      '</dd><dt>Выигрыш по времени</dt><dd>'+delta(v.pace,'%')+'</dd><dt>Фон ухудшился</dt><dd>'+fraction(v.spill,v.observed)+'</dd><dt>Один / два показа</dt><dd>'+fraction(v.one.n,v.two.n)+'</dd></dl></div>').join('');
+    const summary=card(head('Может ли измениться подбор')+'<div class="stDuo">'+strategies+'</div>'+
+      note('Показана оценка по выбранной серии. При запуске учитывается доступная история в тех же условиях. Веса меняются только при включённых проверках.')+
+      prompt('Условия изменения весов','<p>Для обоих движений нужно по 5 обычных встреч, включая 4 чистых, через 7 дней или, если их не хватает, на следующий день. Один подход даёт не более одного голоса. Пустые дни не считаются поражением.</p>'+
+        '<p>Нужно не меньше 8 сравнений за 3 разных дня и от 70% однонаправленных результатов. Для положительного голоса — выигрыш от 2 п. п. без потери во времени больше 2% или от 5% во времени без потери точности. Для отрицательного — наоборот. Затем смотрим на медианы.</p>'+
+        '<p>По другим клавишам нужно 30 позиций и 20 чистых измерений до и после. Если в половине из четырёх и более проверок их точность падает от 2 п. п. или время растёт от 10%, усиливать метод не будем.</p>'+
+        '<p>Множитель ограничен диапазоном от 0,88 до 1,12. Частоту одного и двух показов сравниваем отдельно. Проверка на одном человеке подвержена случайности, а обычная практика продолжается. Это рабочий ориентир.</p>'));
+    if(!records.length)return panel+choicesView()+summary;
+    const index=Math.min(s.record,records.length-1),r=records[index],source=points(r.id);
+    const x=source.trace.study.trial;
+    const body=records.slice(0,Math.max(s.limit,index+1)).map((v,i)=>[
+      btn('stRecord',date(v.started),String(i),'aria-pressed="'+(i===index)+'"'),label(v.train),label(v.control),L.methods[v.method],fraction(v.finished,v.dose),
+      v.ok?mark(v.status):mark(v.status,'warn')]);
+    const overview=card(head('Протоколы сравнений')+table(['Подход','Дополнительно','Сравнение','Окружение','Показов','Состояние'],body)+more(s.limit,records.length));
+    const cell=v=>v.n?'<div class="stCompare">'+accuracy(v)+' · '+times(v.ms)+'<small>'+fmt(v.bad)+' промахов из '+fmt(v.n)+' · чистых '+fmt(v.timed)+'</small></div>':'—';
+    const rows=[['До подбора',...r.baseline.map(cell),'—','—']];
+    for(const [key,name] of Object.entries(L.windows)){
+      const v=r.follow[key];
+      rows.push([name,...v.pair.map(cell),v.mixed?mark('Снова в подборе','warn'):delta(v.delta?.accuracy,' п. п.'),delta(v.delta?.pace,'%')]);
+    }
+    const targets=source.trace.groups.filter(g=>g.strategy==='trial');
+    const assigned=x.words.map((word,i)=>{
+      const seg=targets[i],e=seg?source.trace.keys.findIndex(k=>k.pos===seg.pos):-1;
+      const link=e>=0?event(r.id,e,source.trace.keys[e].t):mark('Не начато','warn');
+      return '<div>'+monoText(word)+' · встреч до старта '+fmt(x.seen[i])+' · '+link+'</div>';
+    }).join('');
+    const detail=card('<div id="stTrial">'+head(label(r.train)+' и '+label(r.control),date(r.started))+'</div>'+
+      '<p>'+L.methods[r.method]+' · назначено '+fmt(r.dose)+', начато '+fmt(r.delivered)+', завершено '+fmt(r.finished)+'. '+r.status+'.</p>'+
+      (r.ok?note((r.protectDays===7?'План на неделю':'План до следующего дня')+
+        ' · в тех же условиях оба движения остаются в обычных заданиях.'+
+        (r.extraAt?' Повторный специальный подбор · '+date(r.extraAt)+'. Более поздние встречи не учитываются.':'')):'')+
+      '<div class="stAssign">'+assigned+'</div>'+
+      table(['Когда',label(r.train)+' · подбиралось',label(r.control)+' · обычно','Δ точности','Δ времени'],rows)+
+      note('Зелёный плюс — выигрыш специально выбранного движения с учётом изменения второго. Сравниваем отдельно точность в процентных пунктах и относительное сокращение времени. Прочерк означает, что сравнения нет.')+
+      prompt('Остальные клавиши и ограничения',table(['В этом подходе','Позиции','Точность','Медиана'],[['Перед показом',r.side.before],['После',r.side.after]].map(([k,v])=>[k,fmt(v.n),accuracy(v),times(v.ms)]))+
+        (r.side.background?table(['Внутри слов и строк','Позиции','Точность','Медиана','Δ точности','Δ времени'],
+          [['До',r.side.background,null],...Object.entries(r.side.controls).map(([k,x])=>[L.windows[k],x.sample,x.change])].map(([name,v,change])=>
+            [name,fmt(v.n),accuracy(v),times(v.ms),delta(change?.accuracy,' п. п.'),delta(change?.pace,'%')])):'')+
+        '<p>Остальные клавиши берём из обычного материала без знаков сравниваемых движений. Это грубая проверка общего изменения темпа. Ранние и поздние отрезки могут отличаться по составу.</p>'+
+        '<p>На следующий день и через неделю учитываем доступные подходы в тех же условиях. При дополнительном подборе до проверки, смене подсказок или пропущенных показах такие данные не меняют вес.</p>'));
+    return panel+overview+detail+summary+choicesView();
+  }
+  function report(){
+    if(currentPage==='effect')return effect();
+    const wrap='<div class="stTop"><div class="stSections" role="group" aria-label="Измерения навыка">'+
+      Object.entries(sections).map(([k,title])=>btn('st:tab',title,k,'aria-pressed="'+(k===s.tab)+'"')).join('')+'</div>'+
+      btn('stSave',icon('save')+'Отчёт JSON')+'</div>'+conditions();
+    const view={map,mistake,touch,fingers:fingersView,tempo:tempoView,words:wordsView,time:costView,watch:watchView};
+    const body=!d.items.length&&s.tab!=='watch'?card(empty('Здесь нет таких позиций. Попробуй выбрать обычный поток или всю серию.')):view[s.tab]();
+    return '<div class="stBar">'+wrap+'</div>'+body;
+  }
+  function render(page,ref,helpers){
+    currentPage=page;
+    ({head,card,table,units,times,time,goEvent,strip,btn,launch,fraction}=helpers);
+    if(series!==ref){
+      const old=series;
+      series=ref;archiveRows=allSessions();cache={};
+      if(old?.id!==series.id){const tab=s.tab;s=fresh();s.tab=tab}
+      else{s.episode=0;s.record=0;s.limit=12}
+      raw=F.data(series.rows,archiveRows,'all');
+      s.watch=raw.sessions.some(r=>r.trace.study)?'live':'replay';
+      d=S.subset(raw,s.mode);
+    }
+    if(!raw.traced)return card(head('Нужна хронология')+empty('Подробные данные доступны для завершённых подходов с образцом и включённой записью нажатий. Старые сводки остаются в обзоре.')+
+      action('settings','Настроить запись','settings'));
+    return report();
+  }
+  function refresh(target='',focus=''){
+    const open=[...$('lab').querySelectorAll('details[open]')].map(v=>v.querySelector('summary')?.textContent);
+    $('lab').innerHTML=report();
+    for(const el of $('lab').querySelectorAll('details'))if(open.includes(el.querySelector('summary')?.textContent))el.open=true;
+    if(focus)$(focus)?.focus({preventScroll:true});
+    if(target)$(target)?.scrollIntoView({block:'nearest'});
+    const dayStrip=$('lab').querySelector('.stDays');
+    if(dayStrip)dayStrip.scrollLeft=dayStrip.scrollWidth;
+  }
+  function change(key,value){
+    if(key==='width')value=Number(value);
+    s[key]=value;s.limit=12;
+    if(key==='mode'){d=S.subset(raw,value);cache={}}
+    if(key==='width'||key==='mode'){s.selected='';s.find=''}
+    if(key==='watch')s.episode=0;
+    if(key==='query')s.token='';
+    if(key==='finger')s.route='';
+    if(key==='tab')s.limit=12;
+  }
+  function save(){
+    const body=S.findings(s.tab==='watch'?raw:d,archiveRows,true);
+    const url=URL.createObjectURL(new Blob([JSON.stringify(body)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='Такт-навык-'+d.sessions.at(-1).sessionId+'.json';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function step(key,x){
+    if(!key?.startsWith('st'))return false;
+    let target='';
+    if(key==='stSave'){save();return true}
+    if(key==='stShift'){s.shift=!s.shift;s.selected='';s.find=''}
+    if(key==='stMore')s.limit+=24;
+    if(key==='stOpen'){s.tab='map';s.width=x.length;s.find='';s.selected=x;s.limit=12;s.shift=x.length===1&&!!K.place(x,series.ref.config.lang).shift;target='stTarget'}
+    if(key==='stItem'){
+      s.selected=x;target='stTarget';
+      if(!s.find||!x.toLocaleLowerCase('ru').includes(s.find.toLocaleLowerCase('ru').replaceAll('␣',' ')))s.find='';
+      if(x.length===1&&K.printed(x))s.shift=!!K.place(x,series.ref.config.lang).shift;
+    }
+    if(key==='stExample'){s.tab='words';s.query='';s.token=x;s.prefix='';target='stWord'}
+    if(key==='stWord'){s.token=x;s.prefix='';target='stWord'}
+    if(key==='stRelated'){s.related=x;target='stRelated'}
+    if(key==='stRoute'){s.route=x;target='stPath'}
+    if(key==='stEpisode')s.episode=Number(x);
+    if(key==='stRecord'){s.record=Number(x);target='stTrial'}
+    if(key==='stFind'||key==='stClear')change(x,key==='stFind'?$('st-'+x).value:'');
+    if(key.startsWith('st:'))change(key.slice(3),x);
+    refresh(target,key==='stFind'?'st-'+x:'');
+    return true;
+  }
+  function select(el){
+    if(!el.dataset.study||!raw?.traced)return false;
+    change(el.dataset.study,el.value);refresh('',el.id);return true;
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&e.target.matches?.('.stSearch input')){
+      e.preventDefault();step('stFind',e.target.id.slice(3));
+    }
+  });
+  return {render,step,select};
+})(Kinetics,Fluency,Watch,Learning,Study);
+
+
 /* Исследование серии. Временная шкала всегда принадлежит одному подходу. */
 const Insights=(()=>{
   const H=Chronicle;
-  const titles={summary:'Обзор',mistakes:'Ошибки',mirrors:'Зеркала',combos:'Сочетания',timeline:'Хронология',rhythm:'Движения',memory:'Память'};
+  const titles={summary:'Обзор',study:'Навык',effect:'Эффект',mistakes:'Ошибки',mirrors:'Зеркала',combos:'Сочетания',timeline:'Хронология',rhythm:'Движения',memory:'Память'};
   const actionNames={shift:'Shift',caps:'Caps Lock',erase:'Backspace',repeat:'Автоповтор',layout:'Чужая раскладка',hintOn:'Показ клавиш',hintOff:'Скрытие клавиш',outside:'Вне ряда',tab:'Tab'};
   let page='summary',series,values,rows=[],current=null,pos=0,sessionId='',detail=null,playback=0,speed=1,playing=false;
   let comboSize=2,word='',filter='',kind='all',sort='priority',offset=0,comboCache=null,cycle=0;
@@ -5209,9 +7242,9 @@ const Insights=(()=>{
   const goEvent=(r,i,label)=>btn('jump',label,r.sessionId+':'+i);
   function tabs(ref){
     stop();
-    if(['mistakes','mirrors'].includes(page)&&ref.ref.config.style==='free')page='summary';
+    if(['mistakes','mirrors','study','effect'].includes(page)&&ref.ref.config.style==='free')page='summary';
     return '<div class="labTabs" role="group" aria-label="Разделы статистики">'+Object.entries(titles)
-      .filter(([k])=>!['mistakes','mirrors'].includes(k)||ref.ref.config.style!=='free').map(([k,v])=>btn('page',v,k,'aria-pressed="'+(page===k)+'"')).join('')+'</div>';
+      .filter(([k])=>!['mistakes','mirrors','study','effect'].includes(k)||ref.ref.config.style!=='free').map(([k,v])=>btn('page',v,k,'aria-pressed="'+(page===k)+'"')).join('')+'</div>';
   }
   function open(key,r){
     stop();page=key;sessionId=r?.sessionId||'';pos=0;cycle=0;offset=0;word='';filter='';comboCache=null;
@@ -5232,6 +7265,7 @@ const Insights=(()=>{
     if(page==='combos')combinations();
     if(page==='memory')memoryPane();
     if(page==='rhythm')motions();
+    if(page==='study'||page==='effect')$('lab').innerHTML=StudyView.render(page,series,{head,card,units,table,times,time,goEvent,strip,btn,launch,fraction});
   }
   function stop(){
     clearTimeout(playback);playing=false;
@@ -5240,6 +7274,7 @@ const Insights=(()=>{
   function click(b,show){
     const key=b.dataset.lab,x=b.dataset.x;
     if(!key)return false;
+    if((page==='study'||page==='effect')&&StudyView.step(key,x))return true;
     if(page==='mirrors'&&MirrorView.step(key,x))return true;
     if(key==='page'){page=x;show();return true}
     if(key==='jump'){
@@ -5279,6 +7314,7 @@ const Insights=(()=>{
     return true;
   }
   function change(el){
+    if((page==='study'||page==='effect')&&StudyView.select(el))return true;
     if(page==='mirrors'&&MirrorView.select(el))return true;
     if(page==='timeline'&&el.id.startsWith('mirrorNote:')){stop();MirrorView.annotate(el);return true}
     if(el.id==='labSession'){sessionId=rows[+el.value].sessionId;pos=0;mount(series,values)}
@@ -5314,6 +7350,7 @@ const Insights=(()=>{
     if(!current){$('lab').innerHTML=noTrace();return}
     const tr=current.trace,keys=tr.keys;
     detail=H.details(current);
+    detail.kinetics=Kinetics.inspect(current,detail.list);
     const options=rows.map((r,i)=>dateText(r.startedAt)+' · '+fmt(r.stats.presses)+' наж. · №'+(i+1));
     const controls='<div class="labTools">'+(rows.length>1?selectMenu('labSession',options,String(rows.indexOf(current)),'Подход для просмотра'):'')+
       btn('csv','Выгрузить CSV '+icon('save'))+'<button class="link" data-save="'+current.sessionId+'">JSON '+icon('save')+'</button></div>';
@@ -5390,7 +7427,21 @@ const Insights=(()=>{
       (context?'<div class="eventText"><code>'+context+'</code><small>'+group+'</small></div>':'')+'</div>'+
       units([['Интервал',times(e.dt)],['Удержание',times(H.diff(e.up,e.t))],['Зазор',times(gap)],
         ['Отпускание',time(e.up)],['С паузами',time(e.wall)],...(p.bad?[['Исправление',times(p.fix)]]:[])])+
-      (values.free?'':MirrorView.timeline(current,detail.list,p,pos));
+      (values.free?'':eventContext(detail.kinetics[e.pos],pos-p.i)+MirrorView.timeline(current,detail.list,p,pos));
+  }
+  function eventContext(v,n){
+    if(!v)return '';
+    const f=Kinetics.fields(v,n),m=f.fingerMove,strategy=v.p.group?.strategy;
+    const labels=f.signs.map(k=>'<span>'+Kinetics.tags[k]+'</span>').join('');
+    const info=v.p.group?.decision;
+    const explanation=info?'<div>При выборе · профиль ×'+fmt(info.profile/100,2)+' · признаки ×'+fmt(info.timing/100,2)+
+      (info.features.length?' ('+info.features.map(k=>Protocol.features[k]).join(', ')+')':'')+
+      (info.method?' · '+Learning.methods[info.method].toLowerCase()+' ×'+fmt(info.weight,2):'')+
+      (info.state?' · '+Fluency.states[info.state][1]:'')+'</div>':'';
+    const pace=f.wpmBefore==null?'':' · '+fmt(f.wpmBefore,1)+' WPM до первой попытки';
+    const route=m?' · '+mono(pretty(m.from+m.to))+' за '+times(m.span)+' · клавиш между ними '+fmt(m.skip)+(m.back?' · возврат':''):'';
+    return '<div class="eventMechanics">'+(labels?'<div>'+labels+'</div>':'')+'По схеме · '+htmlText(v.place.finger||'без привязки')+route+pace+
+      (strategy?' · '+Protocol.strategies[strategy]:'')+explanation+'</div>';
   }
   function play(){
     if(!current)return;
@@ -5406,16 +7457,20 @@ const Insights=(()=>{
   function exportCSV(r){
     const enc=x=>{const s=String(x??'').replace(/\n/g,'↵');return '"'+(typeof x==='string'&&/^[=+\-@\t\r]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'};
     const lines=[['event','index','position','segment','active_ms','wall_ms','up_active_ms','interval_ms','hold_ms','gap_ms','want','actual','code','shift','caps_lock','attempt','ok','context','focus','reason','shift_side',
-      'mirror_opportunity','mirror_key','mirror_hit','target_mirror_key','target_mirror_hit','mirror_note','memory_layer']];
+      'mirror_opportunity','mirror_key','mirror_hit','target_mirror_key','target_mirror_hit','mirror_note','memory_layer','strategy','error_tags','wpm_before','prior_hold_ms','entry_gap_ms','overlap','previous_target',
+      'next_in_group','finger_id','finger_from','finger_elapsed_ms','other_keys','direction','return_home','selection_profile_pct','selection_features','selection_feature_pct','selection_state','selection_method','selection_weight']];
     const tr=r.trace;
     for(const [i,e] of tr.keys.entries()){
       const p=detail.list[e.pos],prev=tr.keys[i-1],g=p.group;
       const x=values.free||p.i!==i?null:Mirror.trial(detail.list[e.pos-1],p,r.config.lang);
       const own=values.free||p.i!==i?null:Mirror.direct(p,r.config.lang);
+      const v=detail.kinetics[e.pos],f=v?Kinetics.fields(v,i-p.i):null,m=p.i===i?f?.fingerMove:null;
       lines.push(['key',i+1,e.pos+1,e.seg+1,e.t,e.wall,e.up,e.dt,H.diff(e.up,e.t),prev?.seg===e.seg?H.diff(e.t,prev.up):null,
         values.free?null:e.want,e.key,e.code,+e.shift,+e.caps,i-p.i+1,values.free?null:+(e.want===e.key),g?.text,g?.focus,g?.why,e.shiftSide,
         x?+x.eligible:null,x?.eligible?x.mirror:null,x?.eligible?+x.hit:null,
-        own?.mirror,own?+own.hit:null,(x?.hit||own?.hit)?r.mirrorNotes?.[e.pos]:null,g?.layer]);
+        own?.mirror,own?+own.hit:null,(x?.hit||own?.hit)?r.mirrorNotes?.[e.pos]:null,g?.layer,g?.strategy,f?.signs.join('|'),p.i===i?f?.wpmBefore:null,
+        p.i===i?f?.previousHold:null,p.i===i?f?.gap:null,p.i===i?f?.overlap:null,f?.after,f?.next,f?.finger,m?.from,m?.span,m?.skip,m?.dir,m?.back,
+        g?.decision?.profile,g?.decision?.features.join('|'),g?.decision?.timing,g?.decision?.state,g?.decision?.method,g?.decision?.weight]);
     }
     for(const a of tr.actions)lines.push([a.kind,'',a.pos+1,a.seg+1,a.t-(a.preMs||0),a.wall-(a.preMs||0),a.up,null,H.diff(a.up,a.t-(a.preMs||0)),null,a.want,a.key,a.code]);
     for(const p of tr.pauses)lines.push(['pause','',p.pos+1,p.seg+1,p.t,p.wall,null,null,null,null,null,null,null,null,null,null,null,null,null,p.reason]);
@@ -6123,7 +8178,7 @@ const Statistics = (()=>{
     if(Insights.click(b,show))return true;
     const {stat:key,value}=b.dataset;
     if(!key)return false;
-    if(['summary','mistakes','mirrors','timeline','combos'].includes(key)){
+    if(['summary','mistakes','mirrors','timeline','combos','study','effect'].includes(key)){
       const r=archive.get(selectedId);
       if(r){days=0;prefer(r);if(key!=='summary')singleId=r.sessionId;Insights.open(key,r);navigate('stats')}
       return true;
@@ -6229,6 +8284,24 @@ function recallReason(x){
   if(x.ratio!=null)return 'Дольше своего темпа на '+showPct((x.ratio-1)*100);
   return 'Медиана '+showMs(x.ms);
 }
+function coachNotes(){
+  if(!coach)return '';
+  const explanations=Protocol.features;
+  const notes=coach.checks().slice(0,3).map(x=>{
+    const reason=x.strategy==='entry'?showMs(x.gap)+' после отпускания пробела, у остальных '+showMs(x.base):
+      x.strategy==='transfer'?showMs(x.fresh)+' при первой встрече, в повторах '+showMs(x.base):
+      fmt(x.hits)+' из '+fmt(x.n)+(x.control?' · для сравнения '+fmt(x.other)+' из '+fmt(x.control):'');
+    return '<div class="recallItem">'+mono(pretty(x.label))+'<span class="recallReason">'+Protocol.strategies[x.strategy]+
+      (x.type?' · '+Kinetics.names[x.type]:'')+' · '+reason+'</span><span class="memorySource '+x.layer+'">'+Chronicle.layers[x.layer]+'</span></div>';
+  });
+  const flags=generate.priorities().filter(x=>x.features?.length).map(x=>mono(pretty(x.label))+' · '+x.features.map(k=>explanations[k]).join(', '));
+  return '<h3>Контекст и цель</h3><p>'+coach.purpose.title+' · '+(coach.purpose.domain==='flat'?'Равные веса для всех сочетаний.':
+    'Частые сочетания во встроенных примерах получают небольшой приоритет.')+'</p>'+
+    notes.join('')+(flags.length?'<p>Дополнительно учтены '+flags.join(' · ')+'</p>':'')+
+    (coach.trial||coach.held?'<p>'+(coach.trial?'В этом подходе запланировано парное сравнение.':'Идёт повторная проверка в обычном потоке.')+
+      (coach.weekly||coach.trial?.protectDays===7?' Два сочетания оставляем в обычном потоке для проверки через неделю.':'')+
+      ' Подробности появятся после завершения в разделе «Эффект».</p>':'');
+}
 function recallDialog(){
   const p=profile;
   if(!p)return;
@@ -6256,7 +8329,7 @@ function recallDialog(){
   showModal('Память подстройки','<p>'+configTitle(config)+' · '+config.lang.toUpperCase()+' · Постановка · '+topics[p.technique]+'</p>'+
     levels+'<h3>В ближайших строках</h3>'+(body||'<p>'+status+'</p>')+
     (Adapt.activeIn(config)?'<p>'+note+'В фокусе до четырёх движений. Когда на этом этапе хватает своих замеров, они определяют выбор.</p>':'')+
-    progress+'<details class="memoryNotes"><summary>Что учитывается</summary><p>На общей карте подходов · '+fmt(p.globalSessions)+
+    coachNotes()+progress+'<details class="memoryNotes"><summary>Что учитывается</summary><p>На общей карте подходов · '+fmt(p.globalSessions)+
     '. Для трудностей берём только ту же раскладку и постановку. Срезы и заданные повторы могут предложить разовую проверку. Сходные подходы совпадают по этапу, формату, таймеру и подсказкам.</p>'+
     '<p>Для проверки используем не более одной группы из четырёх. Уже показанный текст не меняется. Возвращаемся к трудным движениям через 1, 3, 7, 14 и 30 дней.</p></details>'+
     '<div class="actions">'+action('settings','Настроить','settings')+action('close','Готово','check','primary')+'</div>');
@@ -6342,6 +8415,16 @@ function blendIntoMix(ref,target=''){
   newSet(next,ref.limitSec,Adapt.feasible(next,target)?target:'');
   if(target)toast(Adapt.feasible(next,target)?[...target].map(viewKey).join(' → ')+' появится внутри обычного набора':'Для этой связки нет подходящего фрагмента. Открыт обычный микс.');
 }
+function goalsDialog(){
+  const comment=active()?' Изменения со следующего подхода.':'';
+  const sliders=Purpose.domains.map((name,i)=>'<label><span>'+Purpose.names[name]+'</span>'+
+    '<input type="range" aria-label="'+Purpose.names[name]+'" data-mix="'+i+'" min="0" max="10" step="1" value="'+prefs.mixWeights[i]+'">'+
+    '<output>'+prefs.mixWeights[i]+'</output></label>').join('');
+  return '<div class="pref"><span><b>Для чего тренируемся</b><small>Учитывать частоту сочетаний во встроенных примерах. На этапе доступны те же клавиши.'+comment+'</small></span>'+
+    selectMenu('goal',Purpose.names,prefs.goal,'Для чего тренируемся')+'</div>'+
+    '<div id="goalTuning"'+(prefs.goal==='custom'?'':' hidden')+'>'+sliders+
+    '<small id="goalHint" aria-live="polite">От 0 до 10. Чем больше число, тем важнее направление. Нужен хотя бы один ненулевой вес.</small></div>';
+}
 function settings(){
   const row=(key,title,tip)=>'<label class="pref"><span><b>'+title+'</b><small>'+tip+'</small></span><input type="checkbox" data-setting="'+key+'"'+(prefs[key]?' checked':'')+'></label>';
   showModal('Настройки',row('hints','Подсказки','Показывать клавиши и нужный палец')+
@@ -6350,6 +8433,7 @@ function settings(){
     row('trace','Хронология нажатий','Только в упражнении. В JSON можно восстановить набранный текст, включая ошибки и свободный набор.'+(active()?' Изменится со следующего подхода.':''))+
     '<div class="pref"><span><b>Память для подстройки</b><small>Выбирает историю для подбора упражнений. Новый подход всегда начинается с отметки «Новая».</small></span>'+
     selectMenu('memoryFor',{latest:'Последняя серия',...topics},prefs.memoryFor,'Память по постановке')+'</div>'+
+    goalsDialog()+row('experiments','Проверять пользу подстройки','В миксе и словах со включённой хронологией сравнивать два похожих движения. Учитывать результаты в будущих занятиях. Всё хранится в твоих подходах.'+(active()?' Со следующего подхода.':''))+
     '<div class="pref"><b>Размер текста</b><select id="zoom" aria-label="Размер текста">'+[['small','Меньше'],['regular','Обычный'],['large','Крупнее']].map(([k,v])=>'<option value="'+k+'"'+(prefs.size===k?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'+
     '<div class="actions"><button class="btn ghost" data-act="storage">'+icon('folder')+'Сохранение данных</button><button class="btn primary" data-act="close">Готово</button></div>');
 }
@@ -6374,6 +8458,7 @@ function help(){
     '<p>После промаха просто нажми нужную клавишу. Исправленные символы отмечены янтарным. Удержание клавиши не создаёт повторных попыток.</p>'+
     '<p><b>Дзен</b> продолжается, пока ты сам не закончишь. В остальных режимах тоже можно остановиться раньше. <kbd>Esc</kbd> ставит тренировку на паузу и возвращает к набору. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> завершает её.</p>'+
     '<p><b>Карта → За всё время</b> покажет накопление по дням и подходам. «Повторы» подсветят, где не хватает замеров. В «Статистике» сравни дни и одинаковые переходы в словах и группах.</p>'+
+    '<p><b>Статистика → Навык</b> показывает, где меняется ритм, что происходит до промаха и как движение получается в новых словах. В «Эффекте» можно проверить результат парного сравнения. Выбрать профиль текстов и отключить такие сравнения можно в настройках.</p>'+
     '<p><b>Статистика → Зеркала</b> сравнивает замены после разных клавиш. Например, после S нужна K, но нажалась L. Если помнишь, что произошло, выбери отметку рядом со временем промаха. Это можно сделать после завершения.</p>'+
     '<p>Если сменишь вкладку, включится пауза. Для проверки без подсказок скрой клавиши до первого нажатия. Новые подходы сразу сохраняются с новой постановкой, без подмен пальцев и взгляда вниз. Если что-то было иначе, поменяй только нужное поле. «Всё верно» подтверждает отметки по желанию.</p>'+
     '<p>На кнопке «Маршрут» можно перейти к любому этапу или повторить одинаковый срез без подстройки. ↵ означает Enter. Для отступов используй пробел.</p><p><b>Подстройка</b> использует повторяющиеся промахи и задержки из истории и текущего подхода. До одной группы из четырёх подбирается специально. В этот лимит входят трудные места, редкие переходы и проверка одной пары в другом окружении. Остальные идут обычным порядком. В срезах, парах, своих сериях и свободном наборе подстройка отключена.</p>'+
@@ -6381,7 +8466,7 @@ function help(){
 }
 function flagPref(key,value){
   prefs[key]=value;savePrefs();appearance();
-  if((key==='trace'||key==='memoryFor')&&screenName==='practice'&&run?.state==='ready')resetPractice();
+  if(['trace','memoryFor','goal','mixWeights','experiments'].includes(key)&&screenName==='practice'&&run?.state==='ready')resetPractice();
   if(key==='hints'&&run&&run.state!=='finished'){
     if(active())run.action(value?'hintOn':'hintOff','ui',performance.now());
     if(!active()&&screenName==='practice')resetPractice();else if(value)run.data.hintsUsed=true;
@@ -6453,10 +8538,28 @@ document.addEventListener('click',async e=>{
     default:if(!statisticsAction(b))reportAction(b);
   }
 });
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset?.mix!=null)el.nextElementSibling.textContent=el.value;
+});
 document.addEventListener('change',async e=>{
   const el=e.target;
   if(el.dataset.setting)flagPref(el.dataset.setting,el.checked);
   if(el.id==='memoryFor')flagPref('memoryFor',el.value);
+  if(el.id==='goal'){
+    flagPref('goal',el.value);$('goalTuning').hidden=prefs.goal!=='custom';
+  }
+  if(el.dataset.mix!=null){
+    const i=Number(el.dataset.mix),weights=prefs.mixWeights.slice();
+    weights[i]=Number(el.value);
+    if(Purpose.valid(weights)){
+      flagPref('mixWeights',weights);
+      $('goalHint').textContent='От 0 до 10. Чем больше число, тем важнее направление.';
+    }else{
+      el.value=prefs.mixWeights[i];$('goalHint').textContent='Оставь хотя бы одно направление с весом больше нуля.';
+    }
+    el.nextElementSibling.textContent=el.value;
+  }
   if(el.id==='zoom')flagPref('size',el.value);
   if(el.id==='files'&&el.files?.length){
     await importData(el.files);el.value='';hideModal();navigate('history');return;
